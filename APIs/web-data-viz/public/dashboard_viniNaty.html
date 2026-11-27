@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeeTech | Visão multissensores</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard_viniNaty.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- ===== TOPO MARROM ===== -->
+    <header class="topo">
+        <div class="marca">
+            <h1>CoffeeTech</h1>
+            <p>Monitoramento de Umidade do Solo</p>
+        </div>
+
+        <div class="alerta-topo">
+            <strong><span class="ponto ponto-critico"></span> 3 sensores em nível crítico</strong>
+            <span>Umidade da plantação · todas as zonas</span>
+        </div>
+    </header>
+
+    <main class="conteudo">
+
+        <!-- ===== TÍTULO DA PÁGINA ===== -->
+        <section class="cabecalho">
+            <div>
+                <span class="breadcrumb">DASHBOARD / VISÃO MULTISSENSORES</span>
+                <h2 class="titulo">Sua plantação, lado a lado.</h2>
+                <p class="subtitulo">Acompanhe a umidade de vários sensores sem alternar entre leituras.</p>
+            </div>
+
+            <div class="cabecalho-direita">
+                <span class="selo">PROTÓTIPO · DADOS ILUSTRATIVOS</span>
+                <span class="atualizacao">Última atualização: hoje, 10:30</span>
+            </div>
+        </section>
+
+        <!-- ===== FILTROS ===== -->
+        <section class="filtros">
+            <div class="filtro">
+                <label for="select_zonas">Zona / Seção da plantação</label>
+                <select id="select_zonas">
+                    <option value="todas">Todas as zonas</option>
+                    <option value="A">Zona A</option>
+                    <option value="B">Zona B</option>
+                    <option value="C">Zona C</option>
+                </select>
+            </div>
+
+            <div class="filtro">
+                <label for="select_nivel">Nível de atenção</label>
+                <select id="select_nivel">
+                    <option value="todos">Todos os níveis</option>
+                    <option value="critico">Crítico</option>
+                    <option value="atencao">Atenção</option>
+                    <option value="adequado">Adequado</option>
+                </select>
+            </div>
+
+            <div class="filtro">
+                <label for="select_ordem">Ordenar por</label>
+                <select id="select_ordem">
+                    <option value="atencao">Maior atenção</option>
+                    <option value="umidade">Menor umidade</option>
+                    <option value="nome">Nome do sensor</option>
+                </select>
+            </div>
+
+            <div class="filtro">
+                <label>Período dos históricos</label>
+                <div class="periodos">
+                    <button class="btn-periodo ativo" onclick="horas()">24h</button>
+                    <button class="btn-periodo" onclick="dias()">7d</button>
+                    <button class="btn-periodo" onclick="mes()">30d</button>
+                </div>
+            </div>
+
+            <button class="btn-limpar" onclick="limpar()">Limpar filtros</button>
+
+            <div class="total">
+                <strong>24 sensores</strong>
+                <span>em todas as zonas</span>
+            </div>
+        </section>
+
+        <!-- ===== SENSORES ===== -->
+        <section>
+            <div class="sensores-topo">
+                <div>
+                    <h3>Sensores em paralelo</h3>
+                    <p>Mesma escala (10–40%) e mesmo período em todos os gráficos.</p>
+                </div>
+
+                <div class="legenda">
+                    <span class="txt-critico"><span class="ponto ponto-critico"></span> 3 críticos</span>
+                    <span class="txt-atencao"><span class="ponto ponto-atencao"></span> 5 em atenção</span>
+                    <span class="txt-adequado"><span class="ponto ponto-adequado"></span> 16 adequados</span>
+                </div>
+            </div>
+
+            <div class="grade">
+
+                <!-- CARD 1 -->
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h4>CT-007</h4>
+                            <p>Zona A / Frutificação</p>
+                        </div>
+                        <span class="status critico"><span class="ponto ponto-critico"></span> Crítico</span>
+                    </div>
+                    <div class="card-leitura">
+                        <strong class="valor">18,6%</strong>
+                        <div class="leitura-info">
+                            <span>Última umidade</span>
+                            <span>Hoje, 10:30</span>
+                        </div>
+                    </div>
+                    <p class="historico-titulo">Histórico · últimas 24 horas</p>
+                    <div class="grafico"><canvas id="grafico1"></canvas></div>
+                    <div class="grafico-datas"><span>Ontem, 10:30</span><span>Hoje, 10:30</span></div>
+                </article>
+
+                <!-- CARD 2 -->
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h4>CT-012</h4>
+                            <p>Zona B / Frutificação</p>
+                        </div>
+                        <span class="status critico"><span class="ponto ponto-critico"></span> Crítico</span>
+                    </div>
+                    <div class="card-leitura">
+                        <strong class="valor">19,2%</strong>
+                        <div class="leitura-info">
+                            <span>Última umidade</span>
+                            <span>Hoje, 10:30</span>
+                        </div>
+                    </div>
+                    <p class="historico-titulo">Histórico · últimas 24 horas</p>
+                    <div class="grafico"><canvas id="grafico2"></canvas></div>
+                    <div class="grafico-datas"><span>Ontem, 10:30</span><span>Hoje, 10:30</span></div>
+                </article>
+
+                <!-- CARD 3 -->
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h4>CT-021</h4>
+                            <p>Zona C / Frutificação</p>
+                        </div>
+                        <span class="status critico"><span class="ponto ponto-critico"></span> Crítico</span>
+                    </div>
+                    <div class="card-leitura">
+                        <strong class="valor">17,8%</strong>
+                        <div class="leitura-info">
+                            <span>Última umidade</span>
+                            <span>Hoje, 10:30</span>
+                        </div>
+                    </div>
+                    <p class="historico-titulo">Histórico · últimas 24 horas</p>
+                    <div class="grafico"><canvas id="grafico3"></canvas></div>
+                    <div class="grafico-datas"><span>Ontem, 10:30</span><span>Hoje, 10:30</span></div>
+                </article>
+
+                <!-- CARD 4 -->
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h4>CT-003</h4>
+                            <p>Zona A / Frutificação</p>
+                        </div>
+                        <span class="status atencao"><span class="ponto ponto-atencao"></span> Atenção</span>
+                    </div>
+                    <div class="card-leitura">
+                        <strong class="valor">24,1%</strong>
+                        <div class="leitura-info">
+                            <span>Última umidade</span>
+                            <span>Hoje, 10:30</span>
+                        </div>
+                    </div>
+                    <p class="historico-titulo">Histórico · últimas 24 horas</p>
+                    <div class="grafico"><canvas id="grafico4"></canvas></div>
+                    <div class="grafico-datas"><span>Ontem, 10:30</span><span>Hoje, 10:30</span></div>
+                </article>
+
+                <!-- CARD 5 -->
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h4>CT-015</h4>
+                            <p>Zona B / Frutificação</p>
+                        </div>
+                        <span class="status atencao"><span class="ponto ponto-atencao"></span> Atenção</span>
+                    </div>
+                    <div class="card-leitura">
+                        <strong class="valor">25,3%</strong>
+                        <div class="leitura-info">
+                            <span>Última umidade</span>
+                            <span>Hoje, 10:30</span>
+                        </div>
+                    </div>
+                    <p class="historico-titulo">Histórico · últimas 24 horas</p>
+                    <div class="grafico"><canvas id="grafico5"></canvas></div>
+                    <div class="grafico-datas"><span>Ontem, 10:30</span><span>Hoje, 10:30</span></div>
+                </article>
+
+                <!-- CARD 6 -->
+                <article class="card">
+                    <div class="card-topo">
+                        <div>
+                            <h4>CT-001</h4>
+                            <p>Zona A / Frutificação</p>
+                        </div>
+                        <span class="status adequado"><span class="ponto ponto-adequado"></span> Adequado</span>
+                    </div>
+                    <div class="card-leitura">
+                        <strong class="valor">32,4%</strong>
+                        <div class="leitura-info">
+                            <span>Última umidade</span>
+                            <span>Hoje, 10:30</span>
+                        </div>
+                    </div>
+                    <p class="historico-titulo">Histórico · últimas 24 horas</p>
+                    <div class="grafico"><canvas id="grafico6"></canvas></div>
+                    <div class="grafico-datas"><span>Ontem, 10:30</span><span>Hoje, 10:30</span></div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===== PAGINAÇÃO ===== -->
+        <footer class="paginacao">
+            <span>Exibindo 1–6 de 24 sensores</span>
+            <span class="por-pagina">6 sensores por página</span>
+            <nav class="paginas">
+                <a href="#">Anterior</a>
+                <a href="#" class="pagina ativo">1</a>
+                <a href="#" class="pagina">2</a>
+                <a href="#" class="pagina">3</a>
+                <a href="#" class="pagina">4</a>
+                <a href="#" class="proxima">Próxima</a>
+            </nav>
+        </footer>
+
+        <p class="rodape">GMUD / Leituras e alertas ilustrativos. Limites por fase do café Arábica dependem da GMUD aprovada; não usar para decisões de manejo.</p>
+    </main>
+
+    <script>
+        // Uma função só para criar qualquer gráfico
+        function criarGrafico(idCanvas, dados) {
+            const canvas = document.getElementById(idCanvas);
+
+            new Chart(canvas, {
+                type: 'line',
+                data: {
+                    labels: dados.map((_, i) => i),
+                    datasets: [{
+                        data: dados,
+                        borderColor: '#3b2418',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointRadius: dados.map((_, i) => i === dados.length - 1 ? 3 : 0),
+                        pointBackgroundColor: '#3b2418'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { display: false },
+                        y: {
+                            min: 10,
+                            max: 40,
+                            ticks: { stepSize: 10, color: '#7a6b5f', font: { size: 9 } },
+                            grid: { color: '#ebe3d6' },
+                            border: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        criarGrafico('grafico1', [29, 28.5, 27.5, 28, 26, 25.5, 24.5, 24.8, 22, 21, 20, 19.2, 18.6]);
+        criarGrafico('grafico2', [27, 26.5, 27, 25.5, 25, 23.5, 23, 22, 21.5, 21, 20.2, 19.8, 19.2]);
+        criarGrafico('grafico3', [25, 24.5, 24, 24.2, 22.5, 22, 21, 20.5, 20, 19.5, 18.8, 18.2, 17.8]);
+        criarGrafico('grafico4', [28.5, 27.8, 28, 27.2, 26.8, 26.4, 26, 25.5, 25, 24.8, 24.5, 24.3, 24.1]);
+        criarGrafico('grafico5', [23, 23.4, 23.8, 24, 24.4, 24.6, 24.8, 25, 25.1, 25.2, 25.2, 25.3, 25.3]);
+        criarGrafico('grafico6', [31, 31.3, 31.6, 31.4, 32, 32.3, 32.1, 31.8, 32.2, 32.4, 32.6, 32.3, 32.4]);
+
+        // Funções dos botões (ainda vazias, para não dar erro ao clicar)
+        function horas() {}
+        function dias() {}
+        function mes() {}
+        function limpar() {}
+    </script>
+</body>
+</html>
