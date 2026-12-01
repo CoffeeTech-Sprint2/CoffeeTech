@@ -22,8 +22,8 @@ const serial = async (
             host: 'localhost',
             user: 'user_insert',
             password: 'Admin@123',
-            database: 'coffeeTech',
-            port: 3306
+            database: 'coffeetech',
+            port: 3307
         }
         
     ).promise();
@@ -76,8 +76,22 @@ const serial = async (
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
                 [sensorPorcentagem + acrescimo_sensor3, 3]);
-            console.log("valores inseridos no banco: ", + sensorPorcentagem);
 
+            await poolBancoDados.execute(
+                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                [sensorPorcentagem, 4]);
+            
+            await poolBancoDados.execute(
+                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                [sensorPorcentagem + acrescimo_sensor2, 5]);
+            
+            await poolBancoDados.execute(
+                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                [sensorPorcentagem + acrescimo_sensor3, 6]);
+
+
+            console.log("valores inseridos no banco: ", + sensorPorcentagem);
+            
         }
 
     });

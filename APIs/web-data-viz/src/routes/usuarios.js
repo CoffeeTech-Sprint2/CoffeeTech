@@ -23,4 +23,12 @@ router.get("/carregarUmidadeAtual", function (req, res){
 router.get("/carregarGrafico", function (req, res){
     usuarioController.carregarGrafico(req, res)
 })
+
+router.get("/buscarValoresKpis", function(req,res){
+    usuarioController.buscarValoresKpis(req,res)
+})
+
+router.get("/buscarHistorico/:idSensor/:periodo", function (req, res) {
+    usuarioController.buscarHistorico(req, res);
+});
 module.exports = router;

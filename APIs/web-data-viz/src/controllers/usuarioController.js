@@ -135,11 +135,35 @@ function carregarGrafico(req, res) {
         });
 }
 
+function buscarValoresKpis(req,res){
+    usuarioModel.buscarValoresKpis()
+        .then(function (resultado){
+            if(resultado.length > 0){
+                res.json(resultado);
+            }else{
+                res.status(400).send("Nenhum valor encontrado")
+            }
+        }).catch(function (erro){
+            console.log(erro)
+            res.status(500).json(erro.sqlMessage)
+        })
+}
+
+function buscarHistorico(req, res) {
+    usuarioModel.buscarHistorico(req.params.idSensor, req.params.periodo)
+        .then(function (resultado) { res.json(resultado); })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
 
 module.exports = {
     autenticar,
     cadastrar,
     carregarUmidadeAtual,
     carregarKpis,
-    carregarGrafico
+    carregarGrafico,
+    buscarValoresKpis,
+    buscarHistorico
 }

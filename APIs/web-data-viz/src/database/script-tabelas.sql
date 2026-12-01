@@ -155,4 +155,33 @@ select
     end as Alertas
     from leitura as L
     join sensor as S on fkSensorLeitura = idSensor;
-    
+
+update sensor set fkPropriedade = 1 where id = 1;
+update sensor set fkPropriedade = 1 where id = 2;
+update sensor set fkPropriedade = 1 where id = 3;
+
+insert into propriedade (nome_fazenda, fkEmpresa) values ('Fazenda Firmao', 1);
+insert into propriedade (nome_fazenda, fkEmpresa) values ('Fazenda Boa-Vista', 1);
+
+insert into empresa (razaoSocial, cnpj) values ('Maroli Holding', '12345678000196'), ('Campo Mistico', '12345678000197');
+
+update sensor set localizacaoInterna = 'Zona 1' where idSensor = 1;
+update sensor set localizacaoInterna = 'Zona 3' where idSensor = 3;
+
+insert into sensor (localizacaoInterna, fkPropriedade) values ('Zona 1', 1),('Zona 2', 1),('Zona 3', 1),('Zona 2', 1);
+
+alter table sensor add column nome varchar(45);
+
+update sensor set nome = 'CT-001' where idSensor = 1;
+update sensor set nome = 'CT-002' where idSensor = 2;
+update sensor set nome = 'CT-003' where idSensor = 3;
+update sensor set nome = 'CT-004' where idSensor = 4;
+update sensor set nome = 'CT-005' where idSensor = 5;
+update sensor set nome = 'CT-006' where idSensor = 6;
+update sensor set nome = 'CT-007' where idSensor = 7;
+
+ALTER TABLE sensor ADD COLUMN fase VARCHAR(45);
+
+UPDATE sensor SET fase = 'Florada'   WHERE localizacaoInterna = 'Zona 1';
+UPDATE sensor SET fase = 'Granação'  WHERE localizacaoInterna = 'Zona 2';
+UPDATE sensor SET fase = 'Maturação' WHERE localizacaoInterna = 'Zona 3';
