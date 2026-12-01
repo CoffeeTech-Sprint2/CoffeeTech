@@ -226,7 +226,7 @@
       function situacao(umid, fase) {
         var d = desvio(umid, fase);
         if (d == 0) return 'Normal';
-        if (d <= MARGEM_ATENCAO) return 'Atenção';
+        // if (d <= MARGEM_ATENCAO) return 'Atenção';
         return 'Crítico';
       }
 
@@ -507,7 +507,7 @@
       }
 
       carregarSensores(true);
-      setInterval(function () { carregarSensores(false); }, INTERVALO);
+      setInterval(function () { carregarSensores(false); }, 5000);
     </script>
   </body>
 </html>
