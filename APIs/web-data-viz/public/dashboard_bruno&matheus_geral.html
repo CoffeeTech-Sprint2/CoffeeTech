@@ -51,9 +51,6 @@
         <h2>Cada leitura, uma decisão melhor.</h2>
         <h4>Café Arábica / Monitoramento do solo</h4>
       </div>
-      <div>
-        <p>PROTÓTIPO · DADOS ILUSTRATIVOS</p>
-      </div>
     </div>
 
     <div class="containerpaikpi">
@@ -150,24 +147,11 @@
           <span>%</span>
           <em id="histHora">Aguardando leitura...</em>
         </div>
-        <div class="histPeriodo">
-          <span>Período</span>
-          <div>
-            <button class="ativo" data-periodo="24h">24h</button>
-            <button data-periodo="7d">7d</button>
-            <button data-periodo="30d">30d</button>
-          </div>
-        </div>
         <span class="graficoEixo">Umidade (%)</span>
         <div id="grafico"></div>
         <p class="histNota" id="histNota"></p>
       </section>
     </div>
-
-    <p class="notaRodape">
-      Leituras e alertas ilustrativos. Limites por fase do café Arábica
-      dependem da GMUD aprovada; não usar para decisões de manejo.
-    </p>
 
     <footer class="footer">
       <nav class="nav-footer">
@@ -202,7 +186,7 @@
           Nataly Rufino Pereira Gutierrez e Vinicius Augusto Alves de Almeida.
         </p>
       </div>
-      <p class="footer-copy">2026 Coffee Tech. Protótipo institucional.</p>
+      <p class="footer-copy">2026 Coffee Tech..</p>
     </footer>
 
     <script>
@@ -517,16 +501,6 @@
             document.getElementById('histNota').textContent = tipo + (lim ? ' · Faixa ideal (' + sensor.fase + '): ' + lim.min + '–' + lim.max + '%' : '');
           })
           .catch(function (erro) { console.log(erro); });
-      }
-
-      var botoesPeriodo = document.querySelectorAll('.histPeriodo button');
-      for (var b = 0; b < botoesPeriodo.length; b++) {
-        botoesPeriodo[b].onclick = function () {
-          for (var k = 0; k < botoesPeriodo.length; k++) botoesPeriodo[k].className = '';
-          this.className = 'ativo';
-          periodo = this.getAttribute('data-periodo');
-          desenharHistorico();
-        };
       }
 
       carregarSensores(true);

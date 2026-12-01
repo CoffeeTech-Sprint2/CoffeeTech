@@ -203,6 +203,8 @@
         }
         
         .voltar { display: block; text-align: center; color: #5a3a2a; margin-bottom: 10px; }
+
+        .nomeSensorTitulo { text-align: center; font-size: 24px; font-style: italic; color: #5a3a2a; margin-bottom: 8px; }
         
 
         

@@ -45,7 +45,8 @@
       </nav>
     </header>
 
-    <h3 class="saudacao" id="tituloSensor">Olá!</h3>
+    <h3 class="saudacao">Dashboard individual</h3>
+    <p class="nomeSensorTitulo" id="tituloSensor"></p>
     <a class="voltar" href="dashboard_bruno&matheus_geral.html">← Voltar para a visão geral</a>
 
     <div class="sltSensor">
@@ -53,11 +54,7 @@
         <span class="nomeSensor" id="faseAtualNome"
           >Fase atual: <b>dormência</b></span
         >
-        <span class="nomeSensor">Selecione a fase atual da plantação:</span>
-        <!-- <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()">
-          <option value="1">Crescimento Vegetativo</option>
-          <option value="2">Dormência</option> -->
-        <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()">
+        <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()" style="display: none">
           <option value="1">Crescimento Vegetativo</option>
           <option value="2" selected>Dormência</option>
           <option value="3">Florada</option>
@@ -204,7 +201,7 @@
           Nataly Rufino Pereira Gutierrez e Vinicius Augusto Alves de Almeida.
         </p>
       </div>
-      <p class="footer-copy">2026 Coffee Tech. Protótipo institucional.</p>
+      <p class="footer-copy">2026 Coffee Tech..</p>
     </footer>
 
     <script>
