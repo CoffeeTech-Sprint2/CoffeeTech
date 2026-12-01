@@ -8,6 +8,14 @@
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/index.css" />
     <link rel="stylesheet" href="./css/dashboardGeral.css" />
+      <style>
+      .acoesHist { display: flex; align-items: center; gap: 8px; }
+      .btnTelaCheia {
+        border: none; background-color: #5a3a2a; color: #fff;
+        padding: 6px 14px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      }
+      .btnTelaCheia:hover { background-color: #3d2418; }
+    </style>
   </head>
   <body>
     <header class="header">
@@ -131,7 +139,10 @@
             <h3>Histórico individual</h3>
             <p id="histSub">—</p>
           </div>
-          <span class="badge normal" id="histBadge">—</span>
+          <div class="acoesHist">
+            <span class="badge normal" id="histBadge">—</span>
+            <button class="btnTelaCheia" onclick="abrirTelaCheia()">⛶ Tela cheia</button>
+          </div>
         </div>
         <div class="histValor">
           <small>ÚLTIMA UMIDADE</small>
@@ -207,6 +218,9 @@
       var CLASSES = { 'Crítico': 'critico', 'Atenção': 'atencao', 'Normal': 'normal' };
       var NIVEIS = ['', 'Crítico', 'Atenção', 'Normal'];
       var POR_PAGINA = 5;
+
+      var MARGEM_ATENCAO = 5;
+      var INTERVALO = 5000;
 
       var sensores = [];
       var lista = [];
@@ -417,6 +431,8 @@
         return botao;
       }
 
+
+
       function irParaPagina(numero) {
         pagina = numero;
         desenharTabela();
@@ -426,6 +442,13 @@
         selecionado = buscarSensor(id);
         desenharTabela();
         desenharHistorico();
+      }
+
+      function abrirTelaCheia() {
+        if (!selecionado) return;
+        window.location.href = 'dashboard.html?sensor=' + selecionado.numero
+          + '&nome=' + encodeURIComponent(selecionado.id)
+          + '&fase=' + encodeURIComponent(selecionado.fase);
       }
 
       function desenharHistorico() {

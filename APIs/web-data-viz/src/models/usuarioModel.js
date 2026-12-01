@@ -19,23 +19,28 @@ function cadastrar(nome, email, senha, fkEmpresa, telefone, celular) {
     return database.executar(instrucaoSql);
 }
 
-function carregarKpis(){
+function carregarKpis(idSensor){
+    var id = Number(idSensor);
     var instrucaoSql = `
     SELECT
         MIN(umidade) AS menorUmidade,
         MAX(umidade) AS maiorUmidade,
         ROUND(AVG(umidade), 1) AS mediaUmidade
     FROM leitura
-    WHERE DATE(dataHora) = CURDATE();`
+    WHERE fkSensorLeitura = ${id}
+      AND DATE(dataHora) = CURDATE();`
     return database.executar(instrucaoSql)
 };
 
-function carregarUmidadeAtual(){
+function carregarUmidadeAtual(idSensor){
+    var id = Number(idSensor);
     var instrucaoSql = `
-    SELECT 
-        umidade as umidadeAtual
+    SELECT
+        umidade AS umidadeAtual,
+        DATE_FORMAT(dataHora, '%Hh%i') AS horaAtual
     FROM leitura
-        order by dataHora DESC limit 1`;
+    WHERE fkSensorLeitura = ${id}
+    ORDER BY dataHora DESC LIMIT 1`;
     return database.executar(instrucaoSql)
 }
 
@@ -49,20 +54,19 @@ function buscarEmpresa(cnpj){
     return database.executar(buscarEmpresa)
 }
 
-function carregarGrafico() {
+function carregarGrafico(idSensor) {
+    var id = Number(idSensor);
     var instrucaoSql = `
         SELECT
-            DATE_FORMAT(dataHora, '%Hh%i') AS hora,  -- formata como "20h00" para o eixo X
+            DATE_FORMAT(dataHora, '%Hh%i') AS hora,
             umidade
         FROM (
-            -- Subquery: pega as 9 leituras MAIS RECENTES (ordem decrescente)
             SELECT umidade, dataHora
             FROM leitura
+            WHERE fkSensorLeitura = ${id}
             ORDER BY dataHora DESC
             LIMIT 9
         ) AS ultimas
-        -- Query externa: reordena da mais antiga para a mais nova,
-        -- porque o gráfico precisa da hora mais antiga à esquerda
         ORDER BY dataHora ASC;`;
     return database.executar(instrucaoSql);
 }

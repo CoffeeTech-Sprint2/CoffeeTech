@@ -201,7 +201,8 @@
         h3{
             padding: 10px;
         }
-
+        
+        .voltar { display: block; text-align: center; color: #5a3a2a; margin-bottom: 10px; }
         
 
         

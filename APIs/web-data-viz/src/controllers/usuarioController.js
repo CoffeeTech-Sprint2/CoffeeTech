@@ -89,7 +89,7 @@ function cadastrar(req, res) {
 
 
 function carregarUmidadeAtual(req, res){
-    usuarioModel.carregarUmidadeAtual()
+    usuarioModel.carregarUmidadeAtual(req.params.idSensor)
         .then(function(resultado){
             if(resultado.length > 0){
                 res.json(resultado[0]);
@@ -104,7 +104,7 @@ function carregarUmidadeAtual(req, res){
 }
 
 function carregarKpis(req, res){
-    usuarioModel.carregarKpis()
+    usuarioModel.carregarKpis(req.params.idSensor)
     .then(function(resultado){
         if(resultado.length > 0){
             res.json(resultado[0]);
@@ -119,7 +119,7 @@ function carregarKpis(req, res){
 }
 
 function carregarGrafico(req, res) {
-    usuarioModel.carregarGrafico()
+    usuarioModel.carregarGrafico(req.params.idSensor)
         .then(function (resultado) {
             if (resultado.length > 0) {
                 // Diferente das outras: devolve o ARRAY INTEIRO,

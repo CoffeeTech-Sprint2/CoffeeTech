@@ -45,10 +45,8 @@
       </nav>
     </header>
 
-    <h3 class="saudacao">
-      Olá! <br />
-      Vamos para mais um dia?
-    </h3>
+    <h3 class="saudacao" id="tituloSensor">Olá!</h3>
+    <a class="voltar" href="dashboard_bruno&matheus_geral.html">← Voltar para a visão geral</a>
 
     <div class="sltSensor">
       <div class="faseCafe">
@@ -210,6 +208,15 @@
     </footer>
 
     <script>
+
+            // lê o sensor que veio da URL: dashboard.html?sensor=3&nome=CT-003&fase=Florada
+      const params = new URLSearchParams(window.location.search);
+      const idSensor = params.get("sensor") || 1; // se abrir sem parâmetro, usa o sensor 1
+      const nomeSensor = params.get("nome") || "Sensor";
+      const faseUrl = params.get("fase");
+      document.getElementById("tituloSensor").innerHTML = "Sensor " + nomeSensor;
+
+
       const ctx = document.getElementById("graficoUmidade");
       let MAXIMO = 50;
       let MINIMO = 40;
@@ -347,7 +354,7 @@
       });
 
       function carregarGrafico() {
-        fetch("/usuarios/carregarGrafico")
+        fetch("/usuarios/carregarGrafico/" + idSensor)
           .then(function (resposta) {
             return resposta.json();
           })
@@ -519,7 +526,7 @@
       }
 
       function carregarUmidadeAtual() {
-        fetch("/usuarios/carregarUmidadeAtual")
+        fetch("/usuarios/carregarUmidadeAtual/" + idSensor)
           .then(function (resposta) {
             return resposta.json();
           })
@@ -533,7 +540,7 @@
       }
 
       function carregarKpis() {
-        fetch("/usuarios/carregarKpis")
+          fetch("/usuarios/carregarKpis/" + idSensor)
           .then(function (resposta) {
             return resposta.json();
           })
@@ -558,8 +565,15 @@
         carregarGrafico(); // pontos do gráfico
       }
 
+      // deixa o select na fase do sensor que veio da outra dashboard
+      for (const v in FASES) {
+        if (FASES[v].nome.toLowerCase() == (faseUrl || "").toLowerCase()) {
+          slct_fase.value = v;
+        }
+      }
+
       atualizarDashboard(); // carrega assim que a página abre
-      setInterval(atualizarDashboard, 1000); // repete a cada 5000 ms (5 s)
+      setInterval(atualizarDashboard, 5000); // repete a cada 5 s
     </script>
   </body>
 </html>
