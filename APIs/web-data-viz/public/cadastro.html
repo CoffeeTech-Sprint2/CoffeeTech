@@ -70,10 +70,6 @@
           <label>Celular</label>
           <input type="text" id="ipt_celular" placeholder="(00) 9 0000-0000" />
         </div>
-        <div>
-          <label>Telefone</label>
-          <input type="text" id="ipt_telefone" placeholder="(00) 0000-0000" />
-        </div>
       </div>
 
       <button onclick="cadastrar()">Cadastrar</button>
@@ -132,7 +128,6 @@
     var emailVar = ipt_email.value;
     var senhaVar = ipt_senha.value;
     var cnpjVar = ipt_cnpj.value;
-    var telefoneVar = ipt_telefone.value;
     var celularVar = ipt_celular.value;
     var idEmpresaVincular;
 
@@ -140,8 +135,7 @@
     if (
       cnpjVar == "" ||
       nomeVar == "" ||
-      (celularVar == "" &&
-      telefoneVar == "") ||
+      celularVar == "" ||
       emailVar == "" ||
       senhaVar == ""
     ) {
@@ -175,7 +169,6 @@
         cnpjServer: cnpjVar,
         idEmpresaVincularServer: idEmpresaVincular,
         celularServer: celularVar,
-        telefoneServer: telefoneVar,
       }),
     })
       .then(function (resposta) {

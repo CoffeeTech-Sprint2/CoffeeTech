@@ -42,7 +42,6 @@ function cadastrar(req, res) {
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
     var cnpj = req.body.cnpjServer;
-    var telefone = req.body.telefoneServer;
     var celular = req.body.celularServer;
 
     // Faça as validações dos valores
@@ -52,8 +51,6 @@ function cadastrar(req, res) {
         res.status(400).send("Seu email está undefined!");
     } else if (senha == undefined) {
         res.status(400).send("Sua senha está undefined!");
-    }else if (telefone == undefined) {
-        res.status(400).send("Seu telefone está undefined!");
     }else if (celular == undefined) {
         res.status(400).send("Seu celular está undefined!");
     } else if (cnpj == undefined) {
@@ -70,7 +67,7 @@ function cadastrar(req, res) {
             var fkEmpresa = empresas[0].idEmpresa;
 
             // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
-            return usuarioModel.cadastrar(nome, email, senha, fkEmpresa, telefone, celular)
+            return usuarioModel.cadastrar(nome, email, senha, fkEmpresa, celular)
             .then(function(resultado){
                 res.json(resultado);
             
