@@ -432,6 +432,7 @@
         if (!selecionado) return;
         window.location.href = 'dashboard.html?sensor=' + selecionado.numero
           + '&nome=' + encodeURIComponent(selecionado.id)
+          + '&zona=' + encodeURIComponent(selecionado.zona)
           + '&fase=' + encodeURIComponent(selecionado.fase);
       }
 

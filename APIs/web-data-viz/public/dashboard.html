@@ -45,15 +45,31 @@
       </nav>
     </header>
 
-    <h3 class="saudacao">Dashboard individual</h3>
-    <p class="nomeSensorTitulo" id="tituloSensor"></p>
-    <a class="voltar" href="dashboard_bruno&matheus_geral.html">← Voltar para a visão geral</a>
+<div class="cabecalhoSensor">
+  <a class="voltar" href="dashboard_bruno&matheus_geral.html">← Voltar para a visão geral</a>
+
+  <div class="cabecalhoLinha">
+    <div>
+      <p class="cabecalhoRotulo">MONITORAMENTO DO SENSOR</p>
+      <h3 class="cabecalhoTitulo" id="tituloSensor">Sensor</h3>
+      <p class="cabecalhoSub">Umidade do solo em tempo real e histórico das leituras</p>
+    </div>
+
+    <div class="seloFase" id="faseAtualNome">
+      <span>Fase atual</span>
+      <b>Dormência</b>
+    </div>
+  </div>
+  <hr class="cabecalhoDivisoria" />
+</div>
 
     <div class="sltSensor">
       <div class="faseCafe">
-        <span class="nomeSensor" id="faseAtualNome"
-          >Fase atual: <b>dormência</b></span
-        >
+      <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()" style="display: none">
+      <option value="1">Crescimento Vegetativo</option>
+      ...
+    </select>
+  </div>
         <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()" style="display: none">
           <option value="1">Crescimento Vegetativo</option>
           <option value="2" selected>Dormência</option>
@@ -209,9 +225,11 @@
             // lê o sensor que veio da URL: dashboard.html?sensor=3&nome=CT-003&fase=Florada
       const params = new URLSearchParams(window.location.search);
       const idSensor = params.get("sensor") || 1; // se abrir sem parâmetro, usa o sensor 1
-      const nomeSensor = params.get("nome") || "Sensor";
+      const nomeSensor = params.get("nome") || "CT-" + String(idSensor).padStart(3, "0");
+      const zonaSensor = params.get("zona");
       const faseUrl = params.get("fase");
-      document.getElementById("tituloSensor").innerHTML = "Sensor " + nomeSensor;
+      document.getElementById("tituloSensor").innerHTML =
+      zonaSensor ? nomeSensor + " · " + zonaSensor : nomeSensor;
 
 
       const ctx = document.getElementById("graficoUmidade");
@@ -393,7 +411,7 @@
 
         // Atualiza o texto "Fase atual"
         document.getElementById("faseAtualNome").innerHTML =
-          `Fase atual: <b>${fase.nome}</b>`;
+          `<span>Fase atual</span><b>${fase.nome}</b>`;
 
         // Atualiza os textos de mínimo/máximo em todos os cards de KPI (agora com acento)
         document.querySelectorAll(".kpi_Min").forEach((el) => {

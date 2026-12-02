@@ -206,5 +206,33 @@
 
         .nomeSensorTitulo { text-align: center; font-size: 24px; font-style: italic; color: #5a3a2a; margin-bottom: 8px; }
         
+        .cabecalhoSensor { padding: 24px 40px 0; }
+
+        .voltar {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 16px; color: #5a3a2a; text-decoration: none;
+        border: 1px solid #c9b29a; border-radius: 20px; padding: 6px 16px;
+    }
+        .voltar:hover { background-color: #e5d6c6; }
+
+        .cabecalhoLinha {
+        display: flex; justify-content: space-between; align-items: flex-end;
+        gap: 24px; flex-wrap: wrap; margin-top: 28px;
+        }
+        .cabecalhoRotulo { font-size: 14px; letter-spacing: 1px; color: #8a6a4f; }
+        .cabecalhoTitulo {
+        font-size: 44px; font-weight: 500; line-height: 1.15;
+        color: #4a3626; margin-top: 4px; padding: 0;
+}
+        .cabecalhoSub { font-size: 18px; color: #7a6250; margin-top: 6px; }
+
+        .seloFase {
+        display: flex; flex-direction: column;
+        background-color: #5a4230; color: #f3e9dd;
+        border-radius: 12px; padding: 12px 22px; font-size: 16px;
+}
+        .seloFase b { font-size: 24px; font-weight: 500; }
+
+        .cabecalhoDivisoria { border: none; height: 1px; background-color: #d9c7b3; margin-top: 24px; }
 
         
