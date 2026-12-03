@@ -66,27 +66,27 @@ const serial = async (
 
             // este insert irá inserir os dados na tabela "medida"
             await poolBancoDados.execute(
-                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
                 [sensorPorcentagem, 1]);
             
             await poolBancoDados.execute(
-                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
                 [sensorPorcentagem + acrescimo_sensor2, 2]);
             
             await poolBancoDados.execute(
-                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
                 [sensorPorcentagem + acrescimo_sensor3, 3]);
 
             await poolBancoDados.execute(
-                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
                 [sensorPorcentagem, 4]);
             
             await poolBancoDados.execute(
-                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
                 [sensorPorcentagem + acrescimo_sensor2, 5]);
             
             await poolBancoDados.execute(
-                'INSERT INTO leitura (umidade, fkSensorLeitura) VALUES (?, ?)',
+                'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
                 [sensorPorcentagem + acrescimo_sensor3, 6]);
 
 

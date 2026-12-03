@@ -82,9 +82,6 @@ CONSTRAINT fkSensorManutencao FOREIGN KEY (fkSensor) REFERENCES sensor(idSensor)
 );
 
 
-
-
-
 insert into empresa (razaoSocial, cnpj, cep, numEndereco, logradouro) values
 ('Empresa Batatinha', '12345678000195', '09371055', '120', 'Estrada do Café');
 
