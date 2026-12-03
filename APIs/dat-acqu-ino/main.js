@@ -53,8 +53,8 @@ const serial = async (
         console.log(data);
         const valores = data.split(';');
         const sensorPorcentagem = parseFloat(valores[1]);
-        const acrescimo_sensor2 = 5;
-        const acrescimo_sensor3 = 10;
+        const acrescimo_sensor2 = 1.05;
+        const acrescimo_sensor3 = 1.10;
         // const sensorAnalogico = parseFloat(valores[1]);
 
         // armazena os valores dos sensores nos arrays correspondentes
@@ -71,11 +71,11 @@ const serial = async (
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem + acrescimo_sensor2, 2]);
+                [sensorPorcentagem * acrescimo_sensor2, 2]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem + acrescimo_sensor3, 3]);
+                [sensorPorcentagem * acrescimo_sensor3, 3]);
 
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
@@ -83,11 +83,11 @@ const serial = async (
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem + acrescimo_sensor2, 5]);
+                [sensorPorcentagem * acrescimo_sensor2, 5]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem + acrescimo_sensor3, 6]);
+                [sensorPorcentagem * acrescimo_sensor3, 6]);
 
 
             console.log("valores inseridos no banco: ", + sensorPorcentagem);
