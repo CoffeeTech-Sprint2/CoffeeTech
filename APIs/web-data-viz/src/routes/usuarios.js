@@ -28,7 +28,4 @@ router.get("/buscarValoresKpis", function(req,res){
     usuarioController.buscarValoresKpis(req,res)
 })
 
-router.get("/buscarHistorico/:idSensor/:periodo", function (req, res) {
-    usuarioController.buscarHistorico(req, res);
-});
 module.exports = router;
