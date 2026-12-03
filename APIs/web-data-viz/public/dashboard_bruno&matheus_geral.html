@@ -148,10 +148,9 @@
           <em id="histHora">Aguardando leitura...</em>
         </div>
         <span class="graficoEixo">Umidade (%)</span>
-        <div id="grafico"></div>
-        <p class="histNota" id="histNota"></p>
-      </section>
-    </div>
+       <div id="grafico" style="position: relative; height: 240px;">
+  <canvas id="canvasGrafico"></canvas>
+</div>
 
     <footer class="footer">
       <nav class="nav-footer">
@@ -188,6 +187,7 @@
       </div>
       <p class="footer-copy">2026 Coffee Tech..</p>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <script>
       var LIMITES = {
@@ -209,7 +209,6 @@
       var sensores = [];
       var lista = [];
       var pagina = 1;
-      var periodo = '24h';
       var selecionado = null;
 
       function desvio(umid, fase) {
@@ -448,64 +447,59 @@
         desenharGrafico(s);
       }
 
-      function desenharGrafico(sensor) {
-        fetch('/usuarios/buscarHistorico/' + sensor.numero + '/' + periodo)
-          .then(function (resposta) {
-            if (!resposta.ok) throw new Error('Erro ' + resposta.status);
-            return resposta.json();
-          })
-          .then(function (dados) {
+function desenharGrafico(sensor) {
+ fetch('/usuarios/buscarHistorico/' + sensor.numero, { cache: 'no-store' })
+ .then(function (resposta) {
+ if (!resposta.ok) throw new Error('Erro ' + resposta.status);
+ return resposta.json();
+ })
+ .then(function (dados) {
+ // se o usuário já clicou em outro sensor, ignora esta resposta
+ if (!selecionado || sensor.id !== selecionado.id) return;
 
-            var caixa = document.getElementById('grafico');
-            var n = dados.length;
-            if (n < 2) {
-              caixa.innerHTML = '<p class="vazio">Sem leituras suficientes neste período.</p>';
-              document.getElementById('histNota').textContent = '';
-              return;
-            }
+ var rotulos = [];
+ var umidades = [];
+ for (var i = 0; i < dados.length; i++) {
+ rotulos.push(dados[i].rotulo);
+ umidades.push(Number(dados[i].umidade));
+ }
 
-            var esq = 34, dir = 392, topo = 12, base = 150;
-            function posX(i) { return esq + (dir - esq) * i / (n - 1); }
-            function posY(v) { return topo + (100 - v) / 100 * (base - topo); }
+ // linhas tracejadas com o mínimo e o máximo ideais da fase
+ var lim = LIMITES[sensor.fase];
+ var minimos = [];
+ var maximos = [];
+ for (var k = 0; k < umidades.length; k++) {
+ minimos.push(lim ? lim.min : null);
+ maximos.push(lim ? lim.max : null);
+ }
 
-            var svg = '<svg viewBox="0 0 400 180" role="img" aria-label="Gráfico de umidade do sensor ' + sensor.id + '">';
+ if (graficoUmidade == null) {
+ graficoUmidade = new Chart(document.getElementById('canvasGrafico'), {
+ type: 'line',
+ data: {
+ labels: rotulos,
+ datasets: [
+ { label: 'Umidade (%)', data: umidades, borderColor: '#4a2c1d', backgroundColor: '#4a2c1d', borderWidth: 2, tension: 0.3 },
+ { label: 'Mínimo ideal', data: minimos, borderColor: '#6b8e4e', borderDash: [6, 4], borderWidth: 1, pointRadius: 0 },
+ { label: 'Máximo ideal', data: maximos, borderColor: '#6b8e4e', borderDash: [6, 4], borderWidth: 1, pointRadius: 0 }
+ ]
+ },
+ options: {
+ maintainAspectRatio: false,
+ scales: { y: { min: 0, max: 100 } },
+ plugins: { legend: { position: 'bottom' } }
+ }
+ });
+ } else {
+ graficoUmidade.data.labels = rotulos;
+ graficoUmidade.data.datasets[0].data = umidades;
+ graficoUmidade.data.datasets[1].data = minimos;
+ graficoUmidade.data.datasets[2].data = maximos;
+ graficoUmidade.update('none');
+ }
 
-            var lim = LIMITES[sensor.fase];
-            if (lim) {
-              svg += '<rect x="' + esq + '" y="' + posY(lim.max) + '" width="' + (dir - esq) + '" height="' + (posY(lim.min) - posY(lim.max)) + '" fill="#6b8e4e" opacity="0.15"/>';
-            }
-
-            for (var t = 0; t <= 100; t += 20) {
-              svg += '<line x1="' + esq + '" x2="' + dir + '" y1="' + posY(t) + '" y2="' + posY(t) + '" stroke="#e8dcc8" stroke-width="1"/>';
-              svg += '<text x="' + (esq - 6) + '" y="' + (posY(t) + 3) + '" font-size="9" fill="#6b5444" text-anchor="end">' + t + '</text>';
-            }
-
-            var pontos = '';
-            for (var i = 0; i < n; i++) {
-              pontos += posX(i) + ',' + posY(Number(dados[i].umidade)) + ' ';
-            }
-            svg += '<polyline points="' + pontos + '" fill="none" stroke="#4a2c1d" stroke-width="2"/>';
-            svg += '<circle cx="' + posX(n - 1) + '" cy="' + posY(Number(dados[n - 1].umidade)) + '" r="4" fill="#4a2c1d"/>';
-
-            var marcas = [];
-            [0, Math.round((n - 1) / 3), Math.round(2 * (n - 1) / 3), n - 1].forEach(function (m) {
-              if (marcas.indexOf(m) == -1) marcas.push(m);
-            });
-            for (var m = 0; m < marcas.length; m++) {
-              var ancora = m == 0 ? 'start' : m == marcas.length - 1 ? 'end' : 'middle';
-              svg += '<text x="' + posX(marcas[m]) + '" y="170" font-size="9" fill="#6b5444" text-anchor="' + ancora + '">' + dados[marcas[m]].rotulo + '</text>';
-            }
-            svg += '</svg>';
-            caixa.innerHTML = svg;
-
-            var tipo = periodo == '24h' ? 'Média por hora nas últimas 24h' : 'Média diária';
-            document.getElementById('histNota').textContent = tipo + (lim ? ' · Faixa ideal (' + sensor.fase + '): ' + lim.min + '–' + lim.max + '%' : '');
-          })
-          .catch(function (erro) { console.log(erro); });
-      }
-
-      carregarSensores(true);
-      setInterval(function () { carregarSensores(false); }, 5000);
-    </script>
-  </body>
-</html>
+ document.getElementById('histNota').textContent =
+ 'Últimas 30 leituras' + (lim ? ' · Faixa ideal (' + sensor.fase + '): ' + lim.min + '–' + lim.max + '%' : '');
+})
+ .catch(function (erro) { console.log(erro); });
+}
