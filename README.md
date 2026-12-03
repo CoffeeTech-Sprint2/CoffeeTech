@@ -198,12 +198,12 @@ O sistema faz a leitura analógica do sensor, converte os dados em porcentagem d
 | Contexto | `▰▰▰▰▰▰▰▰▰▰ 100%` |
 | Protótipo do site | `▰▰▰▰▰▰▰▰▰▰ 100%` |
 | Banco de dados | `▰▰▰▰▰▰▰▰▰▰ 100%` |
-| Simulador financeiro | `▰▰▰▰▰▰▰▰▰▱ 90%` |
+| Simulador financeiro | `▰▰▰▰▰▰▰▰▰▰ 100%` |
 | Documentação | `▰▰▰▰▰▰▰▰▰▰ 100%` |
 | Site final | `▰▰▰▰▰▰▰▰▰▰ 100%` |
 | Apresentação | `▰▰▰▰▰▰▰▰▰▰ 100%` |
 
-> O **progresso geral** é a média simples dos 7 entregáveis: `▰▰▰▰▰▰▰▰▱▱ 80%`
+> O **progresso geral** é a média simples dos 7 entregáveis: `▰▰▰▰▰▰▰▰▰▰ 100%`
 
 ---
 
