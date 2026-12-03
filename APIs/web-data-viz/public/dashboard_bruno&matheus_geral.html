@@ -502,4 +502,8 @@ function desenharGrafico(sensor) {
  'Últimas 30 leituras' + (lim ? ' · Faixa ideal (' + sensor.fase + '): ' + lim.min + '–' + lim.max + '%' : '');
 })
  .catch(function (erro) { console.log(erro); });
+
+  carregarSensores(true);
+  setInterval(function () { carregarSensores(false); }, INTERVALO);
+
 }
