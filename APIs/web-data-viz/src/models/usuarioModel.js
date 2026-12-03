@@ -73,34 +73,19 @@ function buscarValoresKpis(){
     return database.executar(instrucaoSql);
 }
 
-function buscarHistorico(idSensor, periodo) {
-    var id = Number(idSensor);
-    var ancora = `(SELECT MAX(dataHora) FROM leitura WHERE fkSensor = ${id})`;
-    var instrucaoSql;
-
-    if (periodo == '24h') {
-    instrucaoSql = `
-        SELECT umidade, DATE_FORMAT(dataHora, '%H:%i:%s') AS rotulo
-        FROM (
-            SELECT umidade, dataHora
-            FROM leitura
-            WHERE fkSensor = ${id}
-            ORDER BY dataHora DESC
-            LIMIT 30
-        ) AS ultimas
-        ORDER BY dataHora ASC;`;
-} else {
-        var dias = periodo == '7d' ? 7 : 30;
-        instrucaoSql = `
-            SELECT ROUND(AVG(umidade), 1) AS umidade,
-                   DATE_FORMAT(MIN(dataHora), '%d/%m') AS rotulo
-            FROM leitura
-            WHERE fkSensor = ${id}
-              AND dataHora >= ${ancora} - INTERVAL ${dias} DAY
-            GROUP BY DATE(dataHora)
-            ORDER BY DATE(dataHora);`;
-    }
-    return database.executar(instrucaoSql);
+function buscarHistorico(idSensor) {
+ var id = Number(idSensor);
+ var instrucaoSql = `
+ SELECT umidade, DATE_FORMAT(dataHora, '%H:%i:%s') AS rotulo
+ FROM (
+ SELECT umidade, dataHora
+ FROM leitura
+ WHERE fkSensor = ${id}
+ ORDER BY dataHora DESC
+ LIMIT 30
+ ) AS ultimas
+ ORDER BY dataHora ASC;`;
+ return database.executar(instrucaoSql);
 }
 
 
