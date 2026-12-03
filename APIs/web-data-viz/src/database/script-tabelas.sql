@@ -262,3 +262,33 @@ select
         limit 1
     );
 
+ALTER TABLE zona ADD COLUMN fase VARCHAR(45);
+UPDATE zona SET fase = 'Florada'   WHERE idZona = 1;
+UPDATE zona SET fase = 'Granação'  WHERE idZona = 2;
+UPDATE zona SET fase = 'Maturação' WHERE idZona = 3;
+
+UPDATE sensor SET fkZona = 1 WHERE idSensor IN (4, 7);
+UPDATE sensor SET fkZona = 2 WHERE idSensor IN (5, 8, 10);
+UPDATE sensor SET fkZona = 3 WHERE idSensor IN (6, 9);
+UPDATE sensor SET fkPropriedade = 1 WHERE fkPropriedade IS NULL;
+
+UPDATE sensor SET nome = CONCAT('CT-', LPAD(idSensor, 3, '0')) WHERE nome IS NULL;
+
+CREATE OR REPLACE VIEW vw_valores_kpis AS
+SELECT s.idSensor AS id,
+       s.nome AS nome,
+       z.nome AS zona,
+       z.fase AS fase,
+       l.umidade AS umidade,
+       DATE_FORMAT(l.dataHora, '%d/%m %H:%i') AS hora
+FROM sensor s
+JOIN zona z ON z.idZona = s.fkZona
+JOIN leitura l ON l.idLeitura = (
+    SELECT l2.idLeitura
+    FROM leitura l2
+    WHERE l2.fkSensor = s.idSensor
+    ORDER BY l2.dataHora DESC, l2.idLeitura DESC
+    LIMIT 1
+);
+
+ALTER TABLE sensor DROP COLUMN fase;
