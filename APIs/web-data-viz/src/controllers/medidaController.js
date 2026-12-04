@@ -5,7 +5,7 @@ function buscarUltimasMedidas(req, res) {
     const limite_linhas = 7;
 
     var idLeitura = req.params.idEmpresa;
-    // var fkSensorLeitura = req.params.fkSensorLeitura
+    
 
     console.log(`Recuperando as ultimas ${limite_linhas} medidas`);
 
