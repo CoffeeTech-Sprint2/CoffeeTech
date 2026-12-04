@@ -5,7 +5,7 @@ const mysql = require('mysql2');
 
 // constantes para configurações
 const SERIAL_BAUD_RATE = 9600;
-const SERVIDOR_PORTA = 3300;
+const SERVIDOR_PORTA = 3307;
 
 // habilita ou desabilita a inserção de dados no banco de dados
 const HABILITAR_OPERACAO_INSERIR = true;
@@ -22,7 +22,7 @@ const serial = async (
             host: 'localhost',
             user: 'user_insert',
             password: 'Admin@123',
-            database: 'coffeetech',
+            database: 'coffeeTech',
             port: 3307
         }
         
