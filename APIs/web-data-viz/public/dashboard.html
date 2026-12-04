@@ -80,36 +80,7 @@
         </select>
       </div>
 
-      <!-- <div class="qualSensor">
-        <span class="nomeSensor">Sensor selecionado: <b> sentor leste</b></span>
-        <span class="nomeSensor">Selecione o setor: </span>
-        <select class="selectSensor">
-        <option value="1">Sensor leste</option>
-        <option value="2">Sensor sul</option>
-        </select>
-        </div> -->
     </div>
-
-    <!-- <div class="alerta">
-      <div class="caixinhaAlerta">
-
-        <svg class="alerta-icone" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 6 L44 40 H4 Z" />
-          <path d="M24 19 V29" />
-          <circle cx="24" cy="34" r="0.8" />
-        </svg>
-
-        <div class="alerta-texto">
-          <p class="alerta-titulo">Umidade no limite mínimo</p>
-          <p class="alerta-descricao">
-            O solo atingiu 39%, abaixo do nível mínimo recomendado para o café
-            Arábica. Considere irrigar a área nas próximas horas.
-          </p>
-        </div>
-
-        <span class="alerta-hora">Hoje, 20h00</span>
-      </div>
-    </div> -->
 
     <div class="alerta" id="alerta" style="display: none">
       <div class="caixinhaAlerta">
@@ -162,10 +133,6 @@
           <span class="kpi-ancora kpi_Min">Mínimo desejável: 40%</span>
         </div>
 
-        <!-- <div class="caixinhaKPIs kpi-alerta">
-                <span class="kpi-rotulo">Status do solo</span>
-                <span class="kpi-valor">Atenção</span>
-            </div> -->
       </div>
       <div class="grafico">
         <div class="tituloKPIs">
@@ -222,7 +189,7 @@
 
     <script>
 
-            // lê o sensor que veio da URL: dashboard.html?sensor=3&nome=CT-003&fase=Florada
+        
       const params = new URLSearchParams(window.location.search);
       const idSensor = params.get("sensor") || 1; // se abrir sem parâmetro, usa o sensor 1
       const nomeSensor = params.get("nome") || "CT-" + String(idSensor).padStart(3, "0");
@@ -252,99 +219,24 @@
       Chart.defaults.font.size = 13;
       Chart.defaults.color = "#5a4a3f";
 
-      // let meuGrafico = new Chart(ctx, {
-      //   type: "line",
-      //   data: {
-      //     labels: horas,
-      //     datasets: [
-      //       {
-      //         label: "% de umidade",
-      //         data: [49, 48, 47, 47, 43, 45, 45, 41, 39],
-      //         borderColor: "rgb(89, 67, 44)",
-      //         backgroundColor: "rgba(89, 67, 44, 0.10)",
-      //         borderWidth: 3,
-      //         tension: 0.3,
-      //         // fill: true,
-      //         pointBackgroundColor: "rgb(104, 34, 2)",
-      //         pointBorderColor: "#ffffff",
-      //         pointBorderWidth: 2,
-      //         pointRadius: 5,
-      //         pointHoverRadius: 7,
-      //       },
-      //       {
-      //         // Âncora: linha pontilhada no mínimo
-      //         label: "Mínimo (" + MINIMO + "%)",
-      //         data: horas.map(() => MINIMO),
-      //         borderColor: "rgb(104, 34, 2)",
-      //         borderWidth: 2,
-      //         borderDash: [6, 6],
-      //         pointRadius: 0,
-      //         pointHoverRadius: 0,
-      //         fill: false,
-      //       },
-      //       {
-      //         // Âncora: linha pontilhada no máximo
-      //         label: "Máximo (" + MAXIMO + "%)",
-      //         data: horas.map(() => MAXIMO),
-      //         borderColor: "rgb(104, 34, 2)",
-      //         borderWidth: 2,
-      //         borderDash: [6, 6],
-      //         pointRadius: 0,
-      //         pointHoverRadius: 0,
-      //         fill: false,
-      //       },
-      //     ],
-      //   },
-      //   options: {
-      //     responsive: true,
-      //     interaction: { mode: "index", intersect: false },
-      //     plugins: {
-      //       legend: {
-      //         position: "bottom",
-      //         labels: { usePointStyle: true, boxWidth: 8, padding: 20 },
-      //       },
-      //       tooltip: {
-      //         backgroundColor: "rgb(89, 67, 44)",
-      //         titleFont: { family: '"Outfit", sans-serif', weight: "600" },
-      //         padding: 12,
-      //         cornerRadius: 8,
-      //       },
-      //     },
-      //     scales: {
-      //       y: {
-      //         max: 100,
-      //         beginAtZero: true,
-      //         ticks: { callback: (v) => v + "%" },
-      //         grid: { color: "rgba(89, 67, 44, 0.10)" },
-      //         border: { display: false },
-      //       },
-      //       x: {
-      //         grid: { display: false },
-      //         border: { color: "rgba(89, 67, 44, 0.25)" },
-      //       },
-      //     },
-      //   },
-      // });
 
       let meuGrafico = new Chart(ctx, {
         type: "line",
         data: {
-          labels: [], // antes: horas fixas. Agora a API preenche
+          labels: [], 
           datasets: [
             {
               label: "% de umidade",
-              data: [], // antes: [49, 48, 47...]
-              // ... (mantenha o resto: borderColor, tension, etc.)
+              data: [], 
             },
             {
               label: "Mínimo (" + MINIMO + "%)",
-              data: [], // as linhas âncora também começam vazias
-              // ... (mantenha o resto)
+              data: [], 
             },
             {
               label: "Máximo (" + MAXIMO + "%)",
               data: [],
-              // ... (mantenha o resto)
+             
             },
             
           ],
@@ -374,27 +266,26 @@
             return resposta.json();
           })
           .then(function (dados) {
-            // dados = [{hora: "19h00", umidade: 41}, ...]
-            // map() extrai só as horas e só as umidades em dois arrays separados
+           
+    
             const labels = dados.map((d) => d.hora);
             const valores = dados.map((d) => Number(d.umidade));
 
-            meuGrafico.data.labels = labels; // eixo X
-            meuGrafico.data.datasets[0].data = valores; // linha principal
+            meuGrafico.data.labels = labels; 
+            meuGrafico.data.datasets[0].data = valores; 
 
-            // As linhas de mínimo e máximo precisam ter UM valor por ponto do eixo X,
-            // por isso usamos o tamanho de "labels" em vez da antiga constante "horas"
+            
             meuGrafico.data.datasets[1].data = labels.map(() => MINIMO);
             meuGrafico.data.datasets[2].data = labels.map(() => MAXIMO);
 
-            meuGrafico.update("none"); // "none" = atualiza sem animar (melhor com refresh frequente)
+            meuGrafico.update("none"); 
           })
           .catch(function (erro) {
             console.log(erro);
           });
       }
 
-      // Tabela de limites por fase: mais fácil de manter que vários if/else
+     
       const FASES = {
         1: { nome: "Crescimento Vegetativo", min: 60, max: 80 },
         2: { nome: "Dormência", min: 40, max: 50 },
