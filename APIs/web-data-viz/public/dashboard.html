@@ -324,56 +324,6 @@
         alertas();
       }
 
-      // function mudarLimiares() {
-      //   let faseAtual = slct_fase.value;
-      //   let nomeFaseAtual = "Dormência";
-
-      //   if (faseAtual == "1") {
-      //     MAXIMO = 80;
-      //     MINIMO = 60;
-      //     nomeFaseAtual = "Crescimento";
-      //   } else if (faseAtual == "2") {
-      //     MAXIMO = 50;
-      //     MINIMO = 40;
-      //     nomeFaseAtual = "Dormência";
-      //   } else if (faseAtual == "3") {
-      //     MAXIMO = 80;
-      //     MINIMO = 70;
-      //     nomeFaseAtual = "Florada";
-      //   } else if (faseAtual == "4") {
-      //     MAXIMO = 85;
-      //     MINIMO = 75;
-      //     nomeFaseAtual = "Granação";
-      //   } else if (faseAtual == "5") {
-      //     MAXIMO = 65;
-      //     MINIMO = 50;
-      //     nomeFaseAtual = "Maturação";
-      //   } else {
-      //     MAXIMO = 50;
-      //     MINIMO = 40;
-      //     nomeFaseAtual = "Colheita";
-      //   }
-      //   faseAtualNome.innerHTML = `Fase atual: <b>${nomeFaseAtual}</b>`;
-
-      //   document.querySelectorAll(".kpi_Min").forEach((el) => {
-      //     el.innerHTML = `Minimo desejável: ${MINIMO}%`;
-      //   });
-
-      //   document.querySelectorAll(".kpi_Max").forEach((el) => {
-      //     el.innerHTML = `Máximo desejável: ${MAXIMO}%`;
-      //   });
-
-      //   meuGrafico.data.datasets[1].data = horas.map(() => MINIMO);
-      //   meuGrafico.data.datasets[1].label = "Mínimo (" + MINIMO + "%)";
-
-      //   meuGrafico.data.datasets[2].data = horas.map(() => MAXIMO);
-      //   meuGrafico.data.datasets[2].label = "Máximo (" + MAXIMO + "%)";
-
-      //   meuGrafico.update();
-      // }
-
-      // Guarda os últimos valores recebidos, para reavaliar o alerta
-      // quando o usuário trocar a fase (sem esperar o próximo fetch)
       let umidadeAtualValor = null;
       let horaAtualValor = "";
 
