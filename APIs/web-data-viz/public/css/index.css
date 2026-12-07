@@ -14,14 +14,6 @@ body {
 }
 .home {
   min-height: 100vh;
-  background-image:
-    linear-gradient(
-      to top,
-      rgba(17, 37, 25, 1),
-      rgba(17, 37, 25, 0.6),
-      transparent
-    ),
-    url("https://images.unsplash.com/photo-1746367805612-bc46ff00bf9a?w=1600&h=900&fit=crop&auto=format");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
