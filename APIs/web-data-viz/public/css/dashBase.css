@@ -542,3 +542,26 @@
     margin-right: 18px;
   }
 }
+
+/* ==========================================================
+   FONTE: Outfit em tudo (texto, títulos e números)
+   ========================================================== */
+.dash-coffee .dash-conteudo,
+.dash-coffee .dash-conteudo *,
+.dash-coffee .footer,
+.dash-coffee .footer *,
+.dash-coffee .modalLimites,
+.dash-coffee .modalLimites * {
+  font-family: "Outfit", Arial, sans-serif !important;
+}
+
+/* títulos e números grandes em negrito, como no site */
+body.dash-coffee .containerPaiTitulo h2,
+body.dash-coffee .kpis strong,
+body.dash-coffee .histValor strong,
+body.dash-coffee .histValor > span,
+body.dash-coffee .cabecalhoTitulo,
+body.dash-coffee .caixinhaKPIs .kpi-valor,
+body.dash-coffee .modalTopo h2 {
+  font-weight: 600;
+}

@@ -237,7 +237,7 @@ function marcarAoVivo(ok) {
 
 // Gráfico de linha de água disponível com as linhas tracejadas dos limites.
 function criarGraficoAgua(canvas) {
-  Chart.defaults.font.family = '"Inter", "Outfit", Arial, sans-serif';
+  Chart.defaults.font.family = '"Outfit", Arial, sans-serif';
   Chart.defaults.font.size = 12;
   Chart.defaults.color = "#6b5d52";
 
