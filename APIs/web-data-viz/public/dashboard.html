@@ -4,23 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee Tech | Dashboard</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./css/reset.css" />
-    <link rel="stylesheet" href="./css/style.css" />
-    <link rel="stylesheet" href="css/dashboard.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/dashBase.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   </head>
-  <body>
+
+  <body class="dash-coffee">
     <header class="header">
       <div class="div-logo">
         <a href="index.html"
@@ -35,7 +35,7 @@
           <li><a href="index.html#secaoSobre">Sobre</a></li>
           <li><a href="index.html#secaoComoFunciona">Como Funciona</a></li>
           <li><a href="calculadora.html">Simulador</a></li>
-          <li><a href="dashboard_geral.html">Dashboard Geral</a></li> 
+          <li><a href="dashboard_geral.html">Dashboard Geral</a></li>
         </ul>
 
         <div class="menu-login">
@@ -45,31 +45,23 @@
       </nav>
     </header>
 
-<div class="cabecalhoSensor">
-  <a class="voltar" href="dashboard_geral.html">← Voltar para a visão geral</a>
+    <div class="dash-conteudo">
+      <!-- CABEÇALHO DO SENSOR -->
+      <div class="cabecalhoSensor">
+        <div class="cabecalhoLinha">
+          <a class="voltar" href="dashboard_geral.html" title="Voltar para a visão geral" aria-label="Voltar para a visão geral">←</a>
+          <h3 class="cabecalhoTitulo" id="tituloSensor">Sensor</h3>
+          <span class="seloFase" id="faseAtualNome">Fase: —</span>
+          <span class="pilula" id="limiteIrrigacao">Limite de irrigação: —</span>
+          <button type="button" class="btnLimites" onclick="abrirModalLimites(faseAtual.nome)">ⓘ Entenda os limites</button>
+          <span class="alerta-hora" id="alertaHora">Leitura das --h--</span>
+        </div>
+        <p class="cabecalhoRotulo sr-only">Monitoramento do sensor</p>
+        <p class="cabecalhoSub sr-only">Água disponível no solo em tempo real e histórico das leituras</p>
+      </div>
 
-  <div class="cabecalhoLinha">
-    <div>
-      <p class="cabecalhoRotulo">MONITORAMENTO DO SENSOR</p>
-      <h3 class="cabecalhoTitulo" id="tituloSensor">Sensor</h3>
-      <p class="cabecalhoSub">Umidade do solo em tempo real e histórico das leituras</p>
-    </div>
-
-    <div class="seloFase" id="faseAtualNome">
-      <span>Fase atual</span>
-      <b>Dormência</b>
-    </div>
-  </div>
-  <hr class="cabecalhoDivisoria" />
-</div>
-
-    <div class="sltSensor">
-      <div class="faseCafe">
-      <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()" style="display: none">
-      <option value="1">Crescimento Vegetativo</option>
-      ...
-    </select>
-  </div>
+      <!-- fase do sensor: escondido, vem da dashboard geral pela URL -->
+      <div class="sltSensor">
         <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()" style="display: none">
           <option value="1">Crescimento Vegetativo</option>
           <option value="2" selected>Dormência</option>
@@ -80,357 +72,294 @@
         </select>
       </div>
 
+      <main class="dashboard">
+        <!-- KPIs -->
+        <div class="containerKPIs">
+          <div class="tituloKPIs sr-only">
+            <h3>KPIs</h3>
+          </div>
+
+          <div class="caixinhaKPIs">
+            <span class="kpi-rotulo">Água disponível agora</span>
+            <span class="kpi-valor" id="spanUmidadeAtual">--%</span>
+            <span class="badge" id="spanAcaoAtual">Aguardando...</span>
+            <span class="kpi-ancora" id="spanLeituraSensor">leitura do sensor: --</span>
+          </div>
+
+          <div class="caixinhaKPIs">
+            <span class="kpi-rotulo">Mínima do dia</span>
+            <span class="kpi-valor" id="spanUmidadeMinima">--%</span>
+            <span class="kpi-ancora" id="descMinima">—</span>
+          </div>
+
+          <div class="caixinhaKPIs">
+            <span class="kpi-rotulo">Média do dia</span>
+            <span class="kpi-valor" id="spanMediaUmidade">--%</span>
+            <span class="kpi-ancora" id="descMedia">—</span>
+          </div>
+
+          <div class="caixinhaKPIs">
+            <span class="kpi-rotulo">Máxima do dia</span>
+            <span class="kpi-valor" id="spanUmidadeMaxima">--%</span>
+            <span class="kpi-ancora" id="descMaxima">—</span>
+          </div>
+        </div>
+
+        <!-- BARRA DE ÁGUA DISPONÍVEL + RECOMENDAÇÃO -->
+        <section class="painelAgua">
+          <p class="painelAgua-titulo">Água disponível no solo (capacidade de água disponível — CAD)</p>
+
+          <div class="barra-agua barra-grande" id="barraAgua">
+            <span class="marcador" id="marcadorAgua" style="left: 0%"></span>
+          </div>
+
+          <div class="barra-legenda">
+            <span>0% tanque vazio</span>
+            <span class="legendaLimite" id="legendaLimite">irrigar abaixo de --%</span>
+            <span>100% tanque cheio</span>
+          </div>
+
+          <div class="alerta" id="alerta">
+            <div class="caixinhaAlerta">
+              <div class="alerta-texto">
+                <p class="alerta-titulo" id="alertaTitulo">Aguardando leitura do sensor...</p>
+                <p class="alerta-descricao" id="alertaDescricao"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GRÁFICO -->
+        <div class="grafico">
+          <div class="tituloKPIs graficoTopo">
+            <div>
+              <h3>Água disponível nas últimas leituras</h3>
+              <p class="statusVivo">
+                <span class="ponto-vivo"></span><span id="statusAoVivo">Conectando...</span> · atualiza a cada 5 segundos
+              </p>
+            </div>
+
+            <div class="legendaGrafico">
+              <span class="leg leg-atencao">Limite de atenção</span>
+              <span class="leg leg-irrigacao">Limite de irrigação</span>
+            </div>
+          </div>
+
+          <div class="canva">
+            <canvas id="graficoUmidade" class="canva"></canvas>
+          </div>
+        </div>
+      </main>
     </div>
-
-    <div class="alerta" id="alerta" style="display: none">
-      <div class="caixinhaAlerta">
-        <svg class="alerta-icone" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 6 L44 40 H4 Z" />
-          <path d="M24 19 V29" />
-          <circle cx="24" cy="34" r="0.8" />
-        </svg>
-
-        <div class="alerta-texto">
-          <p class="alerta-titulo" id="alertaTitulo"></p>
-          <p class="alerta-descricao" id="alertaDescricao"></p>
-        </div>
-
-        <span class="alerta-hora" id="alertaHora"></span>
-      </div>
-    </div>
-
-    <main class="dashboard">
-      <div class="containerKPIs">
-        <div class="tituloKPIs">
-          <h3>KPIs</h3>
-        </div>
-
-        <div class="caixinhaKPIs">
-          <span class="kpi-rotulo">Umidade atual</span>
-          <span class="kpi-valor" id="spanUmidadeAtual">%</span>
-          <span class="kpi-ancora kpi_Max">Máximo desejável: 50%</span>
-          <span class="kpi-ancora kpi_Min">Mínimo desejável: 40%</span>
-        </div>
-
-        <div class="caixinhaKPIs">
-          <span class="kpi-rotulo">Mínima do dia</span>
-          <span class="kpi-valor" id="spanUmidadeMinima">%</span>
-          <span class="kpi-ancora kpi_Max">Máximo desejável: 50%</span>
-          <span class="kpi-ancora kpi_Min">Mínimo desejável: 40%</span>
-        </div>
-
-        <div class="caixinhaKPIs">
-          <span class="kpi-rotulo">Máxima do dia</span>
-          <span class="kpi-valor" id="spanUmidadeMaxima">%</span>
-          <span class="kpi-ancora kpi_Max">Máximo desejável: 50%</span>
-          <span class="kpi-ancora kpi_Min">Mínimo desejável: 40%</span>
-        </div>
-
-        <div class="caixinhaKPIs">
-          <span class="kpi-rotulo">Média do dia</span>
-          <span class="kpi-valor" id="spanMediaUmidade">%</span>
-          <span class="kpi-ancora kpi_Max">Máximo desejável: 50%</span>
-          <span class="kpi-ancora kpi_Min">Mínimo desejável: 40%</span>
-        </div>
-
-      </div>
-      <div class="grafico">
-        <div class="tituloKPIs">
-          <h3>Gráfico da % de umidade ao longo do dia</h3>
-        </div>
-
-        <div class="canva">
-          <canvas id="graficoUmidade" class="canva"></canvas>
-        </div>
-      </div>
-    </main>
 
     <footer class="footer">
-      <nav class="nav-footer">
-        <div class="container-logo">
-          <picture>
-            <img
-              src="img/logo.png"
-              alt="logo coffee tech"
-              class="footer-logo"
-            />
-            <h4 class="footer-titulo">Coffee Tech</h4>
-          </picture>
-
-          <p>
-            Monitoramento inteligente de umidade do solo para produtores de café
-            Arábica.
-          </p>
-        </div>
-
-        <div class="footer-menu">
-          <h4 class="footer-titulo">Navegação</h4>
-
-          <ul>
-            <li><a href="index.html">Início</a></li>
-            <li><a href="index.html#secaoSobre">Sobre</a></li>
-            <li><a href="index.html#secaoComoFunciona">Como Funciona</a></li>
-            <li><a href="calculadora.html">Calculadora</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
-            <li><a href="https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2">Fale conosco</a></li>
-          </ul>
-        </div>
-      </nav>
-
-      <div class="dev-info">
-        <h4>Desenvolvedores</h4>
-        <p class="desenvolvedores">
-          Arthur Lima dos Santos, Bruno Volpe Costa, Guilherme de Sousa
-          Pinheiro, Julia Carolina Brito dos Santos, Matheus de Souza Menino,
-          Nataly Rufino Pereira Gutierrez e Vinicius Augusto Alves de Almeida.
-        </p>
-      </div>
-      <p class="footer-copy">2026 Coffee Tech..</p>
+      <p class="footer-copy">
+        Coffee Tech · SPTech 1ADSA · 2026 ·
+        <a href="https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2" target="_blank">Fale conosco</a>
+      </p>
+      <p class="desenvolvedores">
+        Arthur Lima dos Santos, Bruno Volpe Costa, Guilherme de Sousa Pinheiro, Julia Carolina Brito dos Santos,
+        Matheus de Souza Menino, Nataly Rufino Pereira Gutierrez e Vinicius Augusto Alves de Almeida.
+      </p>
     </footer>
 
+    <script src="./js/agua.js"></script>
     <script>
+      const INTERVALO = 5000; // atualiza a cada 5 segundos
 
-        
+      // Dados que vêm da dashboard geral pela URL
       const params = new URLSearchParams(window.location.search);
       const idSensor = params.get("sensor") || 1; // se abrir sem parâmetro, usa o sensor 1
       const nomeSensor = params.get("nome") || "CT-" + String(idSensor).padStart(3, "0");
       const zonaSensor = params.get("zona");
       const faseUrl = params.get("fase");
-      document.getElementById("tituloSensor").innerHTML =
-      zonaSensor ? nomeSensor + " · " + zonaSensor : nomeSensor;
 
+      const tituloSensor = zonaSensor ? nomeSensor + " · " + zonaSensor : nomeSensor;
+      document.getElementById("tituloSensor").textContent = tituloSensor;
+      document.title = "Coffee Tech | " + tituloSensor;
 
-      const ctx = document.getElementById("graficoUmidade");
-      let MAXIMO = 50;
-      let MINIMO = 40;
-      const TOTAL = 100;
-      const horas = [
-        "12h00",
-        "13h00",
-        "14h00",
-        "15h00",
-        "16h00",
-        "17h00",
-        "18h00",
-        "19h00",
-        "20h00",
-      ];
-
-      Chart.defaults.font.family = '"Outfit", sans-serif';
-      Chart.defaults.font.size = 13;
-      Chart.defaults.color = "#5a4a3f";
-
-
-      let meuGrafico = new Chart(ctx, {
-        type: "line",
-        data: {
-          labels: [], 
-          datasets: [
-            {
-              label: "% de umidade",
-              data: [], 
-            },
-            {
-              label: "Mínimo (" + MINIMO + "%)",
-              data: [], 
-            },
-            {
-              label: "Máximo (" + MAXIMO + "%)",
-              data: [],
-             
-            },
-            
-          ],
-        },
-        options: {
-  responsive: true,
-  scales: {
-    y: {
-      min: 0,
-      max: 100,
-      beginAtZero: true,
-      ticks: { callback: (v) => v + "%" },
-      grid: { color: "rgba(89, 67, 44, 0.10)" },
-      border: { display: false },
-    },
-    x: {
-      grid: { display: false },
-      border: { color: "rgba(89, 67, 44, 0.25)" },
-    },
-  },
-},
-      });
-
-      function carregarGrafico() {
-        fetch("/usuarios/carregarGrafico/" + idSensor)
-          .then(function (resposta) {
-            return resposta.json();
-          })
-          .then(function (dados) {
-           
-    
-            const labels = dados.map((d) => d.hora);
-            const valores = dados.map((d) => Number(d.umidade));
-
-            meuGrafico.data.labels = labels; 
-            meuGrafico.data.datasets[0].data = valores; 
-
-            
-            meuGrafico.data.datasets[1].data = labels.map(() => MINIMO);
-            meuGrafico.data.datasets[2].data = labels.map(() => MAXIMO);
-
-            meuGrafico.update("none"); 
-          })
-          .catch(function (erro) {
-            console.log(erro);
-          });
+      // Deixa o select na fase do sensor que veio da outra dashboard
+      const slctFase = document.getElementById("slct_fase");
+      for (const opcao of slctFase.options) {
+        if (opcao.text.toLowerCase() == (faseUrl || "").trim().toLowerCase()) {
+          slctFase.value = opcao.value;
+        }
       }
 
-     
-      const FASES = {
-        1: { nome: "Crescimento Vegetativo", min: 60, max: 80 },
-        2: { nome: "Dormência", min: 40, max: 50 },
-        3: { nome: "Florada", min: 70, max: 80 },
-        4: { nome: "Granação", min: 75, max: 85 },
-        5: { nome: "Maturação", min: 50, max: 65 },
-        6: { nome: "Colheita", min: 40, max: 50 },
-      };
+      const meuGrafico = criarGraficoAgua(document.getElementById("graficoUmidade"));
 
+      let faseAtual = buscarFase(slctFase.options[slctFase.selectedIndex].text);
+      let leituraAtual = null;
+      let horaAtual = "";
+      let ultimosKpis = null;
+      let ultimasLeituras = { rotulos: [], valores: [] };
+
+      // Aceita a resposta como objeto ou como lista com 1 item
+      function primeiro(dados) {
+        return Array.isArray(dados) ? dados[0] || {} : dados || {};
+      }
+
+      function numero(valor) {
+        if (valor === null || valor === undefined || valor === "") return null;
+        const n = Number(valor);
+        return isNaN(n) ? null : n;
+      }
+
+      // ---------- FASE E LIMITES ----------
       function mudarLimiares() {
-        const fase = FASES[slct_fase.value];
-        MINIMO = fase.min;
-        MAXIMO = fase.max;
+        faseAtual = buscarFase(slctFase.options[slctFase.selectedIndex].text);
 
-        // Atualiza o texto "Fase atual"
-        document.getElementById("faseAtualNome").innerHTML =
-          `<span>Fase atual</span><b>${fase.nome}</b>`;
+        document.getElementById("faseAtualNome").textContent = "Fase: " + faseAtual.nome;
+        document.getElementById("limiteIrrigacao").textContent =
+          "Limite de irrigação: " + faseAtual.irrigar + "% de água disponível";
 
-        // Atualiza os textos de mínimo/máximo em todos os cards de KPI (agora com acento)
-        document.querySelectorAll(".kpi_Min").forEach((el) => {
-          el.innerHTML = `Mínimo desejável: ${MINIMO}%`;
-        });
-        document.querySelectorAll(".kpi_Max").forEach((el) => {
-          el.innerHTML = `Máximo desejável: ${MAXIMO}%`;
-        });
+        document.getElementById("barraAgua").style.background = gradienteBarra(faseAtual);
 
-        // Atualiza as linhas pontilhadas do gráfico usando a quantidade real de pontos
-        const qtd = meuGrafico.data.labels.length;
-        meuGrafico.data.datasets[1].data = Array(qtd).fill(MINIMO);
-        meuGrafico.data.datasets[1].label = "Mínimo (" + MINIMO + "%)";
-        meuGrafico.data.datasets[2].data = Array(qtd).fill(MAXIMO);
-        meuGrafico.data.datasets[2].label = "Máximo (" + MAXIMO + "%)";
-        meuGrafico.update();
+        const legenda = document.getElementById("legendaLimite");
+        legenda.textContent = "irrigar abaixo de " + faseAtual.irrigar + "%";
+        legenda.style.left = Math.min(75, Math.max(25, faseAtual.irrigar)) + "%";
 
-        // A mudança de fase pode transformar uma leitura normal em alerta (ou o contrário)
+        atualizarGraficoAgua(meuGrafico, ultimasLeituras.rotulos, ultimasLeituras.valores, faseAtual);
+        desenharKpis();
         alertas();
       }
 
-      let umidadeAtualValor = null;
-      let horaAtualValor = "";
-
+      // ---------- KPI "AGORA" + RECOMENDAÇÃO ----------
       function alertas() {
         const caixa = document.getElementById("alerta");
+        const badge = document.getElementById("spanAcaoAtual");
 
-        // Ainda não chegou nenhuma leitura: não mostra nada
-        if (umidadeAtualValor === null) {
-          caixa.style.display = "none";
+        // Ainda não chegou nenhuma leitura
+        if (leituraAtual === null) {
+          document.getElementById("alertaTitulo").textContent = "Aguardando leitura do sensor...";
+          document.getElementById("alertaDescricao").textContent = "";
+          badge.textContent = "Aguardando...";
+          badge.className = "badge";
           return;
         }
 
-        if (umidadeAtualValor < MINIMO) {
-          // Abaixo do mínimo da fase atual
-          document.getElementById("alertaTitulo").innerHTML =
-            "Umidade abaixo do mínimo";
-          document.getElementById("alertaDescricao").innerHTML =
-            `O solo está com ${umidadeAtualValor}%, abaixo do mínimo de ${MINIMO}% para esta fase. ` +
-            `Considere irrigar a área nas próximas horas.`;
-          document.getElementById("alertaHora").innerHTML =
-            "Hoje, " + horaAtualValor;
-          caixa.style.display = "block";
-        } else if (umidadeAtualValor > MAXIMO) {
-          // Acima do máximo da fase atual
-          document.getElementById("alertaTitulo").innerHTML =
-            "Umidade acima do máximo";
-          document.getElementById("alertaDescricao").innerHTML =
-            `O solo está com ${umidadeAtualValor}%, acima do máximo de ${MAXIMO}% para esta fase. ` +
-            `Evite irrigar e verifique a drenagem.`;
-          document.getElementById("alertaHora").innerHTML =
-            "Hoje, " + horaAtualValor;
-          caixa.style.display = "block";
-        } else {
-          // Dentro da faixa ideal: esconde o alerta
-          caixa.style.display = "none";
-        }
+        const av = avaliarAgua(leituraAtual, faseAtual.nome);
+
+        const valor = document.getElementById("spanUmidadeAtual");
+        valor.textContent = formatarPct(av.agua);
+        valor.dataset.status = av.classe;
+
+        badge.textContent = av.acao;
+        badge.className = "badge " + av.classe;
+
+        document.getElementById("spanLeituraSensor").textContent =
+          "leitura do sensor: " + formatarPct(av.leitura);
+        document.getElementById("marcadorAgua").style.left = av.agua + "%";
+
+        document.getElementById("alertaTitulo").textContent = av.titulo;
+        document.getElementById("alertaDescricao").textContent = av.descricao;
+        caixa.dataset.status = av.classe;
+
+        document.getElementById("alertaHora").textContent = "Leitura das " + formatarHora(horaAtual);
       }
 
+      // ---------- KPIs DO DIA ----------
+      function desenharKpis() {
+        if (!ultimosKpis) return;
+
+        const itens = [
+          ["spanUmidadeMinima", "descMinima", ultimosKpis.menor],
+          ["spanMediaUmidade", "descMedia", ultimosKpis.media],
+          ["spanUmidadeMaxima", "descMaxima", ultimosKpis.maior],
+        ];
+
+        itens.forEach(function (k) {
+          const valor = document.getElementById(k[0]);
+          const desc = document.getElementById(k[1]);
+
+          if (k[2] === null) {
+            valor.textContent = "--%";
+            desc.textContent = "sem leituras hoje";
+            return;
+          }
+
+          const agua = aguaDisponivel(k[2]);
+          const nivel = descreverNivel(agua, faseAtual);
+
+          valor.textContent = formatarPct(agua);
+          desc.textContent = nivel.texto;
+          desc.dataset.status = nivel.classe;
+        });
+      }
+
+      // ---------- BUSCA NA API ----------
       function carregarUmidadeAtual() {
-        fetch("/usuarios/carregarUmidadeAtual")
+        fetch("/usuarios/carregarUmidadeAtual/" + idSensor, { cache: "no-store" })
           .then(function (resposta) {
+            if (!resposta.ok) throw new Error("Erro " + resposta.status);
             return resposta.json();
           })
           .then(function (dados) {
-            document.getElementById("spanUmidadeAtual").innerHTML =
-              dados.umidadeAtual + "%";
-
-            // Guarda os valores e reavalia o alerta com o dado novo
-            umidadeAtualValor = Number(dados.umidadeAtual);
-            horaAtualValor = dados.horaAtual;
+            const d = primeiro(dados);
+            leituraAtual = numero(d.umidadeAtual);
+            // se a API não mandar a hora, usa a última hora do gráfico
+            horaAtual = d.horaAtual || ultimasLeituras.rotulos[ultimasLeituras.rotulos.length - 1] || "";
             alertas();
+            marcarAoVivo(true);
           })
           .catch(function (erro) {
             console.log(erro);
-          });
-      }
-
-      function carregarUmidadeAtual() {
-        fetch("/usuarios/carregarUmidadeAtual/" + idSensor)
-          .then(function (resposta) {
-            return resposta.json();
-          })
-          .then(function (dados) {
-            document.getElementById("spanUmidadeAtual").innerHTML =
-              dados.umidadeAtual + "%";
-          })
-          .catch(function (erro) {
-            console.log(erro);
+            marcarAoVivo(false);
           });
       }
 
       function carregarKpis() {
-          fetch("/usuarios/carregarKpis/" + idSensor)
+        fetch("/usuarios/carregarKpis/" + idSensor, { cache: "no-store" })
           .then(function (resposta) {
+            if (!resposta.ok) throw new Error("Erro " + resposta.status);
             return resposta.json();
           })
           .then(function (dados) {
-            document.getElementById("spanUmidadeMinima").innerHTML =
-              dados.menorUmidade + "%";
-            document.getElementById("spanUmidadeMaxima").innerHTML =
-              dados.maiorUmidade + "%";
-            document.getElementById("spanMediaUmidade").innerHTML =
-              dados.mediaUmidade + "%";
+            const d = primeiro(dados);
+            ultimosKpis = {
+              menor: numero(d.menorUmidade),
+              media: numero(d.mediaUmidade),
+              maior: numero(d.maiorUmidade),
+            };
+            desenharKpis();
           })
           .catch(function (erro) {
             console.log(erro);
           });
       }
+
+      function carregarGrafico() {
+        fetch("/usuarios/carregarGrafico/" + idSensor, { cache: "no-store" })
+          .then(function (resposta) {
+            if (!resposta.ok) throw new Error("Erro " + resposta.status);
+            return resposta.json();
+          })
+          .then(function (dados) {
+            ultimasLeituras = {
+              rotulos: dados.map(function (d) {
+                return d.hora;
+              }),
+              valores: dados.map(function (d) {
+                return Number(d.umidade);
+              }),
+            };
+            atualizarGraficoAgua(meuGrafico, ultimasLeituras.rotulos, ultimasLeituras.valores, faseAtual);
+          })
+          .catch(function (erro) {
+            console.log(erro);
+          });
+      }
+
       // Junta tudo que precisa ser atualizado em uma função só
-      
       function atualizarDashboard() {
-        mudarLimiares();
-        carregarUmidadeAtual(); // KPI "Umidade atual" (+ alerta)
-        carregarKpis(); // mínima, máxima e média do dia
+        carregarUmidadeAtual(); // KPI "Água disponível agora" + recomendação
+        carregarKpis(); // mínima, média e máxima do dia
         carregarGrafico(); // pontos do gráfico
       }
 
-      // deixa o select na fase do sensor que veio da outra dashboard
-      for (const v in FASES) {
-        if (FASES[v].nome.toLowerCase() == (faseUrl || "").toLowerCase()) {
-          slct_fase.value = v;
-        }
-      }
-
+      mudarLimiares(); // aplica a fase (barra, limites, textos)
       atualizarDashboard(); // carrega assim que a página abre
-      setInterval(atualizarDashboard, 5000); // repete a cada 5 s
+      setInterval(atualizarDashboard, INTERVALO);
     </script>
   </body>
 </html>
