@@ -3,37 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard Geral</title>
+    <title>Coffee Tech | Visão da plantação</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/index.css" />
+    <link rel="stylesheet" href="./css/dashBase.css" />
     <link rel="stylesheet" href="./css/dashboardGeral.css" />
-
-    <style>
-      .acoesHist {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .btnTelaCheia {
-        border: none;
-        background-color: #5a3a2a;
-        color: #fff;
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 12px;
-        cursor: pointer;
-      }
-
-      .btnTelaCheia:hover {
-        background-color: #3d2418;
-      }
-    </style>
   </head>
 
-  <body>
+  <body class="dash-coffee">
     <header class="header">
       <div class="div-logo">
         <a href="#">
@@ -49,733 +35,635 @@
       </nav>
     </header>
 
-    <div class="alerta">
-      <h4 id="alertaTitulo">0 sensores em nível crítico!</h4>
-      <p id="alertaTexto">Umidade da plantação: todas as zonas!</p>
-    </div>
-
-    <div class="containerPaiTitulo">
-      <div>
-        <h4>VISÃO DA PLANTAÇÃO</h4>
-        <h2>Cada leitura, uma decisão melhor.</h2>
-        <h4>Café Arábica / Monitoramento do solo</h4>
-      </div>
-    </div>
-
-    <div class="containerpaikpi">
-      <div class="kpis">
-        <h5>Sensores monitorados</h5>
-        <p>
-          <strong id="kpiTotal">0</strong>
-          <span id="kpiZonas">Distribuídos em 0 zonas</span>
-        </p>
+    <main class="dash-conteudo">
+      <!-- TÍTULO -->
+      <div class="containerPaiTitulo">
+        <div class="tituloLinha">
+          <h2>Visão da plantação</h2>
+          <span class="pilula">Água disponível no solo · Café Arábica</span>
+          <button type="button" class="btnLimites" onclick="abrirModalLimites()">ⓘ Entenda os limites</button>
+        </div>
+        <div class="tituloDireita">
+          <span class="statusVivo"><span class="ponto-vivo"></span><span id="statusAoVivo">Conectando...</span></span>
+          <span class="caixa-data" id="dataAtual">--/--, --:--</span>
+        </div>
       </div>
 
-      <div class="kpis">
-        <h5>Nível crítico</h5>
-        <p><strong id="kpiCritico">00</strong> Prioridade de avaliação</p>
-      </div>
+      <!-- ALERTA -->
+      <div class="alerta" style="display: none">
+        <svg class="alertaIcone" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 L22.5 20.5 H1.5 Z" />
+        </svg>
 
-      <div class="kpis">
-        <h5>Em atenção</h5>
-        <p><strong id="kpiAtencao">00</strong> Acompanhar a evolução</p>
-      </div>
-
-      <div class="kpis">
-        <h5>Em faixa adequada</h5>
-        <p><strong id="kpiNormal">00</strong> Manter acompanhamento</p>
-      </div>
-    </div>
-
-    <div class="divPaifiltro">
-      <div class="selectfiltro">
-        <span>Zona / Seção da plantação</span>
-        <select>
-          <option value="">todas as zonas</option>
-        </select>
-      </div>
-
-      <div class="selectfiltro">
-        <span>nivel de atenção</span>
-        <select>
-          <option value="">todos os niveis</option>
-          <option value="Crítico">Crítico</option>
-          <option value="Atenção">Atenção</option>
-          <option value="Normal">Normal</option>
-        </select>
-      </div>
-
-      <div class="selectfiltro">
-        <span>CT-XXX</span>
-        <input type="text" placeholder="Pesquisar sensor" />
-      </div>
-
-      <div class="limpar-filtro">
-        <span onclick="limpar()">Limpar filtros</span>
-      </div>
-
-      <div class="selectfiltro">
-        <h4>Escopo: todas as zonas</h4>
-        <p>0 sensores encontrados</p>
-      </div>
-    </div>
-
-    <div class="containerBaixo">
-      <section class="painelSensores">
-        <div class="painelTopo">
-          <div>
-            <h3>Sensores da plantação</h3>
-            <p>Selecione uma linha para consultar o histórico individual.</p>
-          </div>
-
-          <span id="totalSensores">0 sensores</span>
+        <div class="alertaTextos">
+          <h4 id="alertaTitulo"></h4>
+          <p id="alertaTexto"></p>
         </div>
 
-        <div class="tabelaScroll">
-          <table class="tabelaSensores">
-            <thead>
-              <tr>
-                <th>Sensor</th>
-                <th>Zona / Seção</th>
-                <th>Última umidade</th>
-                <th>Situação</th>
-              </tr>
-            </thead>
+        <button type="button" class="btnFiltroAgua" id="btnSoAgua" onclick="alternarSoAgua()">
+          Mostrar só quem precisa de água
+        </button>
+      </div>
 
-            <tbody id="corpoTabela"></tbody>
-          </table>
-        </div>
-
-        <div class="tabelaRodape">
-          <span id="faixaSensores">0 sensores</span>
-          <span>Prioridade: maior atenção</span>
-          <div class="paginacao" id="paginacao"></div>
-        </div>
-      </section>
-
-      <section class="painelHistorico">
-        <div class="painelTopo">
-          <div>
-            <h3>Histórico individual</h3>
-            <p id="histSub">—</p>
-          </div>
-
-          <div class="acoesHist">
-            <span class="badge normal" id="histBadge">—</span>
-            <button class="btnTelaCheia" onclick="abrirTelaCheia()">
-              ⛶ Tela cheia
-            </button>
-          </div>
-        </div>
-
-        <div class="histValor">
-          <small>ÚLTIMA UMIDADE</small>
-          <strong id="histUmid">--</strong>
-          <span>%</span>
-          <em id="histHora">Aguardando leitura...</em>
-        </div>
-
-        <span class="graficoEixo">Umidade (%)</span>
-
-        <div id="grafico" style="position: relative; height: 240px">
-          <canvas id="canvasGrafico"></canvas>
-        </div>
-
-        <p id="histNota">Aguardando histórico...</p>
-      </section>
-    </div>
-
-    <footer class="footer">
-      <nav class="nav-footer">
-        <div class="container-logo">
-          <picture>
-            <img
-              src="img/logo.png"
-              alt="logo coffee tech"
-              class="footer-logo"
-            />
-            <h4 class="footer-titulo">Coffee Tech</h4>
-          </picture>
-
+      <!-- KPIs -->
+      <section class="containerpaikpi">
+        <div class="kpis kpiTotalCard">
+          <h5>Sensores monitorados</h5>
           <p>
-            Monitoramento inteligente de umidade do solo para produtores de café
-            Arábica.
+            <strong id="kpiTotal">0</strong>
+            <span id="kpiZonas">em 0 zonas</span>
           </p>
         </div>
 
-        <div class="footer-menu">
-          <h4 class="footer-titulo">Navegação</h4>
-
-          <ul>
-            <li><a href="index.html">Início</a></li>
-            <li><a href="index.html#secaoSobre">Sobre</a></li>
-            <li><a href="index.html#secaoComoFunciona">Como Funciona</a></li>
-            <li><a href="calculadora.html">Calculadora</a></li>
-            <li><a href="dashboard_geral.html">Dashboard</a></li>
-          </ul>
+        <div class="kpis kpiStatus kpiCardAlerta">
+          <p><strong id="kpiCritico">0</strong></p>
+          <h5>Alerta</h5>
         </div>
-      </nav>
 
-      <div class="dev-info">
-        <h4>Desenvolvedores</h4>
+        <div class="kpis kpiStatus kpiCardAtencao">
+          <p><strong id="kpiAtencao">0</strong></p>
+          <h5>Atenção</h5>
+        </div>
 
-        <p class="desenvolvedores">
-          Arthur Lima dos Santos, Bruno Volpe Costa, Guilherme de Sousa
-          Pinheiro, Julia Carolina Brito dos Santos, Matheus de Souza Menino,
-          Nataly Rufino Pereira Gutierrez e Vinicius Augusto Alves de Almeida.
-        </p>
+        <div class="kpis kpiStatus kpiCardOk">
+          <p><strong id="kpiNormal">0</strong></p>
+          <h5>OK</h5>
+        </div>
+      </section>
+
+      <div class="containerBaixo">
+        <!-- LISTA DE SENSORES -->
+        <section class="painelSensores">
+          <div class="painelTopo">
+            <div>
+              <h3>Sensores</h3>
+              <span id="totalSensores">0 sensores</span>
+            </div>
+
+            <div class="divPaifiltro">
+              <div class="selectfiltro">
+                <span class="sr-only">Zona / Seção da plantação</span>
+                <select>
+                  <option value="">Todas as zonas</option>
+                </select>
+              </div>
+
+              <!-- filtro de nível: escondido, usado pelo botão do alerta -->
+              <div class="selectfiltro filtroNivel">
+                <span>Nível de atenção</span>
+                <select>
+                  <option value="">Todos os níveis</option>
+                  <option value="Crítico">Alerta</option>
+                  <option value="Atenção">Atenção</option>
+                  <option value="Normal">OK</option>
+                </select>
+              </div>
+
+              <!-- filtro de fase: fica depois do de nível no HTML para não mudar a ordem dos selects -->
+              <div class="selectfiltro">
+                <span class="sr-only">Fase atual</span>
+                <select id="filtroFase">
+                  <option value="">Todas as fases</option>
+                </select>
+              </div>
+
+              <div class="selectfiltro">
+                <span class="sr-only">Pesquisar sensor</span>
+                <input type="text" placeholder="Buscar CT-001" />
+              </div>
+
+              <div class="limpar-filtro" style="display: none">
+                <span onclick="limpar()">Limpar filtros</span>
+              </div>
+
+              <!-- escopo: escondido na tela, continua sendo atualizado pelo JS -->
+              <div class="selectfiltro escopoFiltro">
+                <h4>Escopo: todas as zonas</h4>
+                <p>0 sensores encontrados</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabelaScroll">
+            <table class="tabelaSensores">
+              <thead>
+                <tr>
+                  <th>Sensor</th>
+                  <th>Água disponível</th>
+                  <th>Situação</th>
+                </tr>
+              </thead>
+
+              <tbody id="corpoTabela"></tbody>
+            </table>
+          </div>
+
+          <div class="tabelaRodape">
+            <div class="paginacao" id="paginacao"></div>
+            <span id="faixaSensores" class="sr-only">0 sensores</span>
+            <span class="notaPrioridade">Ordenados por prioridade: quem precisa de água primeiro.</span>
+          </div>
+        </section>
+
+        <!-- SENSOR SELECIONADO -->
+        <section class="painelHistorico">
+          <div class="painelTopo">
+            <div>
+              <h3 id="histTitulo">—</h3>
+              <p id="histSub">—</p>
+            </div>
+
+            <div class="acoesHist">
+              <span class="badge normal" id="histBadge">—</span>
+            </div>
+          </div>
+
+          <div class="histValor">
+            <small class="sr-only">Água disponível agora</small>
+            <strong id="histUmid">--</strong>
+            <span>% disponível</span>
+            <em id="histHora">Aguardando leitura...</em>
+          </div>
+
+          <div class="histRecomendacao" id="histRecomendacao">
+            <strong id="histRecTitulo">Aguardando leitura...</strong>
+            <p id="histRecTexto"></p>
+          </div>
+
+          <div class="legendaGrafico">
+            <span class="leg leg-atencao">Limite de atenção</span>
+            <span class="leg leg-irrigacao">Limite de irrigação</span>
+          </div>
+
+          <span class="graficoEixo sr-only">Água disponível (%)</span>
+
+          <div id="grafico">
+            <canvas id="canvasGrafico"></canvas>
+          </div>
+
+          <p id="histNota" class="histNota">Aguardando histórico...</p>
+
+          <button type="button" class="btnTelaCheia" onclick="abrirTelaCheia()">
+            Abrir painel do sensor →
+          </button>
+        </section>
       </div>
+    </main>
 
-      <p class="footer-copy">2026 Coffee Tech..</p>
+    <footer class="footer">
+      <p class="footer-copy">
+        Coffee Tech · SPTech 1ADSA · 2026 ·
+        <a href="https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2" target="_blank">Fale conosco</a>
+      </p>
+      <p class="desenvolvedores">
+        Arthur Lima dos Santos, Bruno Volpe Costa, Guilherme de Sousa Pinheiro, Julia Carolina Brito dos Santos,
+        Matheus de Souza Menino, Nataly Rufino Pereira Gutierrez e Vinicius Augusto Alves de Almeida.
+      </p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="./js/agua.js"></script>
+    <script>
+      var ORDEM = { Crítico: 0, Atenção: 1, Normal: 2 };
+      var NIVEIS = ["", "Crítico", "Atenção", "Normal"];
+      var POR_PAGINA = 5;
+      var INTERVALO = 5000; // atualiza a cada 5 segundos
+
+      var sensores = [];
+      var lista = [];
+      var pagina = 1;
+      var selecionado = null;
+      var soPrecisaAgua = false;
+      var graficoUmidade = null;
+
+      var selects = document.querySelectorAll(".selectfiltro select");
+      var campoBusca = document.querySelector(".selectfiltro input");
+      var filtroFase = document.getElementById("filtroFase");
+      var escopo = document.querySelector(".divPaifiltro .selectfiltro:last-child");
+
+      // ---------- DADOS ----------
+      function carregarSensores(primeiraVez) {
+        fetch("/usuarios/buscarValoresKpis", { cache: "no-store" })
+          .then(function (resposta) {
+            if (!resposta.ok) throw new Error("Erro " + resposta.status);
+            return resposta.json();
+          })
+          .then(function (json) {
+            var idAtual = selecionado ? selecionado.id : null;
+
+            sensores = [];
+
+            for (var i = 0; i < json.length; i++) {
+              var j = json[i];
+              var avaliacao = avaliarAgua(j.umidade, j.fase);
+
+              sensores.push({
+                numero: j.id,
+                id: j.nome || "CT-" + String(j.id).padStart(3, "0"),
+                zona: j.zona,
+                fase: j.fase || avaliacao.fase.nome,
+                leitura: avaliacao.leitura,
+                agua: avaliacao.agua,
+                hora: j.hora,
+                status: avaliacao.status,
+                avaliacao: avaliacao,
+              });
+            }
+
+            // Prioridade: alerta → atenção → ok; dentro de cada grupo, quem tem menos água primeiro.
+            sensores.sort(function (a, b) {
+              if (ORDEM[a.status] != ORDEM[b.status]) return ORDEM[a.status] - ORDEM[b.status];
+              if (a.avaliacao.leituraCritica != b.avaliacao.leituraCritica) {
+                return a.avaliacao.leituraCritica ? -1 : 1;
+              }
+              if (a.agua != b.agua) return a.agua - b.agua;
+              return a.numero - b.numero;
+            });
+
+            selecionado = (idAtual && buscarSensor(idAtual)) || sensores[0] || null;
+
+            montarFiltroZonas();
+            montarFiltroFases();
+            desenharKpis();
+            filtrar(true);
+            desenharHistorico();
+            marcarAoVivo(true);
+          })
+          .catch(function (erro) {
+            console.error("ERRO AO CARREGAR SENSORES:", erro);
+            marcarAoVivo(false);
+          });
+      }
+
+      function buscarSensor(id) {
+        for (var i = 0; i < sensores.length; i++) {
+          if (sensores[i].id == id) return sensores[i];
+        }
+        return null;
+      }
+
+      // ---------- KPIs E ALERTA ----------
+      function desenharKpis() {
+        var c = 0,
+          a = 0,
+          n = 0,
+          criticas = 0,
+          precisam = 0,
+          zonas = [],
+          zonasAgua = [];
+
+        for (var i = 0; i < sensores.length; i++) {
+          var s = sensores[i];
+
+          if (zonas.indexOf(s.zona) == -1) zonas.push(s.zona);
+
+          if (s.status == "Crítico") c++;
+          else if (s.status == "Atenção") a++;
+          else n++;
+
+          if (s.avaliacao.leituraCritica) criticas++;
+
+          if (s.avaliacao.precisaAgua) {
+            precisam++;
+            if (zonasAgua.indexOf(s.zona) == -1) zonasAgua.push(s.zona);
+          }
+        }
+
+        document.getElementById("kpiTotal").textContent = sensores.length;
+        document.getElementById("kpiZonas").textContent =
+          "em " + zonas.length + (zonas.length == 1 ? " zona" : " zonas");
+        document.getElementById("kpiCritico").textContent = c;
+        document.getElementById("kpiAtencao").textContent = a;
+        document.getElementById("kpiNormal").textContent = n;
+
+        // Se ninguém precisa mais de água, desliga o filtro do botão.
+        if (precisam == 0 && soPrecisaAgua) {
+          soPrecisaAgua = false;
+          atualizarBotaoAgua();
+        }
+
+        var caixa = document.querySelector(".alerta");
+        var titulo = document.getElementById("alertaTitulo");
+        var texto = document.getElementById("alertaTexto");
+
+        if (criticas > 0) {
+          titulo.textContent =
+            criticas + (criticas == 1 ? " sensor com leitura crítica" : " sensores com leitura crítica");
+          texto.textContent = "Leitura abaixo do ponto de murcha — confira se o sensor está bem instalado.";
+
+          var outros = precisam - criticas;
+          if (outros > 0) {
+            texto.textContent +=
+              " Outros " + outros + (outros == 1 ? " sensor precisa" : " sensores precisam") + " de irrigação.";
+          }
+          caixa.style.display = "";
+        } else if (precisam > 0) {
+          titulo.textContent =
+            precisam + (precisam == 1 ? " sensor precisa de irrigação" : " sensores precisam de irrigação");
+          texto.textContent = "Irrigar em: " + zonasAgua.sort().join(", ") + ".";
+          caixa.style.display = "";
+        } else {
+          caixa.style.display = "none";
+        }
+      }
+
+      function alternarSoAgua() {
+        soPrecisaAgua = !soPrecisaAgua;
+        atualizarBotaoAgua();
+        filtrar(false);
+      }
+
+      function atualizarBotaoAgua() {
+        document.getElementById("btnSoAgua").textContent = soPrecisaAgua
+          ? "Mostrar todos os sensores"
+          : "Mostrar só quem precisa de água";
+      }
+
+      // ---------- FILTROS ----------
+      function montarFiltroZonas() {
+        var atual = selects[0].value;
+        var nomes = [];
+
+        for (var i = 0; i < sensores.length; i++) {
+          if (nomes.indexOf(sensores[i].zona) == -1) nomes.push(sensores[i].zona);
+        }
+
+        nomes.sort();
+
+        var html = '<option value="">Todas as zonas</option>';
+        for (var k = 0; k < nomes.length; k++) {
+          html += '<option value="' + esc(nomes[k]) + '">' + esc(nomes[k]) + "</option>";
+        }
+
+        selects[0].innerHTML = html;
+        selects[0].value = nomes.indexOf(atual) == -1 ? "" : atual;
+      }
+
+      // Monta a lista de fases na ordem do ciclo do café, só com as fases que têm sensor.
+      function montarFiltroFases() {
+        var atual = filtroFase.value;
+        var html = '<option value="">Todas as fases</option>';
+        var existe = false;
+
+        for (var f = 0; f < FASES_CAFE.length; f++) {
+          var nome = FASES_CAFE[f].nome;
+          var qtd = 0;
+
+          for (var i = 0; i < sensores.length; i++) {
+            if (sensores[i].avaliacao.fase.nome == nome) qtd++;
+          }
+
+          if (qtd > 0) {
+            html += '<option value="' + esc(nome) + '">' + esc(nome) + " (" + qtd + ")</option>";
+            if (nome == atual) existe = true;
+          }
+        }
+
+        filtroFase.innerHTML = html;
+        filtroFase.value = existe ? atual : "";
+      }
+
+      function filtrar(manterPagina) {
+        var zona = selects[0].value;
+        var nivel = NIVEIS[selects[1].selectedIndex];
+        var fase = filtroFase.value;
+        var busca = campoBusca.value.trim().toUpperCase();
+
+        lista = [];
+
+        for (var i = 0; i < sensores.length; i++) {
+          var s = sensores[i];
+
+          if (zona != "" && s.zona != zona) continue;
+          if (nivel != "" && s.status != nivel) continue;
+          if (fase != "" && s.avaliacao.fase.nome != fase) continue;
+          if (busca != "" && s.id.toUpperCase().indexOf(busca) == -1) continue;
+          if (soPrecisaAgua && !s.avaliacao.precisaAgua) continue;
+
+          lista.push(s);
+        }
+
+        var totalPaginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+        pagina = manterPagina === true ? Math.min(pagina, totalPaginas) : 1;
+
+        escopo.querySelector("h4").textContent = zona == "" ? "Escopo: todas as zonas" : "Escopo: " + zona;
+        escopo.querySelector("p").textContent =
+          lista.length + (lista.length == 1 ? " sensor encontrado" : " sensores encontrados");
+
+        document.getElementById("totalSensores").textContent =
+          lista.length + (lista.length == 1 ? " sensor" : " sensores");
+
+        var temFiltro = zona != "" || nivel != "" || fase != "" || busca != "" || soPrecisaAgua;
+        document.querySelector(".limpar-filtro").style.display = temFiltro ? "" : "none";
+
+        desenharTabela();
+      }
+
+      function limpar() {
+        selects[0].selectedIndex = 0;
+        selects[1].selectedIndex = 0;
+        filtroFase.selectedIndex = 0;
+        campoBusca.value = "";
+        soPrecisaAgua = false;
+        atualizarBotaoAgua();
+        filtrar(false);
+      }
+
+      selects[0].onchange = function () {
+        filtrar(false);
+      };
+      selects[1].onchange = function () {
+        filtrar(false);
+      };
+      filtroFase.onchange = function () {
+        filtrar(false);
+      };
+      campoBusca.oninput = function () {
+        filtrar(false);
+      };
+
+      // ---------- TABELA ----------
+      function barraHtml(s) {
+        return (
+          '<div class="barra-agua" style="background:' +
+          gradienteBarra(s.avaliacao.fase) +
+          '"><span class="marcador" style="left:' +
+          s.agua +
+          '%"></span></div>'
+        );
+      }
+
+      function criarLinha(s) {
+        var tr = document.createElement("tr");
+
+        tr.tabIndex = 0;
+        tr.title = "Leitura do sensor: " + formatarPct(s.leitura) + " · " + s.hora;
+
+        if (selecionado && s.id == selecionado.id) tr.className = "selecionada";
+
+        tr.innerHTML =
+          "<td><strong>" +
+          esc(s.id) +
+          '</strong><span class="hora">' +
+          esc(s.zona) +
+          " · " +
+          esc(s.fase) +
+          "</span></td>" +
+          '<td><div class="aguaCelula"><strong>' +
+          formatarPct(s.agua) +
+          "</strong>" +
+          barraHtml(s) +
+          "</div></td>" +
+          '<td><span class="badge ' +
+          s.avaliacao.classe +
+          '">' +
+          s.avaliacao.rotulo +
+          "</span></td>";
+
+        tr.onclick = function () {
+          selecionar(s.id);
+        };
+        tr.onkeydown = function (e) {
+          if (e.key == "Enter") selecionar(s.id);
+        };
+
+        return tr;
+      }
+
+      function desenharTabela() {
+        var corpo = document.getElementById("corpoTabela");
+        corpo.innerHTML = "";
+
+        var inicio = (pagina - 1) * POR_PAGINA;
+        var fim = Math.min(inicio + POR_PAGINA, lista.length);
+
+        if (lista.length == 0) {
+          corpo.innerHTML = '<tr><td colspan="3" class="vazio">Nenhum sensor encontrado.</td></tr>';
+          document.getElementById("faixaSensores").textContent = "0 sensores";
+        } else {
+          for (var i = inicio; i < fim; i++) corpo.appendChild(criarLinha(lista[i]));
+          document.getElementById("faixaSensores").textContent =
+            inicio + 1 + "–" + fim + " de " + lista.length + " sensores";
+        }
+
+        desenharPaginacao();
+      }
+
+      function desenharPaginacao() {
+        var total = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+        var caixa = document.getElementById("paginacao");
+        caixa.innerHTML = "";
+
+        var anterior = document.createElement("button");
+        anterior.textContent = "← Anterior";
+        anterior.disabled = pagina <= 1;
+        anterior.onclick = function () {
+          irParaPagina(pagina - 1);
+        };
+
+        var info = document.createElement("span");
+        info.className = "paginaInfo";
+        info.textContent = "Página " + pagina + " de " + total;
+
+        var proxima = document.createElement("button");
+        proxima.textContent = "Próxima →";
+        proxima.disabled = pagina >= total;
+        proxima.onclick = function () {
+          irParaPagina(pagina + 1);
+        };
+
+        caixa.appendChild(anterior);
+        caixa.appendChild(info);
+        caixa.appendChild(proxima);
+      }
+
+      function irParaPagina(numero) {
+        pagina = numero;
+        desenharTabela();
+      }
+
+      function selecionar(id) {
+        selecionado = buscarSensor(id);
+        desenharTabela();
+        desenharHistorico();
+      }
+
+      // ---------- PAINEL DO SENSOR SELECIONADO ----------
+      function abrirTelaCheia() {
+        if (!selecionado) return;
+
+        window.location.href =
+          "dashboard.html?sensor=" +
+          selecionado.numero +
+          "&nome=" +
+          encodeURIComponent(selecionado.id) +
+          "&zona=" +
+          encodeURIComponent(selecionado.zona) +
+          "&fase=" +
+          encodeURIComponent(selecionado.fase);
+      }
+
+      function desenharHistorico() {
+        var s = selecionado;
+        if (!s) return;
+
+        var av = s.avaliacao;
+
+        document.getElementById("histTitulo").textContent = s.id;
+        document.getElementById("histSub").textContent = s.zona + " · Fase: " + s.fase;
+        document.getElementById("histUmid").textContent = formatarNumero(s.agua);
+        document.getElementById("histHora").textContent =
+          "Leitura às " + s.hora + " · sensor: " + formatarPct(s.leitura);
+
+        var etiqueta = document.getElementById("histBadge");
+        etiqueta.textContent = av.rotulo;
+        etiqueta.className = "badge " + av.classe;
+
+        var rec = document.getElementById("histRecomendacao");
+        rec.className = "histRecomendacao " + av.classe;
+        document.getElementById("histRecTitulo").textContent = av.titulo;
+        document.getElementById("histRecTexto").textContent = av.descricao;
+
+        desenharGrafico(s);
+      }
+
+      function desenharGrafico(sensor) {
+        fetch("/usuarios/buscarHistorico/" + sensor.numero, { cache: "no-store" })
+          .then(function (resposta) {
+            if (!resposta.ok) throw new Error("Erro " + resposta.status);
+            return resposta.json();
+          })
+          .then(function (dados) {
+            // Se o usuário já clicou em outro sensor, ignora esta resposta.
+            if (!selecionado || sensor.id !== selecionado.id) return;
+
+            var rotulos = [];
+            var leituras = [];
+
+            for (var i = 0; i < dados.length; i++) {
+              rotulos.push(dados[i].rotulo);
+              leituras.push(Number(dados[i].umidade));
+            }
+
+            if (graficoUmidade == null) {
+              graficoUmidade = criarGraficoAgua(document.getElementById("canvasGrafico"));
+            }
+
+            var fase = sensor.avaliacao.fase;
+            atualizarGraficoAgua(graficoUmidade, rotulos, leituras, fase);
+
+            document.getElementById("histNota").textContent =
+              "Últimas " + dados.length + " leituras · irrigar abaixo de " + fase.irrigar + "% de água disponível";
+          })
+          .catch(function (erro) {
+            console.error("ERRO AO CARREGAR O GRÁFICO:", erro);
+          });
+      }
+
+      carregarSensores(true);
+      setInterval(function () {
+        carregarSensores(false);
+      }, INTERVALO);
+    </script>
   </body>
 </html>
-<script>
-  console.log("JAVASCRIPT INICIADO!");
-
-  var LIMITES = {
-    "Crescimento vegetativo": { min: 60, max: 80 },
-    Dormência: { min: 40, max: 50 },
-    Florada: { min: 70, max: 80 },
-    Granação: { min: 75, max: 85 },
-    Maturação: { min: 50, max: 65 },
-    Colheita: { min: 40, max: 50 },
-  };
-
-  var ORDEM = { Crítico: 0, Atenção: 1, Normal: 2 };
-  var CLASSES = { Crítico: "critico", Atenção: "atencao", Normal: "normal" };
-  var NIVEIS = ["", "Crítico", "Atenção", "Normal"];
-  var POR_PAGINA = 5;
-
-  var MARGEM_ATENCAO = 5;
-  var INTERVALO = 10000;
-
-  var sensores = [];
-  var lista = [];
-  var pagina = 1;
-  var selecionado = null;
-
-  var graficoUmidade = null;
-
-  function desvio(umid, fase) {
-    var lim = LIMITES[fase];
-
-    if (!lim) return 0;
-
-    var d = 0;
-
-    if (umid < lim.min) d = lim.min - umid;
-    else if (umid > lim.max) d = umid - lim.max;
-
-    return Math.round(d * 10) / 10;
-  }
-
-  function situacao(umid, fase) {
-    var d = desvio(umid, fase);
-
-    if (d == 0) return "Normal";
-    if (d <= MARGEM_ATENCAO) return "Atenção";
-
-    return "Crítico";
-  }
-
-  function formatar(numero) {
-    return numero.toFixed(1).replace(".", ",");
-  }
-
-  var selects = document.querySelectorAll(".selectfiltro select");
-  var campoBusca = document.querySelector(".selectfiltro input");
-  var escopo = document.querySelector(".divPaifiltro .selectfiltro:last-child");
-
-  function carregarSensores(primeiraVez) {
-    console.log("1 - Iniciando carregamento dos sensores");
-
-    fetch("/usuarios/buscarValoresKpis", { cache: "no-store" })
-      .then(function (resposta) {
-        console.log("2 - Resposta recebida:", resposta.status);
-
-        if (!resposta.ok) {
-          throw new Error("Erro " + resposta.status);
-        }
-
-        return resposta.json();
-      })
-      .then(function (json) {
-        console.log("3 - Dados recebidos:", json);
-
-        var idAtual = selecionado ? selecionado.id : null;
-
-        sensores = [];
-
-        for (var i = 0; i < json.length; i++) {
-          var j = json[i];
-          var umid = Number(j.umidade);
-
-          sensores.push({
-            numero: j.id,
-            id: j.nome || "CT-" + String(j.id).padStart(3, "0"),
-            zona: j.zona,
-            fase: j.fase,
-            umid: umid,
-            hora: j.hora,
-            desvio: desvio(umid, j.fase),
-            status: situacao(umid, j.fase),
-          });
-        }
-
-        sensores.sort(function (a, b) {
-          if (ORDEM[a.status] != ORDEM[b.status]) {
-            return ORDEM[a.status] - ORDEM[b.status];
-          }
-
-          if (b.desvio != a.desvio) {
-            return b.desvio - a.desvio;
-          }
-
-          return a.numero - b.numero;
-        });
-
-        selecionado = (idAtual && buscarSensor(idAtual)) || sensores[0];
-
-        if (primeiraVez) montarFiltroZonas();
-
-        desenharKpis();
-        filtrar(true);
-        desenharHistorico();
-      })
-      .catch(function (erro) {
-        console.error("ERRO AO CARREGAR SENSORES:", erro);
-      });
-  }
-
-  function buscarSensor(id) {
-    for (var i = 0; i < sensores.length; i++) {
-      if (sensores[i].id == id) return sensores[i];
-    }
-
-    return null;
-  }
-
-  function desenharKpis() {
-    var c = 0,
-      a = 0,
-      n = 0,
-      zonas = [],
-      zonasCriticas = [];
-
-    for (var i = 0; i < sensores.length; i++) {
-      var s = sensores[i];
-
-      if (zonas.indexOf(s.zona) == -1) zonas.push(s.zona);
-
-      if (s.status == "Crítico") {
-        c++;
-
-        if (zonasCriticas.indexOf(s.zona) == -1) {
-          zonasCriticas.push(s.zona);
-        }
-      } else if (s.status == "Atenção") {
-        a++;
-      } else {
-        n++;
-      }
-    }
-
-    document.getElementById("kpiTotal").textContent = sensores.length;
-
-    document.getElementById("kpiZonas").textContent =
-      "Distribuídos em " +
-      zonas.length +
-      (zonas.length == 1 ? " zona" : " zonas");
-
-    document.getElementById("kpiCritico").textContent = String(c).padStart(
-      2,
-      "0",
-    );
-    document.getElementById("kpiAtencao").textContent = String(a).padStart(
-      2,
-      "0",
-    );
-    document.getElementById("kpiNormal").textContent = String(n).padStart(
-      2,
-      "0",
-    );
-
-    document.querySelector(".alerta").style.display = c == 0 ? "none" : "";
-
-    document.getElementById("alertaTitulo").textContent =
-      c +
-      (c == 1 ? " sensor em nível crítico!" : " sensores em nível crítico!");
-
-    document.getElementById("alertaTexto").textContent =
-      "Umidade da plantação: " + zonasCriticas.sort().join(", ");
-  }
-
-  function montarFiltroZonas() {
-    var nomes = [];
-
-    for (var i = 0; i < sensores.length; i++) {
-      if (nomes.indexOf(sensores[i].zona) == -1) {
-        nomes.push(sensores[i].zona);
-      }
-    }
-
-    nomes.sort();
-
-    var html = '<option value="">todas as zonas</option>';
-
-    for (var k = 0; k < nomes.length; k++) {
-      html += '<option value="' + nomes[k] + '">' + nomes[k] + "</option>";
-    }
-
-    selects[0].innerHTML = html;
-  }
-
-  function filtrar(manterPagina) {
-    var zona = selects[0].value;
-    var nivel = NIVEIS[selects[1].selectedIndex];
-    var busca = campoBusca.value.trim().toUpperCase();
-
-    lista = [];
-
-    for (var i = 0; i < sensores.length; i++) {
-      var s = sensores[i];
-
-      if (zona != "" && s.zona != zona) continue;
-      if (nivel != "" && s.status != nivel) continue;
-      if (busca != "" && s.id.toUpperCase().indexOf(busca) == -1) continue;
-
-      lista.push(s);
-    }
-
-    var totalPaginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
-
-    pagina = manterPagina === true ? Math.min(pagina, totalPaginas) : 1;
-
-    escopo.querySelector("h4").textContent =
-      zona == "" ? "Escopo: todas as zonas" : "Escopo: " + zona;
-
-    escopo.querySelector("p").textContent =
-      lista.length +
-      (lista.length == 1 ? " sensor encontrado" : " sensores encontrados");
-
-    document.getElementById("totalSensores").textContent =
-      lista.length + (lista.length == 1 ? " sensor" : " sensores");
-
-    desenharTabela();
-  }
-
-  function limpar() {
-    selects[0].selectedIndex = 0;
-    selects[1].selectedIndex = 0;
-    campoBusca.value = "";
-
-    filtrar(false);
-  }
-
-  selects[0].onchange = function () {
-    filtrar(false);
-  };
-
-  selects[1].onchange = function () {
-    filtrar(false);
-  };
-
-  campoBusca.oninput = function () {
-    filtrar(false);
-  };
-
-  function criarLinha(s) {
-    var tr = document.createElement("tr");
-
-    tr.tabIndex = 0;
-
-    if (selecionado && s.id == selecionado.id) {
-      tr.className = "selecionada";
-    }
-
-    tr.innerHTML =
-      "<td><strong>" +
-      s.id +
-      "</strong>" +
-      (tr.className == "selecionada"
-        ? '<span class="tag">Selecionado</span>'
-        : "") +
-      "</td>" +
-      "<td>" +
-      s.zona +
-      '<span class="hora">' +
-      s.fase +
-      "</span></td>" +
-      "<td><strong>" +
-      formatar(s.umid) +
-      '%</strong><span class="hora">' +
-      s.hora +
-      "</span></td>" +
-      '<td><span class="badge ' +
-      CLASSES[s.status] +
-      '">' +
-      s.status +
-      "</span></td>";
-
-    tr.onclick = function () {
-      selecionar(s.id);
-    };
-
-    tr.onkeydown = function (e) {
-      if (e.key == "Enter") selecionar(s.id);
-    };
-
-    return tr;
-  }
-
-  function desenharTabela() {
-    var corpo = document.getElementById("corpoTabela");
-
-    corpo.innerHTML = "";
-
-    var inicio = (pagina - 1) * POR_PAGINA;
-    var fim = Math.min(inicio + POR_PAGINA, lista.length);
-
-    if (lista.length == 0) {
-      corpo.innerHTML =
-        '<tr><td colspan="4" class="vazio">Nenhum sensor encontrado.</td></tr>';
-
-      document.getElementById("faixaSensores").textContent = "0 sensores";
-    } else {
-      for (var i = inicio; i < fim; i++) {
-        corpo.appendChild(criarLinha(lista[i]));
-      }
-
-      document.getElementById("faixaSensores").textContent =
-        inicio + 1 + "–" + fim + " de " + lista.length + " sensores";
-    }
-
-    desenharPaginacao();
-  }
-
-  function desenharPaginacao() {
-    var total = Math.ceil(lista.length / POR_PAGINA);
-    var caixa = document.getElementById("paginacao");
-
-    caixa.innerHTML = "";
-
-    var anterior = document.createElement("button");
-
-    anterior.textContent = "Anterior";
-    anterior.disabled = pagina <= 1;
-
-    anterior.onclick = function () {
-      irParaPagina(pagina - 1);
-    };
-
-    caixa.appendChild(anterior);
-
-    for (var p = 1; p <= total; p++) {
-      caixa.appendChild(criarBotaoPagina(p));
-    }
-
-    var proxima = document.createElement("button");
-
-    proxima.textContent = "Próxima";
-    proxima.disabled = pagina >= total;
-
-    proxima.onclick = function () {
-      irParaPagina(pagina + 1);
-    };
-
-    caixa.appendChild(proxima);
-  }
-
-  function criarBotaoPagina(numero) {
-    var botao = document.createElement("button");
-
-    botao.textContent = numero;
-
-    if (numero == pagina) {
-      botao.className = "ativo";
-    }
-
-    botao.onclick = function () {
-      irParaPagina(numero);
-    };
-
-    return botao;
-  }
-
-  function irParaPagina(numero) {
-    pagina = numero;
-    desenharTabela();
-  }
-
-  function selecionar(id) {
-    selecionado = buscarSensor(id);
-
-    desenharTabela();
-    desenharHistorico();
-  }
-
-  function abrirTelaCheia() {
-    if (!selecionado) return;
-
-    window.location.href =
-      "dashboard.html?sensor=" +
-      selecionado.numero +
-      "&nome=" +
-      encodeURIComponent(selecionado.id) +
-      "&zona=" +
-      encodeURIComponent(selecionado.zona) +
-      "&fase=" +
-      encodeURIComponent(selecionado.fase);
-  }
-
-  function desenharHistorico() {
-    var s = selecionado;
-
-    if (!s) return;
-
-    document.getElementById("histSub").textContent =
-      s.id + " / " + s.zona + " / " + s.fase;
-
-    document.getElementById("histUmid").textContent = formatar(s.umid);
-
-    document.getElementById("histHora").textContent =
-      "Última leitura: " + s.hora;
-
-    var etiqueta = document.getElementById("histBadge");
-
-    etiqueta.textContent = s.status;
-    etiqueta.className = "badge " + CLASSES[s.status];
-
-    desenharGrafico(s);
-  }
-
-  function desenharGrafico(sensor) {
-    console.log("5 - Entrou no gráfico:", sensor);
-
-    fetch("/usuarios/buscarHistorico/" + sensor.numero, {
-      cache: "no-store",
-    })
-      .then(function (resposta) {
-        console.log("6 - Resposta do histórico:", resposta.status);
-
-        if (!resposta.ok) {
-          throw new Error("Erro " + resposta.status);
-        }
-
-        return resposta.json();
-      })
-      .then(function (dados) {
-        console.log("7 - Dados do histórico:", dados);
-
-        // Se o usuário já clicou em outro sensor, ignora esta resposta.
-        if (!selecionado || sensor.id !== selecionado.id) return;
-
-        var rotulos = [];
-        var umidades = [];
-
-        for (var i = 0; i < dados.length; i++) {
-          rotulos.push(dados[i].rotulo);
-          umidades.push(Number(dados[i].umidade));
-        }
-
-        // Linhas tracejadas com o mínimo e o máximo ideais da fase.
-        var lim = LIMITES[sensor.fase];
-
-        var minimos = [];
-        var maximos = [];
-
-        for (var k = 0; k < umidades.length; k++) {
-          minimos.push(lim ? lim.min : null);
-          maximos.push(lim ? lim.max : null);
-        }
-
-        if (graficoUmidade == null) {
-          graficoUmidade = new Chart(document.getElementById("canvasGrafico"), {
-            type: "line",
-
-            data: {
-              labels: rotulos,
-
-              datasets: [
-                {
-                  label: "Umidade (%)",
-                  data: umidades,
-                  borderColor: "#4a2c1d",
-                  backgroundColor: "#4a2c1d",
-                  borderWidth: 2,
-                  tension: 0.3,
-                },
-                {
-                  label: "Mínimo ideal",
-                  data: minimos,
-                  borderColor: "#6b8e4e",
-                  borderDash: [6, 4],
-                  borderWidth: 1,
-                  pointRadius: 0,
-                },
-                {
-                  label: "Máximo ideal",
-                  data: maximos,
-                  borderColor: "#6b8e4e",
-                  borderDash: [6, 4],
-                  borderWidth: 1,
-                  pointRadius: 0,
-                },
-              ],
-            },
-
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-
-              scales: {
-                y: {
-                  min: 0,
-                  max: 100,
-                },
-              },
-
-              plugins: {
-                legend: {
-                  position: "bottom",
-                },
-              },
-            },
-          });
-        } else {
-          graficoUmidade.data.labels = rotulos;
-
-          graficoUmidade.data.datasets[0].data = umidades;
-          graficoUmidade.data.datasets[1].data = minimos;
-          graficoUmidade.data.datasets[2].data = maximos;
-
-          graficoUmidade.update("none");
-        }
-
-        document.getElementById("histNota").textContent =
-          "Últimas 30 leituras" +
-          (lim
-            ? " · Faixa ideal (" +
-              sensor.fase +
-              "): " +
-              lim.min +
-              "–" +
-              lim.max +
-              "%"
-            : "");
-      })
-      .catch(function (erro) {
-        console.error("ERRO AO CARREGAR O GRÁFICO:", erro);
-      });
-  }
-
-  carregarSensores(true);
-
-  // Atualiza os dados a cada 5 segundos.
-  setInterval(function () {
-    carregarSensores(false);
-  }, INTERVALO);
-</script>
