@@ -29,7 +29,6 @@
 
 /* Fonte e cores só no conteúdo das dashboards (fora da navbar) */
 .dash-coffee .dash-conteudo,
-.dash-coffee .footer,
 .dash-coffee .modalLimites {
   color: var(--texto);
   font-family: "Inter", "Outfit", Arial, sans-serif;
@@ -190,35 +189,6 @@
   border-color: #d96b6b;
 }
 
-/* ---------- RODAPÉ ---------- */
-.dash-coffee .footer {
-  display: block;
-  height: auto;
-  margin: 0;
-  padding: 24px 16px 32px;
-  background: none;
-  border: none;
-  text-align: center;
-  color: var(--texto-suave);
-}
-
-.dash-coffee .footer-copy {
-  margin: 0;
-  font-size: 12px;
-  color: var(--texto-suave);
-}
-
-.dash-coffee .footer-copy a {
-  color: inherit;
-}
-
-.dash-coffee .footer .desenvolvedores {
-  max-width: 720px;
-  margin: 6px auto 0;
-  font-size: 11px;
-  line-height: 1.5;
-  color: #9a8b7e;
-}
 
 /* Some da tela, mas continua no HTML (e para leitores de tela). */
 .dash-coffee .sr-only {
@@ -548,8 +518,6 @@
    ========================================================== */
 .dash-coffee .dash-conteudo,
 .dash-coffee .dash-conteudo *,
-.dash-coffee .footer,
-.dash-coffee .footer *,
 .dash-coffee .modalLimites,
 .dash-coffee .modalLimites * {
   font-family: "Outfit", Arial, sans-serif !important;
