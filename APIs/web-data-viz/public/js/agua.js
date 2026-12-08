@@ -1,0 +1,428 @@
+/* ==========================================================
+   Coffee Tech — regras de água disponível no solo
+   Usado pela dashboard_geral.html e pela dashboard.html
+   (as duas telas usam as MESMAS regras, sem copiar código).
+   ========================================================== */
+
+// Parâmetros do solo, na mesma escala da leitura do sensor (%).
+// PMP = ponto de murcha permanente | CC = capacidade de campo.
+// Ajuste com a análise de solo da fazenda.
+var SOLO = {
+  PMP: 18,
+  CC: 32,
+  PROFUNDIDADE_RAIZ_MM: 600, // camada de solo explorada pelas raízes
+  EFICIENCIA_IRRIGACAO: 0.85, // gotejamento costuma ficar entre 0,85 e 0,95
+};
+
+// Limite de irrigação de cada fase: abaixo deste % de água disponível, irrigar.
+// Na dormência o limite é baixo de propósito: um período mais seco
+// ajuda a uniformizar a florada do café arábica.
+// RASCUNHO: valores e explicações provisórios, aguardando os limiares definitivos do grupo.
+var FASES_CAFE = [
+  {
+    nome: "Crescimento vegetativo",
+    irrigar: 50,
+    explicacao: "A planta está formando ramos e folhas novas, então precisa de água constante.",
+  },
+  {
+    nome: "Dormência",
+    irrigar: 20,
+    explicacao: "O limite é baixo de propósito: um período mais seco ajuda a uniformizar a florada.",
+  },
+  {
+    nome: "Florada",
+    irrigar: 60,
+    explicacao: "Fase sensível: a falta de água pode fazer as flores caírem.",
+  },
+  {
+    nome: "Granação",
+    irrigar: 60,
+    explicacao: "Os grãos estão enchendo; a falta de água reduz o tamanho e o peso.",
+  },
+  {
+    nome: "Maturação",
+    irrigar: 50,
+    explicacao: "Dá para reduzir a água; o excesso pode atrasar a maturação.",
+  },
+  {
+    nome: "Colheita",
+    irrigar: 50,
+    explicacao: "Um solo mais seco facilita a colheita e a secagem dos grãos.",
+  },
+];
+
+// Mostra o aviso de "rascunho" no modal. Troque para false quando os valores forem os definitivos.
+var LIMITES_RASCUNHO = true;
+
+var MARGEM_ATENCAO = 10; // até 10 p.p. acima do limite de irrigação = "atenção"
+var LIMITE_UMIDO = 85; // acima disso o solo está muito úmido
+var LIMITE_ENCHARCADO = 95; // acima disso o solo está encharcado
+
+var ROTULOS_STATUS = { Crítico: "Alerta", Atenção: "Atenção", Normal: "OK" };
+var CLASSES_STATUS = { Crítico: "critico", Atenção: "atencao", Normal: "normal" };
+
+var CORES = {
+  vermelho: "#c9605a",
+  amarelo: "#d4a64f",
+  verde: "#8aab6c",
+  linha: "#3b2418",
+  limiteAtencao: "#d4a64f",
+  limiteIrrigacao: "#d96b6b",
+};
+
+// Procura a fase pelo nome, sem ligar para maiúsculas/minúsculas.
+function buscarFase(nome) {
+  var alvo = String(nome || "").trim().toLowerCase();
+  var achada = null;
+
+  for (var i = 0; i < FASES_CAFE.length; i++) {
+    if (FASES_CAFE[i].nome.toLowerCase() == alvo) achada = FASES_CAFE[i];
+  }
+
+  if (!achada) {
+    console.warn("Fase não encontrada:", nome, "— usando limite padrão de 50%.");
+    achada = { nome: nome || "Fase não informada", irrigar: 50 };
+  }
+
+  return {
+    nome: achada.nome,
+    irrigar: achada.irrigar,
+    atencao: achada.irrigar + MARGEM_ATENCAO,
+  };
+}
+
+// Converte a leitura do sensor em % de água disponível (0% = ponto de murcha, 100% = capacidade de campo).
+function aguaDisponivel(leitura) {
+  var agua = ((Number(leitura) - SOLO.PMP) / (SOLO.CC - SOLO.PMP)) * 100;
+  agua = Math.max(0, Math.min(100, agua));
+  return Math.round(agua * 10) / 10;
+}
+
+// Quantos mm de água repõem o solo até a capacidade de campo.
+function laminaSugerida(leitura) {
+  var falta = (SOLO.CC - Number(leitura)) / 100;
+  return Math.max(0, Math.round((falta * SOLO.PROFUNDIDADE_RAIZ_MM) / SOLO.EFICIENCIA_IRRIGACAO));
+}
+
+function formatarNumero(n) {
+  return Number(n).toFixed(1).replace(".", ",");
+}
+
+function formatarPct(n) {
+  return formatarNumero(n) + "%";
+}
+
+// Decide a situação do sensor e o que o produtor deve fazer.
+function avaliarAgua(leitura, nomeFase) {
+  var fase = buscarFase(nomeFase);
+  var agua = aguaDisponivel(leitura);
+
+  var r = {
+    leitura: Number(leitura),
+    agua: agua,
+    fase: fase,
+    precisaAgua: false,
+    leituraCritica: false,
+  };
+
+  if (r.leitura <= SOLO.PMP) {
+    r.status = "Crítico";
+    r.acao = "Verificar sensor";
+    r.precisaAgua = true;
+    r.leituraCritica = true;
+    r.titulo = "Leitura abaixo do ponto de murcha";
+    r.descricao =
+      "Confira o sensor (pode estar desconectado ou com erro) ou avalie estresse hídrico severo na planta.";
+  } else if (agua < fase.irrigar) {
+    r.status = "Crítico";
+    r.acao = "Irrigar agora";
+    r.precisaAgua = true;
+    r.titulo = "Avalie irrigar";
+    r.descricao =
+      formatarNumero(fase.irrigar - agua) +
+      " p.p. abaixo do limite de " +
+      fase.irrigar +
+      "% de água disponível desta fase. Lâmina sugerida: " +
+      laminaSugerida(leitura) +
+      " mm.";
+  } else if (agua >= LIMITE_ENCHARCADO) {
+    r.status = "Crítico";
+    r.acao = "Não irrigar";
+    r.titulo = "Solo encharcado";
+    r.descricao = "Água disponível acima de " + LIMITE_ENCHARCADO + "%. Não irrigue e verifique a drenagem desta área.";
+  } else if (agua < fase.atencao) {
+    r.status = "Atenção";
+    r.acao = "Irrigar em breve";
+    r.titulo = "Acompanhe";
+    r.descricao =
+      "Perto do limite de irrigação (" + fase.irrigar + "%). Programe a irrigação para as próximas horas.";
+  } else if (agua > LIMITE_UMIDO) {
+    r.status = "Atenção";
+    r.acao = "Evitar irrigar";
+    r.titulo = "Solo bem úmido";
+    r.descricao = "Água disponível acima de " + LIMITE_UMIDO + "%. Não é preciso irrigar agora.";
+  } else {
+    r.status = "Normal";
+    r.acao = "Não precisa irrigar";
+    r.titulo = "Água adequada";
+    r.descricao = "Dentro da faixa ideal para a fase " + fase.nome + ".";
+  }
+
+  r.rotulo = ROTULOS_STATUS[r.status];
+  r.classe = CLASSES_STATUS[r.status];
+  return r;
+}
+
+// Frase curta para os KPIs de mínima, média e máxima.
+function descreverNivel(agua, fase) {
+  if (agua < fase.irrigar) return { texto: "abaixo do limite de irrigação", classe: "critico" };
+  if (agua < fase.atencao) return { texto: "perto do limite de irrigação", classe: "atencao" };
+  if (agua >= LIMITE_ENCHARCADO) return { texto: "solo encharcado", classe: "critico" };
+  if (agua > LIMITE_UMIDO) return { texto: "solo muito úmido", classe: "atencao" };
+  return { texto: "água disponível confortável", classe: "normal" };
+}
+
+// Fundo colorido da barra: vermelho (irrigar) → amarelo → verde → amarelo → vermelho (encharcado).
+function gradienteBarra(fase) {
+  var i = fase.irrigar;
+  var a = fase.atencao;
+  return (
+    "linear-gradient(to right, " +
+    CORES.vermelho + " 0% " + i + "%, " +
+    CORES.amarelo + " " + i + "% " + a + "%, " +
+    CORES.verde + " " + a + "% " + LIMITE_UMIDO + "%, " +
+    CORES.amarelo + " " + LIMITE_UMIDO + "% " + LIMITE_ENCHARCADO + "%, " +
+    CORES.vermelho + " " + LIMITE_ENCHARCADO + "% 100%)"
+  );
+}
+
+// Evita que um texto vindo do banco quebre o HTML.
+function esc(texto) {
+  return String(texto == null ? "" : texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// "17:05:00" → "17h05"
+function formatarHora(hora) {
+  if (!hora) return "--h--";
+  var m = String(hora).match(/(\d{1,2}):(\d{2})/);
+  return m ? m[1].padStart(2, "0") + "h" + m[2] : String(hora);
+}
+
+// Atualiza o "Ao vivo · atualizado às ..." do topo.
+function marcarAoVivo(ok) {
+  var status = document.getElementById("statusAoVivo");
+  var ponto = document.querySelector(".ponto-vivo");
+  var data = document.getElementById("dataAtual");
+  var agora = new Date();
+
+  if (ponto) ponto.classList.toggle("offline", !ok);
+
+  if (status) {
+    status.textContent = ok
+      ? "Ao vivo · atualizado às " + agora.toLocaleTimeString("pt-BR")
+      : "Sem conexão · tentando de novo";
+  }
+
+  if (data && ok) {
+    data.textContent =
+      agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) +
+      ", " +
+      agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+}
+
+// Gráfico de linha de água disponível com as linhas tracejadas dos limites.
+function criarGraficoAgua(canvas) {
+  Chart.defaults.font.family = '"Inter", "Outfit", Arial, sans-serif';
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = "#6b5d52";
+
+  return new Chart(canvas, {
+    type: "line",
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: "Água disponível",
+          data: [],
+          borderColor: CORES.linha,
+          backgroundColor: CORES.linha,
+          borderWidth: 2,
+          tension: 0.4,
+          pointRadius: function (c) {
+            return c.dataIndex === c.dataset.data.length - 1 ? 4 : 0;
+          },
+          pointHoverRadius: 5,
+        },
+        {
+          label: "Limite de atenção",
+          data: [],
+          borderColor: CORES.limiteAtencao,
+          borderDash: [5, 4],
+          borderWidth: 1.2,
+          pointRadius: 0,
+        },
+        {
+          label: "Limite de irrigação",
+          data: [],
+          borderColor: CORES.limiteIrrigacao,
+          borderDash: [5, 4],
+          borderWidth: 1.2,
+          pointRadius: 0,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false }, // a legenda fica no HTML
+        tooltip: {
+          callbacks: {
+            label: function (c) {
+              return " " + c.dataset.label + ": " + formatarPct(c.parsed.y);
+            },
+          },
+        },
+      },
+      scales: {
+        y: {
+          min: 0,
+          max: 100,
+          ticks: {
+            stepSize: 20,
+            callback: function (v) {
+              return v + "%";
+            },
+          },
+          grid: { color: "rgba(59, 36, 24, 0.08)" },
+          border: { display: false },
+        },
+        x: {
+          grid: { display: false },
+          border: { color: "rgba(59, 36, 24, 0.25)" },
+          ticks: { maxTicksLimit: 7, maxRotation: 0 },
+        },
+      },
+    },
+  });
+}
+
+// Recebe as leituras do sensor, converte para água disponível e redesenha.
+function atualizarGraficoAgua(grafico, rotulos, leituras, fase) {
+  grafico.data.labels = rotulos;
+  grafico.data.datasets[0].data = leituras.map(aguaDisponivel);
+  grafico.data.datasets[1].data = rotulos.map(function () {
+    return fase.atencao;
+  });
+  grafico.data.datasets[2].data = rotulos.map(function () {
+    return fase.irrigar;
+  });
+  grafico.update("none");
+}
+
+/* ==========================================================
+   MODAL "ENTENDA OS LIMITES"
+   Monta o conteúdo a partir de SOLO e FASES_CAFE, então
+   ao mudar os valores lá em cima o modal muda sozinho.
+   ========================================================== */
+
+function montarModalLimites() {
+  var modal = document.createElement("div");
+  modal.className = "modalLimites";
+  modal.id = "modalLimites";
+  modal.hidden = true;
+
+  var linhas = "";
+  for (var i = 0; i < FASES_CAFE.length; i++) {
+    var f = buscarFase(FASES_CAFE[i].nome);
+    linhas +=
+      '<tr data-fase="' + esc(f.nome) + '">' +
+      "<td><strong>" + esc(f.nome) + "</strong></td>" +
+      '<td class="num">abaixo de ' + f.irrigar + "%</td>" +
+      '<td class="num">' + f.irrigar + "% a " + f.atencao + "%</td>" +
+      '<td class="num">' + f.atencao + "% a " + LIMITE_UMIDO + "%</td>" +
+      '<td class="explicacao">' + esc(FASES_CAFE[i].explicacao || "") + "</td>" +
+      "</tr>";
+  }
+
+  modal.innerHTML =
+    '<div class="modalFundo" data-fechar></div>' +
+    '<div class="modalCaixa" role="dialog" aria-modal="true" aria-labelledby="modalLimitesTitulo">' +
+    '<div class="modalTopo">' +
+    "<div>" +
+    '<p class="modalRotulo">COMO A COFFEE TECH DECIDE QUANDO IRRIGAR</p>' +
+    '<h2 id="modalLimitesTitulo">Nossos limites e parâmetros</h2>' +
+    "</div>" +
+    '<button type="button" class="modalFechar" data-fechar aria-label="Fechar">✕</button>' +
+    "</div>" +
+
+    (LIMITES_RASCUNHO
+      ? '<p class="modalRascunho">Rascunho: os valores abaixo são provisórios e ainda serão revisados.</p>'
+      : "") +
+
+    '<div class="modalCorpo">' +
+
+    "<h3>1. Limites de cada fase do café</h3>" +
+    '<div class="modalTabelaScroll"><table class="modalTabela">' +
+    "<thead><tr><th>Fase</th><th>Irrigar</th><th>Atenção</th><th>Faixa ideal</th><th>Por quê</th></tr></thead>" +
+    "<tbody>" + linhas + "</tbody>" +
+    "</table></div>" +
+
+    "<h3>2. O que cada situação significa</h3>" +
+    '<ul class="modalSituacoes">' +
+    '<li><span class="badge critico">Alerta</span><span>Água abaixo do limite de irrigação da fase (irrigar agora), solo encharcado (acima de ' +
+    LIMITE_ENCHARCADO + "%) ou leitura abaixo do ponto de murcha (conferir o sensor).</span></li>" +
+    '<li><span class="badge atencao">Atenção</span><span>Até ' + MARGEM_ATENCAO +
+    " pontos acima do limite de irrigação (irrigar em breve) ou solo muito úmido (acima de " + LIMITE_UMIDO + "%).</span></li>" +
+    '<li><span class="badge normal">OK</span><span>Dentro da faixa ideal da fase. Não precisa irrigar.</span></li>' +
+    "</ul>" +
+
+    "</div>" +
+    '<div class="modalRodape"><button type="button" class="modalOk" data-fechar>Entendi</button></div>' +
+    "</div>";
+
+  document.body.appendChild(modal);
+
+  modal.addEventListener("click", function (e) {
+    if (e.target.hasAttribute("data-fechar")) fecharModalLimites();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key == "Escape" && !modal.hidden) fecharModalLimites();
+  });
+
+  return modal;
+}
+
+var ultimoFocoModal = null;
+
+// faseDestaque (opcional): destaca a linha da fase do sensor aberto.
+function abrirModalLimites(faseDestaque) {
+  var modal = document.getElementById("modalLimites") || montarModalLimites();
+
+  var alvo = faseDestaque ? buscarFase(faseDestaque).nome : "";
+  var linhas = modal.querySelectorAll("tbody tr");
+  for (var i = 0; i < linhas.length; i++) {
+    linhas[i].classList.toggle("faseAtual", linhas[i].getAttribute("data-fase") == alvo);
+  }
+
+  ultimoFocoModal = document.activeElement;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  modal.querySelector(".modalFechar").focus();
+}
+
+function fecharModalLimites() {
+  var modal = document.getElementById("modalLimites");
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = "";
+  if (ultimoFocoModal) ultimoFocoModal.focus();
+}
