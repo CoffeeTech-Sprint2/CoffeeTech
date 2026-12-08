@@ -273,3 +273,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.dash-coffee .caixinhaKPIs .kpi-valor[data-status="encharcado"] {
+  color: #57524c;
+}

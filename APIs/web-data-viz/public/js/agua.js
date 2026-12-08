@@ -14,10 +14,6 @@ var SOLO = {
   EFICIENCIA_IRRIGACAO: 0.85, // gotejamento costuma ficar entre 0,85 e 0,95
 };
 
-// Limite de irrigação de cada fase: abaixo deste % de água disponível, irrigar.
-// Na dormência o limite é baixo de propósito: um período mais seco
-// ajuda a uniformizar a florada do café arábica.
-// RASCUNHO: valores e explicações provisórios, aguardando os limiares definitivos do grupo.
 var FASES_CAFE = [
   {
     nome: "Crescimento vegetativo",
@@ -55,11 +51,11 @@ var FASES_CAFE = [
 var LIMITES_RASCUNHO = true;
 
 var MARGEM_ATENCAO = 10; // até 10 p.p. acima do limite de irrigação = "atenção"
-var LIMITE_UMIDO = 100; // acima disso o solo está muito úmido
+var LIMITE_UMIDO = 90; // acima disso o solo está muito úmido
 var LIMITE_ENCHARCADO = 95; // acima disso o solo está encharcado
 
-var ROTULOS_STATUS = { Crítico: "Alerta", Atenção: "Atenção", Normal: "OK" };
-var CLASSES_STATUS = { Crítico: "critico", Atenção: "atencao", Normal: "normal" };
+var ROTULOS_STATUS = { Crítico: "Alerta", Encharcado: "Encharcado", Atenção: "Atenção", Normal: "OK" };
+var CLASSES_STATUS = { Crítico: "critico", Encharcado: "encharcado", Atenção: "atencao", Normal: "normal" };
 
 var CORES = {
   vermelho: "#c9605a",
@@ -133,6 +129,15 @@ function avaliarAgua(leitura, nomeFase) {
     r.titulo = "Leitura abaixo do ponto de murcha";
     r.descricao =
       "Confira o sensor (pode estar desconectado ou com erro) ou avalie estresse hídrico severo na planta.";
+  } else if (r.leitura > SOLO.CC) {
+    // Acima da capacidade de campo = mais de 100% de água disponível
+    r.status = "Encharcado";
+    r.acao = "Não irrigar";
+    r.titulo = "Solo encharcado";
+    r.descricao =
+      "Água acima de 100% da capacidade do solo (leitura de " +
+      formatarPct(r.leitura) +
+      "). Não irrigue e verifique a drenagem desta área.";
   } else if (agua < fase.irrigar) {
     r.status = "Crítico";
     r.acao = "Irrigar agora";
@@ -145,11 +150,6 @@ function avaliarAgua(leitura, nomeFase) {
       "% de água disponível desta fase. Lâmina sugerida: " +
       laminaSugerida(leitura) +
       " mm.";
-  } else if (agua >= LIMITE_ENCHARCADO) {
-    r.status = "Crítico";
-    r.acao = "Não irrigar";
-    r.titulo = "Solo encharcado";
-    r.descricao = "Água disponível acima de " + LIMITE_ENCHARCADO + "%. Não irrigue e verifique a drenagem desta área.";
   } else if (agua < fase.atencao) {
     r.status = "Atenção";
     r.acao = "Irrigar em breve";
@@ -346,8 +346,10 @@ function montarModalLimites() {
       '<tr data-fase="' + esc(f.nome) + '">' +
       "<td><strong>" + esc(f.nome) + "</strong></td>" +
       '<td class="num">abaixo de ' + f.irrigar + "%</td>" +
-      '<td class="num">' + f.irrigar + "% a " + f.atencao + "%</td>" +
+      '<td class="num">' + f.irrigar + "% a " + formatarNumero(f.atencao - 0.1) + "%" +
+      '<span class="ouAtencao">ou</span>' + (LIMITE_UMIDO + 1) + "% a 100%</td>" +
       '<td class="num">' + f.atencao + "% a " + LIMITE_UMIDO + "%</td>" +
+      '<td class="num colEncharcado">acima de 100%</td>' +
       '<td class="explicacao">' + esc(FASES_CAFE[i].explicacao || "") + "</td>" +
       "</tr>";
   }
@@ -367,17 +369,17 @@ function montarModalLimites() {
 
     "<h3>1. Limites de cada fase do café</h3>" +
     '<div class="modalTabelaScroll"><table class="modalTabela">' +
-    "<thead><tr><th>Fase</th><th>Irrigar</th><th>Atenção</th><th>Faixa ideal</th><th>Por quê</th></tr></thead>" +
+    "<thead><tr><th>Fase</th><th>Irrigar</th><th>Atenção</th><th>Faixa ideal</th><th>Encharcado</th><th>Por quê</th></tr></thead>" +
     "<tbody>" + linhas + "</tbody>" +
     "</table></div>" +
 
     "<h3>2. O que cada situação significa</h3>" +
     '<ul class="modalSituacoes">' +
-    '<li><span class="badge critico">Alerta</span><span>Água abaixo do limite de irrigação da fase (irrigar agora), solo encharcado (acima de ' +
-    LIMITE_ENCHARCADO + "%) ou leitura abaixo do ponto de murcha (conferir o sensor).</span></li>" +
+    '<li><span class="badge critico">Alerta</span><span>Água abaixo do limite de irrigação da fase (irrigar agora) ou leitura abaixo do ponto de murcha (conferir o sensor).</span></li>' +
     '<li><span class="badge atencao">Atenção</span><span>Até ' + MARGEM_ATENCAO +
     " pontos acima do limite de irrigação (irrigar em breve) ou solo muito úmido (acima de " + LIMITE_UMIDO + "%).</span></li>" +
     '<li><span class="badge normal">OK</span><span>Dentro da faixa ideal da fase. Não precisa irrigar.</span></li>' +
+    '<li><span class="badge encharcado">Encharcado</span><span>Água acima de 100%: o solo tem mais água do que consegue segurar. Não irrigar e verificar a drenagem.</span></li>'
     "</ul>" +
 
     "</div>" +

@@ -90,7 +90,7 @@
 /* ---------- KPIs ---------- */
 .dash-coffee .containerpaikpi {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin: 0 0 16px;
 }
@@ -561,4 +561,20 @@
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+/* KPI cinza: sensores encharcados (acima de 100%) */
+.dash-coffee .kpiCardEncharcado {
+  background: #e2dfda;
+}
+
+.dash-coffee .kpiCardEncharcado strong,
+.dash-coffee .kpiCardEncharcado h5 {
+  color: #57524c;
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .dash-coffee .containerpaikpi {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

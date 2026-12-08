@@ -97,6 +97,11 @@
           <p><strong id="kpiNormal">0</strong></p>
           <h5>OK</h5>
         </div>
+
+        <div class="kpis kpiStatus kpiCardEncharcado">
+        <p><strong id="kpiEncharcado">0</strong></p>
+        <h5>Encharcado</h5>
+        </div>
       </section>
 
       <div class="containerBaixo">
@@ -232,7 +237,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="./js/agua.js"></script>
     <script>
-      var ORDEM = { Crítico: 0, Atenção: 1, Normal: 2 };
+      var ORDEM = { Crítico: 0, Encharcado: 1, Atenção: 2, Normal: 3 };
       var NIVEIS = ["", "Crítico", "Atenção", "Normal"];
       var POR_PAGINA = 5;
       var INTERVALO = 5000; // atualiza a cada 5 segundos
@@ -315,6 +320,7 @@
         var c = 0,
           a = 0,
           n = 0,
+          e = 0,
           criticas = 0,
           precisam = 0,
           zonas = [],
@@ -326,6 +332,7 @@
           if (zonas.indexOf(s.zona) == -1) zonas.push(s.zona);
 
           if (s.status == "Crítico") c++;
+          else if (s.status == "Encharcado") a++;
           else if (s.status == "Atenção") a++;
           else n++;
 
@@ -341,8 +348,8 @@
         document.getElementById("kpiZonas").textContent =
           "em " + zonas.length + (zonas.length == 1 ? " zona" : " zonas");
         document.getElementById("kpiCritico").textContent = c;
-        document.getElementById("kpiAtencao").textContent = a;
         document.getElementById("kpiNormal").textContent = n;
+        document.getElementById("kpiEncharcado").textContent = e;   // ← nova linha
 
         // Se ninguém precisa mais de água, desliga o filtro do botão.
         if (precisam == 0 && soPrecisaAgua) {
