@@ -53,8 +53,9 @@ const serial = async (
         console.log(data);
         const valores = data.split(';');
         const sensorPorcentagem = parseFloat(valores[1]);
-        const acrescimo_sensor2 = 1.05;
-        const acrescimo_sensor3 = 1.10;
+        const aguaDisponivel = ((sensorPorcentagem - 21) / (36 - 21)) * 100 
+        const aguaDisponivel2 = aguaDisponivel * 1.05;
+        const aguaDisponivel3 = aguaDisponivel * 1.10;
         // const sensorAnalogico = parseFloat(valores[1]);
 
         // armazena os valores dos sensores nos arrays correspondentes
@@ -67,30 +68,30 @@ const serial = async (
             // este insert irá inserir os dados na tabela "medida"
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem, 1]);
+                [aguaDisponivel, 1]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem * acrescimo_sensor2, 2]);
+                [aguaDisponivel2 * aguaDisponivel2, 2]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem * acrescimo_sensor3, 3]);
+                [aguaDisponivel3 * aguaDisponivel3, 3]);
 
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem, 4]);
+                [aguaDisponivel, 4]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem * acrescimo_sensor2, 5]);
+                [aguaDisponivel2 * aguaDisponivel2, 5]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [sensorPorcentagem * acrescimo_sensor3, 6]);
+                [aguaDisponivel3 * aguaDisponivel3, 6]);
 
 
-            console.log("valores inseridos no banco: ", + sensorPorcentagem);
+            console.log("valores inseridos no banco: ", + aguaDisponivel);
             
         }
 
