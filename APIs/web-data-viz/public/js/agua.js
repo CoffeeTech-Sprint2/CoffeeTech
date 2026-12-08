@@ -8,8 +8,8 @@
 // PMP = ponto de murcha permanente | CC = capacidade de campo.
 // Ajuste com a análise de solo da fazenda.
 var SOLO = {
-  PMP: 18,
-  CC: 32,
+  PMP: 21,
+  CC: 36,
   PROFUNDIDADE_RAIZ_MM: 600, // camada de solo explorada pelas raízes
   EFICIENCIA_IRRIGACAO: 0.85, // gotejamento costuma ficar entre 0,85 e 0,95
 };

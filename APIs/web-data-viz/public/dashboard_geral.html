@@ -241,6 +241,14 @@
       var NIVEIS = ["", "Crítico", "Atenção", "Normal"];
       var POR_PAGINA = 5;
       var INTERVALO = 5000; // atualiza a cada 5 segundos
+      var limites = {
+        'Crescimento vegetativo': {min: 60, max: 90},
+        Dormência: {min: 60, max: 90},
+        Florada : {min: 80, max: 90},
+        Granação: {min: 60, max: 90},
+        Maturação: {min: 60, max: 90},
+        Colheita: {min: 60, max: 90}
+      }
 
       var sensores = [];
       var lista = [];
