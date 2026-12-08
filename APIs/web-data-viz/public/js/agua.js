@@ -26,17 +26,17 @@ var FASES_CAFE = [
   },
   {
     nome: "Dormência",
-    irrigar: 20,
+    irrigar: 50,
     explicacao: "O limite é baixo de propósito: um período mais seco ajuda a uniformizar a florada.",
   },
   {
     nome: "Florada",
-    irrigar: 60,
+    irrigar: 70,
     explicacao: "Fase sensível: a falta de água pode fazer as flores caírem.",
   },
   {
     nome: "Granação",
-    irrigar: 60,
+    irrigar: 50,
     explicacao: "Os grãos estão enchendo; a falta de água reduz o tamanho e o peso.",
   },
   {
@@ -55,7 +55,7 @@ var FASES_CAFE = [
 var LIMITES_RASCUNHO = true;
 
 var MARGEM_ATENCAO = 10; // até 10 p.p. acima do limite de irrigação = "atenção"
-var LIMITE_UMIDO = 85; // acima disso o solo está muito úmido
+var LIMITE_UMIDO = 100; // acima disso o solo está muito úmido
 var LIMITE_ENCHARCADO = 95; // acima disso o solo está encharcado
 
 var ROTULOS_STATUS = { Crítico: "Alerta", Atenção: "Atenção", Normal: "OK" };
@@ -357,15 +357,11 @@ function montarModalLimites() {
     '<div class="modalCaixa" role="dialog" aria-modal="true" aria-labelledby="modalLimitesTitulo">' +
     '<div class="modalTopo">' +
     "<div>" +
-    '<p class="modalRotulo">COMO A COFFEE TECH DECIDE QUANDO IRRIGAR</p>' +
-    '<h2 id="modalLimitesTitulo">Nossos limites e parâmetros</h2>' +
+    '<p class="modalRotulo">Como a Coffee Tech te ajuda a tomar decisões</p>' +
+    '<h2 id="modalLimitesTitulo">Limites e parâmetros</h2>' +
     "</div>" +
     '<button type="button" class="modalFechar" data-fechar aria-label="Fechar">✕</button>' +
     "</div>" +
-
-    (LIMITES_RASCUNHO
-      ? '<p class="modalRascunho">Rascunho: os valores abaixo são provisórios e ainda serão revisados.</p>'
-      : "") +
 
     '<div class="modalCorpo">' +
 
