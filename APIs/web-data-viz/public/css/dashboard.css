@@ -1,238 +1,275 @@
-:root {
-            --marrom: rgb(89, 67, 44);
-            --marrom-escuro: #3f270b;
-            --bege: #f0e6dc;
-            --bege-claro: #f7f0e8;
-            --verde: #14261a;
-            --terra: rgb(104, 34, 2);
-            --terra-hover: rgb(158, 51, 1);
-            --texto: #5a4a3f;
-            --texto-suave: #8a7a6e;
-        }
+/* ==========================================================
+   Dashboard individual do sensor
+   (cores, topo e rodapé ficam no dashBase.css)
+   ========================================================== */
 
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            background-color: var(--bege);
-            font-family: "Outfit", sans-serif;
-            color: var(--texto);
-        }
-
-        .dashboard {
-            display: flex;
-            margin: 0 auto;
-            padding: 30px;
-            gap: 20px;
-            align-items: center ;
-        }
-
-        /* TÍTULOS */
-        .tituloGrafico h3 {
-            font-family: "DM Serif Display", serif;
-            font-weight: 400;
-            font-size: 32px;
-            line-height: 1.15;
-            color: var(--verde);
-            margin: 0 0 20px;
-            text-align: left;
-        }
-
-        .saudacao {
-            margin:30px;
-            margin-bottom:10px;
-            font-weight: 400;
-            font-style: italic;
-            font-size: 50px;
-            text-align: center;
-        }
-
-        .nomeSensor {
-            display: flex;
-            font-size: 20px;
-            text-align: center;
-            align-self: center;
-            font-style: bold;
-        }
-        
-        .sltSensor {
-            display:flex;
-            /* flex-direction: column; */
-            text-align: center;
-            justify-content: center;
-            gap:100px;
-            padding-top: 30px;
-
-        }
-
-        .selectSensor {
-            width:200px;
-            justify-content: center;
-            align-self: center;
-            border-radius: 8px;
-            font-size: 15px;
-            padding: 10px;
-        }
-
-        .selectSensor{
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* KPIs */
-        .containerKPIs {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .caixinhaKPIs {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-            width: 300px;
-            min-height: 110px;
-            padding: 18px 20px;
-            background-color: var(--marrom);
-            border-radius: 15px;
-            text-align: left;
-            color: var(--bege);
-        }
-
-        .caixinhaKPIs .kpi-rotulo {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--bege);
-            opacity: 0.65;
-        }
-
-        .caixinhaKPIs .kpi-valor {
-            font-family: "DM Serif Display", serif;
-            font-size: 34px;
-            line-height: 1;
-            color: #ffffff;
-        }
-
-        /* Destaque no KPI de status */
-        .caixinhaKPIs.kpi-alerta {
-            background-color: var(--terra);
-        }
-
-        /* ALERTA */
-        .alerta {
-            display: flex;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .caixinhaAlerta {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            width: 1200px;
-            padding: 20px 24px;
-            background-color: var(--bege-claro);
-            border: 1px solid var(--terra);
-            border-left-width: 6px;
-            border-radius: 15px;
-            text-align: left;
-            color: var(--texto);
-        }
-
-        .alerta-icone {
-            flex-shrink: 0;
-            width: 44px;
-            height: 44px;
-            fill: none;
-            stroke: var(--terra);
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .alerta-texto { flex: 1; }
-
-        .alerta-titulo {
-            margin: 0 0 4px;
-            font-size: 17px;
-            font-weight: 600;
-            color: var(--terra);
-        }
-
-        .alerta-descricao {
-            margin: 0;
-            font-size: 15px;
-            line-height: 1.5;
-        }
-
-        .alerta-hora {
-            font-size: 13px;
-            color: var(--texto-suave);
-            white-space: nowrap;
-        }
-
-        /* GRÁFICO */
-
-        .grafico{
-            width: 100%;
-            flex: 1;
-
-        }
-
-        .canva {
-            width: 100%;
-            padding: 28px;
-            background-color: #ffffff;
-            border-radius: 15px;
-        }
-
-        .canva canvas { max-height: 420px; }
-
-        /* RESPONSIVO */
-        @media (max-width: 900px) {
-            body { padding: 32px 24px 48px; }
-            .containerKPIs { grid-template-columns: repeat(2, 1fr); }
-            .caixinhaAlerta { flex-wrap: wrap; }
-            .canva { padding: 16px; }
-        }
-
-        h3{
-            padding: 10px;
-        }
-        
-        .voltar { display: block; text-align: center; color: #5a3a2a; margin-bottom: 10px; }
-
-        .nomeSensorTitulo { text-align: center; font-size: 24px; font-style: italic; color: #5a3a2a; margin-bottom: 8px; }
-        
-        .cabecalhoSensor { padding: 24px 40px 0; }
-
-        .voltar {
-        display: inline-flex; align-items: center; gap: 6px;
-        font-size: 16px; color: #5a3a2a; text-decoration: none;
-        border: 1px solid #c9b29a; border-radius: 20px; padding: 6px 16px;
-    }
-        .voltar:hover { background-color: #e5d6c6; }
-
-        .cabecalhoLinha {
-        display: flex; justify-content: space-between; align-items: flex-end;
-        gap: 24px; flex-wrap: wrap; margin-top: 28px;
-        }
-        .cabecalhoRotulo { font-size: 14px; letter-spacing: 1px; color: #8a6a4f; }
-        .cabecalhoTitulo {
-        font-size: 44px; font-weight: 500; line-height: 1.15;
-        color: #4a3626; margin-top: 4px; padding: 0;
+/* ---------- CABEÇALHO ---------- */
+.dash-coffee .cabecalhoSensor {
+  margin: 0 0 20px;
+  padding: 0;
 }
-        .cabecalhoSub { font-size: 18px; color: #7a6250; margin-top: 6px; }
 
-        .seloFase {
-        display: flex; flex-direction: column;
-        background-color: #5a4230; color: #f3e9dd;
-        border-radius: 12px; padding: 12px 22px; font-size: 16px;
+.dash-coffee .cabecalhoLinha {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
 }
-        .seloFase b { font-size: 24px; font-weight: 500; }
 
-        .cabecalhoDivisoria { border: none; height: 1px; background-color: #d9c7b3; margin-top: 24px; }
+.dash-coffee .voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--texto-suave);
+  font-size: 16px;
+  text-decoration: none;
+}
 
-        
+.dash-coffee .voltar:hover {
+  background: var(--bege);
+  color: var(--texto);
+}
+
+.dash-coffee .cabecalhoTitulo {
+  margin: 0 6px 0 0;
+  padding: 0;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--texto);
+}
+
+.dash-coffee .seloFase {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ok-fundo);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dash-coffee .alerta-hora {
+  margin-left: auto;
+  padding: 9px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dash-coffee .sltSensor {
+  display: none;
+}
+
+/* ---------- ÁREA PRINCIPAL ---------- */
+.dash-coffee .dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- KPIs ---------- */
+.dash-coffee .containerKPIs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+.dash-coffee .caixinhaKPIs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  width: auto;
+  min-height: 0;
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--texto);
+}
+
+.dash-coffee .caixinhaKPIs .kpi-rotulo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+.dash-coffee .caixinhaKPIs .kpi-valor {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--texto);
+}
+
+.dash-coffee .caixinhaKPIs .kpi-valor[data-status="critico"] {
+  color: var(--alerta);
+}
+
+.dash-coffee .caixinhaKPIs .kpi-valor[data-status="atencao"] {
+  color: var(--atencao);
+}
+
+.dash-coffee .caixinhaKPIs .kpi-ancora {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .caixinhaKPIs .kpi-ancora[data-status="critico"],
+.dash-coffee .caixinhaKPIs .kpi-ancora[data-status="atencao"] {
+  color: var(--texto);
+  font-weight: 500;
+}
+
+/* ---------- BARRA DE ÁGUA ---------- */
+.dash-coffee .painelAgua {
+  padding: 22px 24px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.dash-coffee .painelAgua-titulo {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .barra-agua.barra-grande {
+  height: 10px;
+}
+
+.dash-coffee .barra-legenda {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 16px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .legendaLimite {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* caixa de recomendação */
+.dash-coffee .alerta {
+  display: block;
+  margin: 18px 0 0;
+}
+
+.dash-coffee .caixinhaAlerta {
+  display: block;
+  width: auto;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bege);
+  color: var(--texto);
+}
+
+.dash-coffee .alerta[data-status="normal"] .caixinhaAlerta {
+  background: var(--ok-fundo);
+}
+
+.dash-coffee .alerta-titulo {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.dash-coffee .alerta-descricao {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* ---------- GRÁFICO ---------- */
+.dash-coffee .grafico {
+  width: auto;
+  padding: 22px 24px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.dash-coffee .graficoTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dash-coffee .graficoTopo h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.dash-coffee .graficoTopo p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee div.canva {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.dash-coffee canvas.canva {
+  padding: 0;
+  background: none;
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 900px) {
+  .dash-coffee .containerKPIs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dash-coffee .alerta-hora {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .dash-coffee .containerKPIs {
+    grid-template-columns: 1fr;
+  }
+}

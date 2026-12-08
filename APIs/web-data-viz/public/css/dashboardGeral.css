@@ -1,390 +1,564 @@
-body {
-    background-color: #f3ede3;
-    color: #4a2c1d;
+/* ==========================================================
+   Dashboard geral — Visão da plantação
+   (cores, topo e rodapé ficam no dashBase.css)
+   ========================================================== */
+
+/* ---------- TÍTULO ---------- */
+.dash-coffee .containerPaiTitulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 20px;
 }
 
-.alerta {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    flex-direction: column;
-    color: #ffffff;
-    padding: 12px 20px;
-    margin: 0;
+.dash-coffee .tituloLinha {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.alerta h4 {
-    color: #ffffff;
-    font-size: 15px;
-    color: #4a2c1d;
+.dash-coffee .containerPaiTitulo h2 {
+  margin: 0;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--texto);
 }
 
-.alerta h4::before {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #e74c3c;
-    margin-right: 8px;
+/* ---------- ALERTA ---------- */
+.dash-coffee .alerta {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border: 1px solid #efb9b4;
+  border-radius: 12px;
+  background: var(--alerta-fundo);
+  color: var(--alerta);
 }
 
-.alerta p {
-    color: #e8dcc8;
-    font-size: 12px;
-    color: #2b1409;
-}
-.containerPaiTitulo {
-    display: flex;
-    justify-content: space-between;
-    margin: 20px 20px 0;
+.dash-coffee .alertaIcone {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: var(--alerta);
 }
 
-.containerPaiTitulo h4 {
-    font-size: 11px;
-    font-weight: normal;
+.dash-coffee .alertaTextos {
+  flex: 1;
 }
 
-.containerPaiTitulo h2 {
-    font-size: 28px;
-    margin: 6px 0;
+.dash-coffee .alerta h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--alerta);
 }
 
-/* .containerPaiTitulo  div:last-child {
-    text-align: right;
+.dash-coffee .alerta h4::before {
+  display: none;
 }
 
-.containerPaiTitulo div:last-child p:first-child {
-    background-color: #e8dcc8;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 11px;
-    margin-bottom: 12px;
-    color: #2b1409;
-} */
-
-
-.containerpaikpi {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 20px;
+.dash-coffee .alerta p {
+  margin: 0;
+  font-size: 13px;
+  color: #9a3b33;
 }
 
-.kpis {
-    background-color: #fffaf0;
-    border: 1px solid #e8dcc8;
-    flex: 1;
-    border-radius: 12px;
-    padding: 16px;
-    position: relative;
-}
-.kpis h5 {
-    font-size: 13px;
-    font-weight: normal;
-    margin-bottom: 8px;
-    color: #4a2c1d;
+.dash-coffee .btnFiltroAgua {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid #efb9b4;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--alerta);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.kpis p {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 12px;
-    color: #6b5444;
+.dash-coffee .btnFiltroAgua:hover {
+  background: #fff5f4;
 }
 
-.kpis strong {
-    font-size: 36px;
-    color: #2b1409;
+/* ---------- KPIs ---------- */
+.dash-coffee .containerpaikpi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0 0 16px;
 }
 
-
-.divPaifiltro {
-    margin: 12px 20px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    background-color: #fffaf0;
-    border: 1px solid #e8dcc8;
-    border-radius: 12px;
-    padding: 16px;
+.dash-coffee .kpis {
+  position: relative;
+  padding: 22px 20px;
+  border: 1px solid transparent;
+  border-radius: 16px;
 }
 
-.selectfiltro {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.dash-coffee .kpis h5 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
 }
 
-.limpar-filtro {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-bottom: 18px;
-    cursor: pointer;
+.dash-coffee .kpis p {
+  margin: 0;
 }
 
-.selectfiltro span {
-    font-size: 12px;
+.dash-coffee .kpis strong {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--texto);
 }
 
-.selectfiltro select,
-.selectfiltro input {
-    padding: 10px;
-    border: 1px solid #e8dcc8;
-    border-radius: 8px;
-    background-color: #fffaf0;
-    color: #4a2c1d;
-    min-width: 180px;
+.dash-coffee .kpiTotalCard {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border-color: var(--borda);
 }
 
-.selectfiltro p {
-    font-size: 12px;
+.dash-coffee .kpiTotalCard h5 {
+  margin-bottom: 12px;
 }
 
-.containerBaixo {
-    display: flex;
-    gap: 16px;
-    margin: 0 20px 12px;
-    align-items: flex-start;
+.dash-coffee .kpiTotalCard p {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dash-coffee .kpiTotalCard span {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .kpiStatus {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-coffee .kpiCardAlerta {
+  background: var(--alerta-card);
+}
+
+.dash-coffee .kpiCardAlerta strong,
+.dash-coffee .kpiCardAlerta h5 {
+  color: var(--alerta);
+}
+
+.dash-coffee .kpiCardAtencao {
+  background: var(--atencao-card);
+}
+
+.dash-coffee .kpiCardAtencao strong,
+.dash-coffee .kpiCardAtencao h5 {
+  color: var(--atencao);
+}
+
+.dash-coffee .kpiCardOk {
+  background: var(--ok-card);
+}
+
+.dash-coffee .kpiCardOk strong,
+.dash-coffee .kpiCardOk h5 {
+  color: var(--ok);
+}
+
+/* ---------- PAINÉIS DE BAIXO ---------- */
+.dash-coffee .containerBaixo {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: 20px;
+  margin: 0;
+}
+
+.dash-coffee .painelSensores,
+.dash-coffee .painelHistorico {
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.dash-coffee .painelTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dash-coffee .painelTopo h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.dash-coffee #totalSensores,
+.dash-coffee #histSub {
+  display: block;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+/* ---------- FILTROS ---------- */
+.dash-coffee .divPaifiltro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.dash-coffee .selectfiltro {
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-coffee .selectfiltro select,
+.dash-coffee .selectfiltro input {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.dash-coffee .selectfiltro select {
+  cursor: pointer;
+}
+
+/* Na lista de sensores, os filtros ficam numa linha própria abaixo do título */
+.dash-coffee .painelSensores .painelTopo {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dash-coffee .painelSensores .divPaifiltro {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.dash-coffee .painelSensores .divPaifiltro .selectfiltro {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.dash-coffee .painelSensores .divPaifiltro .selectfiltro select,
+.dash-coffee .painelSensores .divPaifiltro .selectfiltro input {
+  width: 100%;
+  min-width: 0;
+}
+
+.dash-coffee .limpar-filtro {
+  flex-shrink: 0;
+}
+
+.dash-coffee .selectfiltro select:focus,
+.dash-coffee .selectfiltro input:focus {
+  outline: 2px solid rgba(90, 61, 43, 0.35);
+  outline-offset: 1px;
+}
+
+.dash-coffee .filtroNivel,
+.dash-coffee .escopoFiltro {
+  display: none;
+}
+
+.dash-coffee .limpar-filtro span {
+  font-size: 12px;
+  color: var(--texto-suave);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- TABELA ---------- */
+.dash-coffee .tabelaScroll {
+  overflow-x: auto;
+}
+
+.dash-coffee .tabelaSensores {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.dash-coffee .tabelaSensores th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borda);
+  background: none;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .tabelaSensores th:nth-child(1) {
+  width: 36%;
+}
+
+.dash-coffee .tabelaSensores th:last-child,
+.dash-coffee .tabelaSensores td:last-child {
+  text-align: right;
+}
+
+.dash-coffee .tabelaSensores td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f0e8dc;
+  color: var(--texto);
+  vertical-align: middle;
+}
+
+.dash-coffee .tabelaSensores td strong {
+  font-weight: 600;
+}
+
+.dash-coffee .tabelaSensores tbody tr {
+  cursor: pointer;
+}
+
+.dash-coffee .tabelaSensores tbody tr:hover td {
+  background: #faf5ee;
+}
+
+.dash-coffee .tabelaSensores tbody tr.selecionada td {
+  background: var(--bege);
+  border-bottom-color: transparent;
+}
+
+.dash-coffee .tabelaSensores tbody tr.selecionada td:first-child {
+  border-left: none;
+  border-radius: 12px 0 0 12px;
+}
+
+.dash-coffee .tabelaSensores tbody tr.selecionada td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.dash-coffee .tabelaSensores tbody tr:focus-visible {
+  outline: 2px solid var(--cafe-medio);
+  outline-offset: -2px;
+}
+
+.dash-coffee .tabelaSensores .hora {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .aguaCelula {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 180px;
+}
+
+.dash-coffee .tabelaSensores .vazio {
+  padding: 28px 12px;
+  text-align: center !important;
+  color: var(--texto-suave);
+}
+
+/* ---------- PAGINAÇÃO ---------- */
+.dash-coffee .tabelaRodape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.dash-coffee .notaPrioridade {
+  align-self: flex-start;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .paginacao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dash-coffee .paginacao button {
+  padding: 8px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dash-coffee .paginacao button:hover:not(:disabled) {
+  background: var(--bege);
+}
+
+.dash-coffee .paginacao button:disabled {
+  color: #b3a597;
+  cursor: default;
+}
+
+.dash-coffee .paginaInfo {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+/* ---------- SENSOR SELECIONADO ---------- */
+.dash-coffee .acoesHist {
+  display: flex;
+  align-items: center;
+}
+
+.dash-coffee .histValor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 28px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.dash-coffee .histValor strong,
+.dash-coffee .histValor > span {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--texto);
+}
+
+.dash-coffee .histValor em {
+  flex-basis: 100%;
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .histRecomendacao {
+  margin: 20px 0 24px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bege);
+}
+
+.dash-coffee .histRecomendacao.normal {
+  background: var(--ok-fundo);
+}
+
+.dash-coffee .histRecomendacao strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.dash-coffee .histRecomendacao p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .painelHistorico .legendaGrafico {
+  margin-bottom: 10px;
+}
+
+.dash-coffee #grafico {
+  position: relative;
+  height: 220px;
+}
+
+.dash-coffee .histNota {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--texto-suave);
+}
+
+.dash-coffee .btnTelaCheia {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--cafe-medio);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dash-coffee .btnTelaCheia:hover {
+  background: var(--cafe);
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 980px) {
+  .dash-coffee .containerBaixo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dash-coffee .containerpaikpi {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-coffee .alerta {
     flex-wrap: wrap;
-}
+  }
 
-.painelSensores,
-.painelHistorico {
-    background-color: #fffaf0;
-    border: 1px solid #e8dcc8;
-    border-radius: 12px;
-    padding: 16px;
-}
+  .dash-coffee .painelTopo {
+    flex-direction: column;
+  }
 
-.painelSensores {
-    flex: 1.4;
-    min-width: 420px;
-}
-
-.painelHistorico {
-    flex: 1;
-    min-width: 320px;
-}
-
-.painelTopo {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
-}
-
-.painelTopo h3 {
-    font-size: 18px;
-    color: #2b1409;
-}
-
-.painelTopo p,
-.painelTopo > span {
-    font-size: 12px;
-    color: #6b5444;
-}
-
-.painelTopo > span.badge {
-    font-size: 12px;
-}
-
-.tabelaScroll {
-    overflow-x: auto;
-}
-
-.tabelaSensores {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-}
-
-.tabelaSensores th {
-    background-color: #f3ede3;
-    text-align: left;
-    font-size: 11px;
-    font-weight: normal;
-    color: #6b5444;
-    padding: 10px 12px;
-}
-
-.tabelaSensores td {
-    padding: 12px;
-    border-bottom: 1px solid #e8dcc8;
-    color: #4a2c1d;
-}
-
-.tabelaSensores tbody tr {
-    cursor: pointer;
-}
-
-.tabelaSensores tbody tr:hover {
-    background-color: #f8f1e4;
-}
-
-.tabelaSensores tbody tr.selecionada {
-    background-color: #e8dcc8;
-}
-
-.tabelaSensores tbody tr.selecionada td:first-child {
-    border-left: 4px solid #5a3a2a;
-}
-
-.tabelaSensores .tag {
-    font-size: 10px;
-    color: #6b5444;
-    margin-left: 8px;
-}
-
-.tabelaSensores .hora {
-    display: block;
-    font-size: 10px;
-    color: #6b5444;
-}
-
-.tabelaSensores .vazio {
-    text-align: center;
-    color: #6b5444;
-}
-
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 14px;
-    border-radius: 999px;
-}
-
-.badge::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: currentColor;
-}
-
-.badge.critico {
-    background-color: #f6dfdb;
-    color: #b03a2e;
-}
-
-.badge.atencao {
-    background-color: #f4e8c4;
-    color: #8a6d1a;
-}
-
-.badge.normal {
-    background-color: #dfeadb;
-    color: #3b6b3a;
-}
-
-.tabelaRodape {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+  .dash-coffee .painelSensores .divPaifiltro {
     flex-wrap: wrap;
-    margin-top: 12px;
-    font-size: 12px;
-    color: #6b5444;
+  }
+
+  .dash-coffee .painelSensores .divPaifiltro .selectfiltro {
+    flex-basis: 100%;
+  }
 }
 
-.paginacao {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.paginacao button {
-    border: 0;
-    background-color: transparent;
-    color: #4a2c1d;
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.paginacao button.ativo {
-    background-color: #5a3a2a;
-    color: #ffffff;
-}
-
-.paginacao button:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-.histValor {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-    border-top: 1px solid #e8dcc8;
-    padding-top: 12px;
-}
-
-.histValor small {
-    width: 100%;
-    font-size: 10px;
-    color: #6b5444;
-}
-
-.histValor strong {
-    font-size: 36px;
-    color: #2b1409;
-}
-
-.histValor em {
-    font-style: normal;
-    font-size: 12px;
-    margin-left: auto;
-}
-
-.histPeriodo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 12px 0;
-    font-size: 12px;
-}
-
-.histPeriodo button {
-    border: 1px solid #e8dcc8;
-    background-color: #fffaf0;
-    color: #4a2c1d;
-    padding: 8px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-left: 6px;
-}
-
-.histPeriodo button.ativo {
-    background-color: #e8dcc8;
-}
-
-.graficoEixo {
-    font-size: 11px;
-    color: #6b5444;
-}
-
-#grafico svg {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.histNota {
-    font-size: 11px;
-    color: #6b5444;
-    margin-top: 8px;
-}
-
-.notaRodape {
-    font-size: 11px;
-    color: #6b5444;
-    margin: 0 20px 20px;
+/* Lado direito do título: "ao vivo" + data */
+.dash-coffee .tituloDireita {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
