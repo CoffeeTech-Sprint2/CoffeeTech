@@ -87,12 +87,28 @@
   background: #fff5f4;
 }
 
+.dash-coffee .sensoresCabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ---------- KPIs ---------- */
 .dash-coffee .containerpaikpi {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin: 0 0 16px;
+}
+
+.dash-coffee .tituloEstados {
+  grid-column: 1 / -1;
+  margin: 8px 0 -4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--texto);
 }
 
 .dash-coffee .kpis {

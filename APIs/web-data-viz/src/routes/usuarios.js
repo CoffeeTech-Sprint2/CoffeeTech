@@ -32,4 +32,9 @@ router.get("/buscarHistorico/:idSensor", function (req, res) {
     usuarioController.buscarHistorico(req, res);
 });
 
+router.get("/buscarKpisComparativo", function (req, res) {
+    usuarioController.buscarKpisComparativo(req, res);
+});
+
+
 module.exports = router;

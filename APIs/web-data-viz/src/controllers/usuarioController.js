@@ -153,6 +153,17 @@ function buscarHistorico(req, res) {
         });
 }
 
+function buscarKpisComparativo(req, res) {
+    usuarioModel.buscarKpisComparativo()
+    .then(function (resultado) {
+        res.json(resultado);
+    })
+    .catch(function (erro) {
+        console.log(erro);
+        res.status(500).json(erro.sqlMessage);
+    });
+}
+
 module.exports = {
     autenticar,
     cadastrar,
@@ -160,5 +171,6 @@ module.exports = {
     carregarKpis,
     carregarGrafico,
     buscarValoresKpis,
-    buscarHistorico
-}
+    buscarHistorico,
+    buscarKpisComparativo
+};

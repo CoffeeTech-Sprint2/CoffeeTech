@@ -77,6 +77,7 @@
           <p id="alertaTexto"></p>
         </div>
 
+<<<<<<< Updated upstream
         <button
           type="button"
           class="btnFiltroAgua"
@@ -85,6 +86,8 @@
         >
           Mostrar só quem precisa de água
         </button>
+=======
+>>>>>>> Stashed changes
       </div>
 
       <!-- KPIs -->
@@ -96,46 +99,55 @@
             <span id="kpiZonas">em 0 zonas</span>
           </p>
         </div>
+       
+      <h3 class="tituloEstados">Quantidade de sensores por estado</h3>
 
-        <div class="kpis kpiStatus kpiCardAlerta">
-          <p><strong id="kpiCritico">0</strong></p>
-          <h5>Alerta</h5>
-          <span>7d atrás: <b id="kpiCritico7d">--</b></span>
-          <span>30d atrás: <b id="kpiCritico30d">--</b></span>
-        </div>
+      <div class="kpis kpiStatus kpiCardAlerta">
+        <p><strong id="kpiCritico">0</strong></p>
+        <h5>Alerta</h5>
+        <span>7d atrás: <b id="kpiCritico7d">--</b></span>
+        <span>30d atrás: <b id="kpiCritico30d">--</b></span>
+      </div>
 
-        <div class="kpis kpiStatus kpiCardAtencao">
-          <p><strong id="kpiAtencao">0</strong></p>
-          <h5>Atenção</h5>
-          <span>7d atrás: <b id="kpiAtencao7d">--</b></span>
-          <span>30d atrás: <b id="kpiAtencao30d">--</b></span>
-        </div>
+      <div class="kpis kpiStatus kpiCardAtencao">
+        <p><strong id="kpiAtencao">0</strong></p>
+        <h5>Atenção</h5>
+        <span>7d atrás: <b id="kpiAtencao7d">--</b></span>
+        <span>30d atrás: <b id="kpiAtencao30d">--</b></span>
+      </div>
 
-        <div class="kpis kpiStatus kpiCardOk">
-          <p><strong id="kpiNormal">0</strong></p>
-          <h5>OK</h5>
-          <span>7d atrás: <b id="kpiNormal7d">--</b></span>
-          <span>30d atrás: <b id="kpiNormal30d">--</b></span>
-        </div>
+      <div class="kpis kpiStatus kpiCardOk">
+        <p><strong id="kpiNormal">0</strong></p>
+        <h5>OK</h5>
+        <span>7d atrás: <b id="kpiNormal7d">--</b></span>
+        <span>30d atrás: <b id="kpiNormal30d">--</b></span>
+      </div>
 
-        <div class="kpis kpiStatus kpiCardEncharcado">
-          <p><strong id="kpiEncharcado">0</strong></p>
-          <h5>Encharcado</h5>
-          <span>7d atrás: <b id="kpiEncharcado7d">--</b></span>
-          <span>30d atrás: <b id="kpiEncharcado30d">--</b></span>
-        </div>
+      <div class="kpis kpiStatus kpiCardEncharcado">
+        <p><strong id="kpiEncharcado">0</strong></p>
+        <h5>Encharcado</h5>
+        <span>7d atrás: <b id="kpiEncharcado7d">--</b></span>
+        <span>30d atrás: <b id="kpiEncharcado30d">--</b></span>
+      </div>
+
       </section>
 
       <div class="containerBaixo">
-        <!-- LISTA DE SENSORES -->
+
         <section class="painelSensores">
-          <div class="painelTopo">
+        <div class="painelTopo">
+          <div class="sensoresCabecalho">
             <div>
               <h3>Sensores</h3>
               <span id="totalSensores">0 sensores</span>
             </div>
 
-            <div class="divPaifiltro">
+            <button type="button" class="btnFiltroAgua" id="btnSoAgua" onclick="alternarSoAgua()">
+              Mostrar só quem precisa de água
+            </button>
+          </div>
+
+          <div class="divPaifiltro">
               <div class="selectfiltro">
                 <span class="sr-only">Zona / Seção da plantação</span>
                 <select>
@@ -316,6 +328,7 @@
       var selecionado = null;
       var soPrecisaAgua = false;
       var graficoUmidade = null;
+      var atuais = {};
 
       var selects = document.querySelectorAll(".selectfiltro select");
       var campoBusca = document.querySelector(".selectfiltro input");
@@ -370,6 +383,7 @@
             montarFiltroZonas();
             montarFiltroFases();
             desenharKpis();
+            if (primeiraVez) carregarComparativo();
             filtrar(true);
             desenharHistorico();
             marcarAoVivo(true);
@@ -404,7 +418,7 @@
           if (zonas.indexOf(s.zona) == -1) zonas.push(s.zona);
 
           if (s.status == "Crítico") c++;
-          else if (s.status == "Encharcado") a++;
+          else if (s.status == "Encharcado") e++;
           else if (s.status == "Atenção") a++;
           else n++;
 
@@ -420,8 +434,11 @@
         document.getElementById("kpiZonas").textContent =
           "em " + zonas.length + (zonas.length == 1 ? " zona" : " zonas");
         document.getElementById("kpiCritico").textContent = c;
+        document.getElementById("kpiAtencao").textContent = a;
         document.getElementById("kpiNormal").textContent = n;
-        document.getElementById("kpiEncharcado").textContent = e; // ← nova linha
+        document.getElementById("kpiEncharcado").textContent = e;
+
+        atuais = { "Crítico": c, "Atenção": a, "Normal": n, "Encharcado": e };
 
         // Se ninguém precisa mais de água, desliga o filtro do botão.
         if (precisam == 0 && soPrecisaAgua) {
@@ -477,6 +494,53 @@
           : "Mostrar só quem precisa de água";
       }
 
+      // ---------- COMPARATIVO 7d / 30d ----------
+var CARDS = {
+  "Crítico": "kpiCritico",
+  "Atenção": "kpiAtencao",
+  "Normal": "kpiNormal",
+  "Encharcado": "kpiEncharcado"
+};
+
+function contarStatus(json, campo) {
+  var cont = { "Crítico": 0, "Atenção": 0, "Normal": 0, "Encharcado": 0 };
+  var temDado = false;
+
+  for (var i = 0; i < json.length; i++) {
+    var valor = json[i][campo];
+    if (valor == null) continue;
+    temDado = true;
+    var av = avaliarAgua(Number(valor), json[i].fase);
+    cont[av.status]++;
+  }
+
+  return temDado ? cont : null;
+}
+
+function mostrarComparativo(idSpan, antes) {
+  var el = document.getElementById(idSpan);
+  el.textContent = antes == null ? "sem dados" : antes;
+}
+
+function carregarComparativo() {
+  fetch("/usuarios/buscarKpisComparativo", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("Erro " + r.status);
+      return r.json();
+    })
+    .then(function (json) {
+      var c7 = contarStatus(json, "umidade7d");
+      var c30 = contarStatus(json, "umidade30d");
+
+      for (var status in CARDS) {
+        mostrarComparativo(CARDS[status] + "7d", c7 ? c7[status] : null);
+        mostrarComparativo(CARDS[status] + "30d", c30 ? c30[status] : null);
+      }
+    })
+    .catch(function (erro) {
+      console.error("ERRO NO COMPARATIVO:", erro);
+    });
+}
       // ---------- FILTROS ----------
       function montarFiltroZonas() {
         var atual = selects[0].value;

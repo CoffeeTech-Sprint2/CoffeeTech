@@ -88,7 +88,18 @@ function buscarHistorico(idSensor) {
  return database.executar(instrucaoSql);
 }
 
-
+function buscarKpisComparativo() {
+    var instrucaoSql = `
+        SELECT v.id, v.fase,
+            (SELECT l.umidade FROM leitura l
+              WHERE l.fkSensor = v.id AND l.dataHora <= NOW() - INTERVAL 7 DAY
+              ORDER BY l.dataHora DESC LIMIT 1) AS umidade7d,
+            (SELECT l.umidade FROM leitura l
+              WHERE l.fkSensor = v.id AND l.dataHora <= NOW() - INTERVAL 30 DAY
+              ORDER BY l.dataHora DESC LIMIT 1) AS umidade30d
+        FROM vw_valores_kpis v;`;
+    return database.executar(instrucaoSql);
+}
 
 module.exports = {
     autenticar,
@@ -98,6 +109,7 @@ module.exports = {
     buscarEmpresa,
     carregarGrafico,
     buscarValoresKpis,
-    buscarHistorico
+    buscarHistorico,
+    buscarKpisComparativo
 };
 
