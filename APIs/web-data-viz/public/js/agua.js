@@ -147,9 +147,7 @@ function avaliarAgua(leitura, nomeFase) {
       formatarNumero(fase.irrigar - agua) +
       " p.p. abaixo do limite de " +
       fase.irrigar +
-      "% de água disponível desta fase. Lâmina sugerida: " +
-      laminaSugerida(leitura) +
-      " mm.";
+      "% de água disponível desta fase.";
   } else if (agua < fase.atencao) {
     r.status = "Atenção";
     r.acao = "Irrigar em breve";
