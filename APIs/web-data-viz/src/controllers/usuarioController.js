@@ -104,8 +104,9 @@ function carregarKpis(req, res){
         if(resultado.length > 0){
             res.json(resultado[0]);
         }else{
-            res.status(400).send("Nenhuma leitura encontrada!");
-        };
+            // Sem leituras hoje: não é erro, só não tem dado ainda
+            res.json({ menorUmidade: null, maiorUmidade: null, mediaUmidade: null });
+        }
     })
     .catch(function(erro){
         console.log(erro)
