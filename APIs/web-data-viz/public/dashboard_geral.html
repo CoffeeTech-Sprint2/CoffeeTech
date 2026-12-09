@@ -182,13 +182,14 @@
 
           <div class="tabelaScroll">
             <table class="tabelaSensores">
-              <thead>
-                <tr>
-                  <th>Sensor</th>
-                  <th>Água disponível</th>
-                  <th>Situação</th>
-                </tr>
-              </thead>
+          <thead>
+            <tr>
+              <th>Sensor</th>
+              <th>Água disponível</th>
+              <th>Fase</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
 
               <tbody id="corpoTabela"></tbody>
             </table>
@@ -204,7 +205,7 @@
         </section>
 
         <!-- SENSOR SELECIONADO -->
-        <section class="painelHistorico">
+ <section class="painelHistorico">
           <div class="painelTopo">
             <div>
               <h3 id="histTitulo">—</h3>
@@ -212,6 +213,7 @@
             </div>
 
             <div class="acoesHist">
+              <span class="badge badgeFase" id="histFase">—</span>
               <span class="badge normal" id="histBadge">—</span>
             </div>
           </div>
@@ -246,6 +248,7 @@
             Abrir painel do sensor →
           </button>
         </section>
+      
       </div>
     </main>
 
@@ -676,19 +679,20 @@ function carregarComparativo() {
 
         if (selecionado && s.id == selecionado.id) tr.className = "selecionada";
 
-        tr.innerHTML =
+          tr.innerHTML =
           "<td><strong>" +
           esc(s.id) +
           '</strong><span class="hora">' +
           esc(s.zona) +
-          " · " +
-          esc(s.fase) +
           "</span></td>" +
           '<td><div class="aguaCelula"><strong>' +
           formatarPct(s.agua) +
           "</strong>" +
           barraHtml(s) +
           "</div></td>" +
+          '<td><span class="badge badgeFase">' +
+          esc(s.fase) +
+          "</span></td>" +
           '<td><span class="badge ' +
           s.avaliacao.classe +
           '">' +
@@ -714,7 +718,7 @@ function carregarComparativo() {
 
         if (lista.length == 0) {
           corpo.innerHTML =
-            '<tr><td colspan="3" class="vazio">Nenhum sensor encontrado.</td></tr>';
+            '<tr><td colspan="4" class="vazio">Nenhum sensor encontrado.</td></tr>';
           document.getElementById("faixaSensores").textContent = "0 sensores";
         } else {
           for (var i = inicio; i < fim; i++)
@@ -787,8 +791,8 @@ function carregarComparativo() {
         var av = s.avaliacao;
 
         document.getElementById("histTitulo").textContent = s.id;
-        document.getElementById("histSub").textContent =
-          s.zona + " · Fase: " + s.fase;
+        document.getElementById("histSub").textContent = s.zona;
+        document.getElementById("histFase").textContent = s.fase;
         document.getElementById("histUmid").textContent = formatarNumero(
           s.agua,
         );

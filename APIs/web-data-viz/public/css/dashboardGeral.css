@@ -623,3 +623,18 @@
 .legendaGrafico .leg-ideal::before {
   background: rgba(138, 171, 108, 0.8);
 }
+
+/* Selo da fase (tabela e painel do sensor) */
+.badge.badgeFase {
+  background: #efe3d3;
+  color: #5c3d2e;
+  white-space: nowrap;
+}
+
+.acoesHist {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
