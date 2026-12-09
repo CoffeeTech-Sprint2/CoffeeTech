@@ -638,3 +638,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
+.tabelaSensores tbody tr {
+  cursor: pointer;
+}

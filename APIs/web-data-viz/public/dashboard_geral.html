@@ -674,8 +674,7 @@ function carregarComparativo() {
         var tr = document.createElement("tr");
 
         tr.tabIndex = 0;
-        tr.title =
-          "Leitura do sensor: " + formatarPct(s.leitura) + " · " + s.hora;
+        tr.title = "Clique para ver ao lado · duplo clique para abrir o painel do " + s.id;
 
         if (selecionado && s.id == selecionado.id) tr.className = "selecionada";
 
@@ -700,14 +699,18 @@ function carregarComparativo() {
           "</span></td>";
 
         tr.onclick = function () {
-          selecionar(s.id);
+          selecionar(s.id);       // 1 clique: muda o painel da direita
+        };
+        tr.ondblclick = function () {
+          abrirSensor(s);         // 2 cliques: abre a página do sensor
         };
         tr.onkeydown = function (e) {
-          if (e.key == "Enter") selecionar(s.id);
+          if (e.key == "Enter") abrirSensor(s);
         };
 
         return tr;
       }
+
 
       function desenharTabela() {
         var corpo = document.getElementById("corpoTabela");
@@ -770,19 +773,26 @@ function carregarComparativo() {
       }
 
       // ---------- PAINEL DO SENSOR SELECIONADO ----------
-      function abrirTelaCheia() {
-        if (!selecionado) return;
+      // Vai para a página individual do sensor (dashboard.html)
+      function abrirSensor(s) {
+        if (!s) return;
 
         window.location.href =
           "dashboard.html?sensor=" +
-          selecionado.numero +
+          s.numero +
           "&nome=" +
-          encodeURIComponent(selecionado.id) +
+          encodeURIComponent(s.id) +
           "&zona=" +
-          encodeURIComponent(selecionado.zona) +
+          encodeURIComponent(s.zona) +
           "&fase=" +
-          encodeURIComponent(selecionado.fase);
+          encodeURIComponent(s.fase);
       }
+
+      // Botão "Abrir painel do sensor →" continua funcionando
+      function abrirTelaCheia() {
+        abrirSensor(selecionado);
+      }
+
 
       function desenharHistorico() {
         var s = selecionado;
