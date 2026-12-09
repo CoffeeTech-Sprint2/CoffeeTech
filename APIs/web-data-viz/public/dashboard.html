@@ -143,6 +143,7 @@
               <p class="statusVivo">
                 <span class="ponto-vivo"></span><span id="statusAoVivo">Conectando...</span> · atualiza a cada 5 segundos
               </p>
+              <p class="graficoUltima" id="graficoUltima">Última leitura: --</p>
             </div>
 
           <div class="legendaGrafico">
@@ -259,6 +260,13 @@
         alertas();
       }
 
+      // "Última leitura: hoje às 17h38" ou "Última leitura: 05/12/2026 às 17h38"
+      function textoUltimaLeitura() {
+        const hoje = new Date().toLocaleDateString("pt-BR");
+        const dia = dataAtual == hoje ? "hoje" : dataAtual;
+        return "Última leitura: " + (dia ? dia + " às " : "") + formatarHora(horaAtual);
+      }
+
       // ---------- KPI "AGORA" + RECOMENDAÇÃO ----------
       function alertas() {
         const caixa = document.getElementById("alerta");
@@ -284,21 +292,22 @@
 
         document.getElementById("spanLeituraSensor").textContent =
           "leitura do sensor: " + formatarPct(av.leitura);
+
         const marcador = document.getElementById("marcadorAgua");
         marcador.style.left = av.agua + "%";
-        marcador.dataset.valor = formatarPct(av.agua); 
+        marcador.dataset.valor = formatarPct(av.agua); // texto que aparece em cima da bolinha
 
         document.getElementById("alertaTitulo").textContent = av.titulo;
         document.getElementById("alertaDescricao").textContent = av.descricao;
         caixa.dataset.status = av.classe;
 
-        const hoje = new Date().toLocaleDateString("pt-BR");
-        const dia = dataAtual == hoje ? "hoje" : dataAtual;
-
-        document.getElementById("alertaHora").textContent =
-          "Última leitura: " + (dia ? dia + " às " : "") + formatarHora(horaAtual);
+        // Mesmo texto no topo da página e no cabeçalho do gráfico
+        const texto = textoUltimaLeitura();
+        document.getElementById("alertaHora").textContent = texto;
+        document.getElementById("graficoUltima").textContent = texto;
       }
 
+      
       // ---------- KPIs DO DIA ----------
       function desenharKpis() {
         if (!ultimosKpis) return;
