@@ -170,6 +170,22 @@
   border-radius: 999px;
 }
 
+/* tracinhos a cada 10% por cima das cores */
+.dash-coffee .barra-agua.barra-grande::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(10% - 2px),
+    rgba(255, 255, 255, 0.6) calc(10% - 2px),
+    rgba(255, 255, 255, 0.6) 10%
+  );
+  pointer-events: none;
+}
+
 /* bolinha que mostra onde está a água agora */
 .dash-coffee .barra-grande .marcador {
   position: absolute;
@@ -181,6 +197,7 @@
   border-radius: 50%;
   background: var(--texto);
   box-shadow: 0 2px 6px rgba(59, 36, 24, 0.35);
+  z-index: 2;
 }
 
 .dash-coffee .barra-grande .marcador::after {
@@ -220,6 +237,16 @@
   white-space: nowrap;
   font-weight: 600;
   color: var(--texto);
+}
+
+.dash-coffee .barra-faixas {
+  margin-top: 4px;
+}
+
+.dash-coffee .legendaAtencao {
+  color: #a87a24;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 /* caixa de recomendação */

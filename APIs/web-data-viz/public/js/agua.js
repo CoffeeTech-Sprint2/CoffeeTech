@@ -47,12 +47,8 @@ var FASES_CAFE = [
   },
 ];
 
-// Mostra o aviso de "rascunho" no modal. Troque para false quando os valores forem os definitivos.
-var LIMITES_RASCUNHO = true;
-
 var MARGEM_ATENCAO = 10; // até 10 p.p. acima do limite de irrigação = "atenção"
-var LIMITE_UMIDO = 90; // acima disso o solo está muito úmido
-var LIMITE_ENCHARCADO = 95; // acima disso o solo está encharcado
+var LIMITE_UMIDO = 90; // acima disso o solo está muito úmido (encharcado = acima de 100%)
 
 var ROTULOS_STATUS = { Crítico: "Alerta", Encharcado: "Encharcado", Atenção: "Atenção", Normal: "OK" };
 var CLASSES_STATUS = { Crítico: "critico", Encharcado: "encharcado", Atenção: "atencao", Normal: "normal" };
@@ -61,6 +57,7 @@ var CORES = {
   vermelho: "#c9605a",
   amarelo: "#d4a64f",
   verde: "#8aab6c",
+  azul: "#6a9ac4",
   linha: "#3b2418",
   limiteAtencao: "#d4a64f",
   limiteIrrigacao: "#d96b6b",
@@ -178,23 +175,39 @@ function avaliarAgua(leitura, nomeFase) {
 function descreverNivel(agua, fase) {
   if (agua < fase.irrigar) return { texto: "abaixo do limite de irrigação", classe: "critico" };
   if (agua < fase.atencao) return { texto: "perto do limite de irrigação", classe: "atencao" };
-  if (agua >= LIMITE_ENCHARCADO) return { texto: "solo encharcado", classe: "critico" };
   if (agua > LIMITE_UMIDO) return { texto: "solo muito úmido", classe: "atencao" };
   return { texto: "água disponível confortável", classe: "normal" };
 }
 
-// Fundo colorido da barra: vermelho (irrigar) → amarelo → verde → amarelo → vermelho (encharcado).
-function gradienteBarra(fase) {
-  var i = fase.irrigar;
-  var a = fase.atencao;
-  return (
+// A barra grande vai até 110% para mostrar o "acima de 100%" (encharcado) em azul.
+var ESCALA_BARRA = 110;
+
+// Converte um valor de água (%) na posição dentro de uma barra que vai de 0 até "maximo".
+function posicaoNaBarra(valor, maximo) {
+  return (Math.max(0, Math.min(maximo, valor)) / maximo) * 100;
+}
+
+// Fundo colorido da barra: vermelho (irrigar) → amarelo → verde → amarelo → azul (encharcado).
+// Sem "maximo" (tabela da dashboard geral), a barra vai até 100% e não tem azul.
+function gradienteBarra(fase, maximo) {
+  maximo = maximo || 100;
+
+  function p(v) {
+    return posicaoNaBarra(v, maximo) + "%";
+  }
+
+  var g =
     "linear-gradient(to right, " +
-    CORES.vermelho + " 0% " + i + "%, " +
-    CORES.amarelo + " " + i + "% " + a + "%, " +
-    CORES.verde + " " + a + "% " + LIMITE_UMIDO + "%, " +
-    CORES.amarelo + " " + LIMITE_UMIDO + "% " + LIMITE_ENCHARCADO + "%, " +
-    CORES.vermelho + " " + LIMITE_ENCHARCADO + "% 100%)"
-  );
+    CORES.vermelho + " 0% " + p(fase.irrigar) + ", " +
+    CORES.amarelo + " " + p(fase.irrigar) + " " + p(fase.atencao) + ", " +
+    CORES.verde + " " + p(fase.atencao) + " " + p(LIMITE_UMIDO) + ", " +
+    CORES.amarelo + " " + p(LIMITE_UMIDO) + " " + p(100);
+
+  if (maximo > 100) {
+    g += ", " + CORES.azul + " " + p(100) + " 100%";
+  }
+
+  return g + ")";
 }
 
 // Evita que um texto vindo do banco quebre o HTML.
@@ -236,6 +249,7 @@ function marcarAoVivo(ok) {
   }
 }
 
+// Pinta o fundo do gráfico com as faixas da fase (irrigar, atenção, ideal, muito úmido).
 var pluginFaixasAgua = {
   id: "faixasAgua",
   beforeDatasetsDraw: function (chart, args, opcoes) {
@@ -264,12 +278,11 @@ var pluginFaixasAgua = {
   },
 };
 
-// Gráfico de linha de água disponível com as linhas tracejadas dos limites.
+// Gráfico de linha de água disponível com o fundo pintado pelas faixas da fase.
 function criarGraficoAgua(canvas) {
   Chart.defaults.font.family = '"Outfit", Arial, sans-serif';
   Chart.defaults.font.size = 12;
   Chart.defaults.color = "#6b5d52";
-
 
   return new Chart(canvas, {
     type: "line",
@@ -329,7 +342,6 @@ function criarGraficoAgua(canvas) {
     },
   });
 }
-
 
 // Recebe as leituras do sensor, converte para água disponível e redesenha.
 function atualizarGraficoAgua(grafico, rotulos, leituras, fase) {

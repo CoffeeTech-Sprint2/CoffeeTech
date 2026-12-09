@@ -120,9 +120,11 @@
           </div>
 
           <div class="barra-legenda">
-            <span>0% tanque vazio</span>
-            <span class="legendaLimite" id="legendaLimite">irrigar abaixo de --%</span>
-            <span>100% tanque cheio</span>
+            <span>0%</span>
+            <span class="legendaLimite" id="legendaLimite">--%</span>
+            <span class="legendaLimite" id="legendaAtencaoFim">--%</span>
+            <span class="legendaLimite" id="legendaUmido">--%</span>
+            <span class="legendaLimite" id="legenda100">100%</span>
           </div>
 
           <div class="alerta" id="alerta">
@@ -146,11 +148,11 @@
               <p class="graficoUltima" id="graficoUltima">Última leitura: --</p>
             </div>
 
-          <div class="legendaGrafico">
-            <span class="leg leg-faixa leg-irrigar">Irrigar</span>
-            <span class="leg leg-faixa leg-atencao-faixa">Atenção</span>
-            <span class="leg leg-faixa leg-ideal">Faixa ideal</span>
-          </div>
+            <div class="legendaGrafico">
+              <span class="leg leg-faixa leg-irrigar">Irrigar</span>
+              <span class="leg leg-faixa leg-atencao-faixa">Atenção</span>
+              <span class="leg leg-faixa leg-ideal">Faixa ideal</span>
+            </div>
           </div>
 
           <div class="canva">
@@ -249,11 +251,24 @@
         document.getElementById("limiteIrrigacao").textContent =
           "Limite de irrigação: " + faseAtual.irrigar + "% de água disponível";
 
-        document.getElementById("barraAgua").style.background = gradienteBarra(faseAtual);
+        // Barra de 0% a 110%: o pedaço de 100% a 110% fica azul (encharcado)
+        document.getElementById("barraAgua").style.background = gradienteBarra(faseAtual, ESCALA_BARRA);
 
-        const legenda = document.getElementById("legendaLimite");
-        legenda.textContent = "irrigar abaixo de " + faseAtual.irrigar + "%";
-        legenda.style.left = Math.min(75, Math.max(25, faseAtual.irrigar)) + "%";
+        // Números embaixo de cada divisa de cor: 0 | 50 | 59,9 | 91 | 100
+        const limite = document.getElementById("legendaLimite");
+        limite.textContent = faseAtual.irrigar + "%";
+        limite.style.left = posicaoNaBarra(faseAtual.irrigar, ESCALA_BARRA) + "%";
+
+        const fimAtencao = document.getElementById("legendaAtencaoFim");
+        fimAtencao.textContent = formatarNumero(faseAtual.atencao - 0.1) + "%";
+        fimAtencao.style.left = posicaoNaBarra(faseAtual.atencao, ESCALA_BARRA) + "%";
+
+        const umido = document.getElementById("legendaUmido");
+        umido.textContent = (LIMITE_UMIDO + 1) + "%";
+        umido.style.left = posicaoNaBarra(LIMITE_UMIDO, ESCALA_BARRA) + "%";
+
+        // "100%" fica no começo do azul
+        document.getElementById("legenda100").style.left = posicaoNaBarra(100, ESCALA_BARRA) + "%";
 
         atualizarGraficoAgua(meuGrafico, ultimasLeituras.rotulos, ultimasLeituras.valores, faseAtual);
         desenharKpis();
@@ -293,9 +308,11 @@
         document.getElementById("spanLeituraSensor").textContent =
           "leitura do sensor: " + formatarPct(av.leitura);
 
+        // Encharcado fica no meio do azul (105%); o resto fica na posição da água
         const marcador = document.getElementById("marcadorAgua");
-        marcador.style.left = av.agua + "%";
-        marcador.dataset.valor = formatarPct(av.agua); // texto que aparece em cima da bolinha
+        const valorBarra = av.status == "Encharcado" ? 105 : av.agua;
+        marcador.style.left = posicaoNaBarra(valorBarra, ESCALA_BARRA) + "%";
+        marcador.dataset.valor = av.status == "Encharcado" ? "acima de 100%" : formatarPct(av.agua);
 
         document.getElementById("alertaTitulo").textContent = av.titulo;
         document.getElementById("alertaDescricao").textContent = av.descricao;
@@ -307,7 +324,6 @@
         document.getElementById("graficoUltima").textContent = texto;
       }
 
-      
       // ---------- KPIs DO DIA ----------
       function desenharKpis() {
         if (!ultimosKpis) return;
