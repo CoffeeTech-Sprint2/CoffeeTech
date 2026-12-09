@@ -48,18 +48,24 @@
     <div class="dash-conteudo">
       <!-- CABEÇALHO DO SENSOR -->
       <div class="cabecalhoSensor">
+        <!-- linha 1: título, fase e hora da leitura -->
         <div class="cabecalhoLinha">
           <a class="voltar" href="dashboard_geral.html" title="Voltar para a visão geral" aria-label="Voltar para a visão geral">←</a>
           <h3 class="cabecalhoTitulo" id="tituloSensor">Sensor</h3>
           <span class="seloFase" id="faseAtualNome">Fase: —</span>
-          <span class="pilula" id="limiteIrrigacao">Limite de irrigação: —</span>
-          <button type="button" class="btnLimites" onclick="abrirModalLimites(faseAtual.nome)">ⓘ Entenda os limites</button>
           <span class="alerta-hora" id="alertaHora">Leitura das --h--</span>
         </div>
+
+        <!-- linha 2: limite de irrigação e botão do modal -->
+        <div class="cabecalhoLinha cabecalhoLinha2">
+          <span class="pilula" id="limiteIrrigacao">Limite de irrigação: —</span>
+          <button type="button" class="btnLimites" onclick="abrirModalLimites(faseAtual.nome)">ⓘ Entenda os limites</button>
+        </div>
+
         <p class="cabecalhoRotulo sr-only">Monitoramento do sensor</p>
         <p class="cabecalhoSub sr-only">Água disponível no solo em tempo real e histórico das leituras</p>
       </div>
-
+      
       <!-- fase do sensor: escondido, vem da dashboard geral pela URL -->
       <div class="sltSensor">
         <select class="selectSensor" id="slct_fase" onchange="mudarLimiares()" style="display: none">

@@ -50,12 +50,19 @@
 
 .dash-coffee .seloFase {
   display: inline-flex;
-  padding: 6px 12px;
+  align-items: center;
+  padding: 8px 16px;
   border-radius: 999px;
   background: var(--ok-fundo);
   color: var(--ok);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
+}
+
+.dash-coffee .cabecalhoLinha2 {
+  margin-top: 10px;
+  padding-left: 40px; 
+  gap: 8px;
 }
 
 .dash-coffee .alerta-hora {
