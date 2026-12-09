@@ -158,22 +158,38 @@
 }
 
 .dash-coffee .painelAgua-titulo {
-  margin: 0 0 16px;
-  font-size: 13px;
-  color: var(--texto-suave);
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
 }
 
 .dash-coffee .barra-agua.barra-grande {
-  height: 10px;
+  position: relative;
+  height: 22px;
+  border-radius: 999px;
+}
+
+/* bolinha que mostra onde está a água agora */
+.dash-coffee .barra-grande .marcador {
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--texto);
+  box-shadow: 0 2px 6px rgba(59, 36, 24, 0.35);
 }
 
 .dash-coffee .barra-legenda {
   position: relative;
   display: flex;
   justify-content: space-between;
-  height: 16px;
-  margin-top: 8px;
-  font-size: 11px;
+  height: 20px;
+  margin-top: 12px;
+  font-size: 13px;
   color: var(--texto-suave);
 }
 
@@ -182,6 +198,8 @@
   top: 0;
   transform: translateX(-50%);
   white-space: nowrap;
+  font-weight: 600;
+  color: var(--texto);
 }
 
 /* caixa de recomendação */
