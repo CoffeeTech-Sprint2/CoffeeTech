@@ -533,3 +533,33 @@ body.dash-coffee .caixinhaKPIs .kpi-valor,
 body.dash-coffee .modalTopo h2 {
   font-weight: 600;
 }
+
+/* Legenda do gráfico: quadradinhos com as cores das faixas
+   (usada na dashboard_geral.html e na dashboard.html) */
+.legendaGrafico .leg.leg-faixa::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-top: none;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.legendaGrafico .leg.leg-faixa::after {
+  content: none;
+}
+
+.legendaGrafico .leg-irrigar::before {
+  background: rgba(201, 96, 90, 0.75);
+}
+
+.legendaGrafico .leg-atencao-faixa::before {
+  background: rgba(212, 166, 79, 0.85);
+}
+
+.legendaGrafico .leg-ideal::before {
+  background: rgba(138, 171, 108, 0.8);
+}

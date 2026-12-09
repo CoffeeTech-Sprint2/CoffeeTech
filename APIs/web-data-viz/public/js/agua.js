@@ -64,6 +64,9 @@ var CORES = {
   linha: "#3b2418",
   limiteAtencao: "#d4a64f",
   limiteIrrigacao: "#d96b6b",
+  faixaVermelho: "rgba(201, 96, 90, 0.30)",
+  faixaAmarelo: "rgba(212, 166, 79, 0.38)",
+  faixaVerde: "rgba(138, 171, 108, 0.35)",
 };
 
 // Procura a fase pelo nome, sem ligar para maiúsculas/minúsculas.
@@ -233,14 +236,44 @@ function marcarAoVivo(ok) {
   }
 }
 
+var pluginFaixasAgua = {
+  id: "faixasAgua",
+  beforeDatasetsDraw: function (chart, args, opcoes) {
+    var fase = opcoes && opcoes.fase;
+    if (!fase) return;
+
+    var area = chart.chartArea;
+    var y = chart.scales.y;
+    var ctx = chart.ctx;
+
+    var faixas = [
+      { de: 0, ate: fase.irrigar, cor: CORES.faixaVermelho },
+      { de: fase.irrigar, ate: fase.atencao, cor: CORES.faixaAmarelo },
+      { de: fase.atencao, ate: LIMITE_UMIDO, cor: CORES.faixaVerde },
+      { de: LIMITE_UMIDO, ate: 100, cor: CORES.faixaAmarelo },
+    ];
+
+    ctx.save();
+    for (var i = 0; i < faixas.length; i++) {
+      var topo = y.getPixelForValue(faixas[i].ate);
+      var base = y.getPixelForValue(faixas[i].de);
+      ctx.fillStyle = faixas[i].cor;
+      ctx.fillRect(area.left, topo, area.right - area.left, base - topo);
+    }
+    ctx.restore();
+  },
+};
+
 // Gráfico de linha de água disponível com as linhas tracejadas dos limites.
 function criarGraficoAgua(canvas) {
   Chart.defaults.font.family = '"Outfit", Arial, sans-serif';
   Chart.defaults.font.size = 12;
   Chart.defaults.color = "#6b5d52";
 
+
   return new Chart(canvas, {
     type: "line",
+    plugins: [pluginFaixasAgua],
     data: {
       labels: [],
       datasets: [
@@ -256,22 +289,6 @@ function criarGraficoAgua(canvas) {
           },
           pointHoverRadius: 5,
         },
-        {
-          label: "Limite de atenção",
-          data: [],
-          borderColor: CORES.limiteAtencao,
-          borderDash: [5, 4],
-          borderWidth: 1.2,
-          pointRadius: 0,
-        },
-        {
-          label: "Limite de irrigação",
-          data: [],
-          borderColor: CORES.limiteIrrigacao,
-          borderDash: [5, 4],
-          borderWidth: 1.2,
-          pointRadius: 0,
-        },
       ],
     },
     options: {
@@ -280,6 +297,7 @@ function criarGraficoAgua(canvas) {
       animation: false,
       interaction: { mode: "index", intersect: false },
       plugins: {
+        faixasAgua: { fase: null },
         legend: { display: false }, // a legenda fica no HTML
         tooltip: {
           callbacks: {
@@ -312,16 +330,12 @@ function criarGraficoAgua(canvas) {
   });
 }
 
+
 // Recebe as leituras do sensor, converte para água disponível e redesenha.
 function atualizarGraficoAgua(grafico, rotulos, leituras, fase) {
+  grafico.options.plugins.faixasAgua.fase = fase;
   grafico.data.labels = rotulos;
   grafico.data.datasets[0].data = leituras.map(aguaDisponivel);
-  grafico.data.datasets[1].data = rotulos.map(function () {
-    return fase.atencao;
-  });
-  grafico.data.datasets[2].data = rotulos.map(function () {
-    return fase.irrigar;
-  });
   grafico.update("none");
 }
 
@@ -377,7 +391,7 @@ function montarModalLimites() {
     '<li><span class="badge atencao">Atenção</span><span>Até ' + MARGEM_ATENCAO +
     " pontos acima do limite de irrigação (irrigar em breve) ou solo muito úmido (acima de " + LIMITE_UMIDO + "%).</span></li>" +
     '<li><span class="badge normal">OK</span><span>Dentro da faixa ideal da fase. Não precisa irrigar.</span></li>' +
-    '<li><span class="badge encharcado">Encharcado</span><span>Água acima de 100%: o solo tem mais água do que consegue segurar. Não irrigar e verificar a drenagem.</span></li>'
+    '<li><span class="badge encharcado">Encharcado</span><span>Água acima de 100%: o solo tem mais água do que consegue segurar. Não irrigar e verificar a drenagem.</span></li>' +
     "</ul>" +
 
     "</div>" +
