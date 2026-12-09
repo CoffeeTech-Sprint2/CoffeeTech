@@ -28,7 +28,7 @@
         <h1 class="titulo"><a href="index.html">Coffee Tech</a></h1>
       </div>
 
-       <nav class="nav">
+      <nav class="nav">
         <ul class="menu">
           <li><a href="index.html">Início</a></li>
           <li><a href="index.html#secaoSobre">Sobre</a></li>
@@ -36,7 +36,7 @@
           <li><a href="calculadora.html">Simulador</a></li>
         </ul>
 
-        <div class="menu-login">
+        <div class="menu-login" id="menuUsuario">
           <span class="login"><a href="login.html">Login</a></span>
           <span class="cadastro"><a href="cadastro.html">Cadastro</a></span>
         </div>
@@ -49,10 +49,19 @@
         <div class="tituloLinha">
           <h2>Visão da plantação</h2>
           <span class="pilula">Água disponível no solo · Café Arábica</span>
-          <button type="button" class="btnLimites" onclick="abrirModalLimites()">ⓘ Entenda os limites</button>
+          <button
+            type="button"
+            class="btnLimites"
+            onclick="abrirModalLimites()"
+          >
+            ⓘ Entenda os limites
+          </button>
         </div>
         <div class="tituloDireita">
-          <span class="statusVivo"><span class="ponto-vivo"></span><span id="statusAoVivo">Conectando...</span></span>
+          <span class="statusVivo"
+            ><span class="ponto-vivo"></span
+            ><span id="statusAoVivo">Conectando...</span></span
+          >
           <span class="caixa-data" id="dataAtual">--/--, --:--</span>
         </div>
       </div>
@@ -68,7 +77,12 @@
           <p id="alertaTexto"></p>
         </div>
 
-        <button type="button" class="btnFiltroAgua" id="btnSoAgua" onclick="alternarSoAgua()">
+        <button
+          type="button"
+          class="btnFiltroAgua"
+          id="btnSoAgua"
+          onclick="alternarSoAgua()"
+        >
           Mostrar só quem precisa de água
         </button>
       </div>
@@ -105,8 +119,8 @@
         </div>
 
         <div class="kpis kpiStatus kpiCardEncharcado">
-        <p><strong id="kpiEncharcado">0</strong></p>
-        <h5>Encharcado</h5>
+          <p><strong id="kpiEncharcado">0</strong></p>
+          <h5>Encharcado</h5>
           <span>7d atrás:</span>
           <span>30d atrás:</span>
         </div>
@@ -182,7 +196,9 @@
           <div class="tabelaRodape">
             <div class="paginacao" id="paginacao"></div>
             <span id="faixaSensores" class="sr-only">0 sensores</span>
-            <span class="notaPrioridade">Ordenados por prioridade: quem precisa de água primeiro.</span>
+            <span class="notaPrioridade"
+              >Ordenados por prioridade: quem precisa de água primeiro.</span
+            >
           </div>
         </section>
 
@@ -235,7 +251,11 @@
       <nav class="nav-footer">
         <div class="container-logo">
           <picture>
-            <img src="img/logo.png" alt="logo coffee tech" class="footer-logo" />
+            <img
+              src="img/logo.png"
+              alt="logo coffee tech"
+              class="footer-logo"
+            />
             <h4 class="footer-titulo">Coffee Tech</h4>
           </picture>
 
@@ -253,8 +273,12 @@
             <li><a href="index.html#secaoSobre">Sobre</a></li>
             <li><a href="index.html#secaoComoFunciona">Como Funciona</a></li>
             <li><a href="calculadora.html">Calculadora</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
-            <li><a href="https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2">Fale conosco</a></li>
+            <li>
+              <a
+                href="https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2"
+                >Fale conosco</a
+              >
+            </li>
           </ul>
         </div>
       </nav>
@@ -278,13 +302,13 @@
       var POR_PAGINA = 5;
       var INTERVALO = 5000; // atualiza a cada 5 segundos
       var limites = {
-        'Crescimento vegetativo': {min: 60, max: 90},
-        Dormência: {min: 60, max: 90},
-        Florada : {min: 80, max: 90},
-        Granação: {min: 60, max: 90},
-        Maturação: {min: 60, max: 90},
-        Colheita: {min: 60, max: 90}
-      }
+        "Crescimento vegetativo": { min: 60, max: 90 },
+        Dormência: { min: 60, max: 90 },
+        Florada: { min: 80, max: 90 },
+        Granação: { min: 60, max: 90 },
+        Maturação: { min: 60, max: 90 },
+        Colheita: { min: 60, max: 90 },
+      };
 
       var sensores = [];
       var lista = [];
@@ -296,7 +320,9 @@
       var selects = document.querySelectorAll(".selectfiltro select");
       var campoBusca = document.querySelector(".selectfiltro input");
       var filtroFase = document.getElementById("filtroFase");
-      var escopo = document.querySelector(".divPaifiltro .selectfiltro:last-child");
+      var escopo = document.querySelector(
+        ".divPaifiltro .selectfiltro:last-child",
+      );
 
       // ---------- DADOS ----------
       function carregarSensores(primeiraVez) {
@@ -329,7 +355,8 @@
 
             // Prioridade: alerta → atenção → ok; dentro de cada grupo, quem tem menos água primeiro.
             sensores.sort(function (a, b) {
-              if (ORDEM[a.status] != ORDEM[b.status]) return ORDEM[a.status] - ORDEM[b.status];
+              if (ORDEM[a.status] != ORDEM[b.status])
+                return ORDEM[a.status] - ORDEM[b.status];
               if (a.avaliacao.leituraCritica != b.avaliacao.leituraCritica) {
                 return a.avaliacao.leituraCritica ? -1 : 1;
               }
@@ -337,7 +364,8 @@
               return a.numero - b.numero;
             });
 
-            selecionado = (idAtual && buscarSensor(idAtual)) || sensores[0] || null;
+            selecionado =
+              (idAtual && buscarSensor(idAtual)) || sensores[0] || null;
 
             montarFiltroZonas();
             montarFiltroFases();
@@ -393,7 +421,7 @@
           "em " + zonas.length + (zonas.length == 1 ? " zona" : " zonas");
         document.getElementById("kpiCritico").textContent = c;
         document.getElementById("kpiNormal").textContent = n;
-        document.getElementById("kpiEncharcado").textContent = e;   // ← nova linha
+        document.getElementById("kpiEncharcado").textContent = e; // ← nova linha
 
         // Se ninguém precisa mais de água, desliga o filtro do botão.
         if (precisam == 0 && soPrecisaAgua) {
@@ -407,19 +435,30 @@
 
         if (criticas > 0) {
           titulo.textContent =
-            criticas + (criticas == 1 ? " sensor com leitura crítica" : " sensores com leitura crítica");
-          texto.textContent = "Leitura abaixo do ponto de murcha — confira se o sensor está bem instalado.";
+            criticas +
+            (criticas == 1
+              ? " sensor com leitura crítica"
+              : " sensores com leitura crítica");
+          texto.textContent =
+            "Leitura abaixo do ponto de murcha — confira se o sensor está bem instalado.";
 
           var outros = precisam - criticas;
           if (outros > 0) {
             texto.textContent +=
-              " Outros " + outros + (outros == 1 ? " sensor precisa" : " sensores precisam") + " de irrigação.";
+              " Outros " +
+              outros +
+              (outros == 1 ? " sensor precisa" : " sensores precisam") +
+              " de irrigação.";
           }
           caixa.style.display = "";
         } else if (precisam > 0) {
           titulo.textContent =
-            precisam + (precisam == 1 ? " sensor precisa de irrigação" : " sensores precisam de irrigação");
-          texto.textContent = "Irrigar em: " + zonasAgua.sort().join(", ") + ".";
+            precisam +
+            (precisam == 1
+              ? " sensor precisa de irrigação"
+              : " sensores precisam de irrigação");
+          texto.textContent =
+            "Irrigar em: " + zonasAgua.sort().join(", ") + ".";
           caixa.style.display = "";
         } else {
           caixa.style.display = "none";
@@ -444,14 +483,20 @@
         var nomes = [];
 
         for (var i = 0; i < sensores.length; i++) {
-          if (nomes.indexOf(sensores[i].zona) == -1) nomes.push(sensores[i].zona);
+          if (nomes.indexOf(sensores[i].zona) == -1)
+            nomes.push(sensores[i].zona);
         }
 
         nomes.sort();
 
         var html = '<option value="">Todas as zonas</option>';
         for (var k = 0; k < nomes.length; k++) {
-          html += '<option value="' + esc(nomes[k]) + '">' + esc(nomes[k]) + "</option>";
+          html +=
+            '<option value="' +
+            esc(nomes[k]) +
+            '">' +
+            esc(nomes[k]) +
+            "</option>";
         }
 
         selects[0].innerHTML = html;
@@ -473,7 +518,14 @@
           }
 
           if (qtd > 0) {
-            html += '<option value="' + esc(nome) + '">' + esc(nome) + " (" + qtd + ")</option>";
+            html +=
+              '<option value="' +
+              esc(nome) +
+              '">' +
+              esc(nome) +
+              " (" +
+              qtd +
+              ")</option>";
             if (nome == atual) existe = true;
           }
         }
@@ -505,15 +557,24 @@
         var totalPaginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
         pagina = manterPagina === true ? Math.min(pagina, totalPaginas) : 1;
 
-        escopo.querySelector("h4").textContent = zona == "" ? "Escopo: todas as zonas" : "Escopo: " + zona;
+        escopo.querySelector("h4").textContent =
+          zona == "" ? "Escopo: todas as zonas" : "Escopo: " + zona;
         escopo.querySelector("p").textContent =
-          lista.length + (lista.length == 1 ? " sensor encontrado" : " sensores encontrados");
+          lista.length +
+          (lista.length == 1 ? " sensor encontrado" : " sensores encontrados");
 
         document.getElementById("totalSensores").textContent =
           lista.length + (lista.length == 1 ? " sensor" : " sensores");
 
-        var temFiltro = zona != "" || nivel != "" || fase != "" || busca != "" || soPrecisaAgua;
-        document.querySelector(".limpar-filtro").style.display = temFiltro ? "" : "none";
+        var temFiltro =
+          zona != "" ||
+          nivel != "" ||
+          fase != "" ||
+          busca != "" ||
+          soPrecisaAgua;
+        document.querySelector(".limpar-filtro").style.display = temFiltro
+          ? ""
+          : "none";
 
         desenharTabela();
       }
@@ -556,7 +617,8 @@
         var tr = document.createElement("tr");
 
         tr.tabIndex = 0;
-        tr.title = "Leitura do sensor: " + formatarPct(s.leitura) + " · " + s.hora;
+        tr.title =
+          "Leitura do sensor: " + formatarPct(s.leitura) + " · " + s.hora;
 
         if (selecionado && s.id == selecionado.id) tr.className = "selecionada";
 
@@ -597,10 +659,12 @@
         var fim = Math.min(inicio + POR_PAGINA, lista.length);
 
         if (lista.length == 0) {
-          corpo.innerHTML = '<tr><td colspan="3" class="vazio">Nenhum sensor encontrado.</td></tr>';
+          corpo.innerHTML =
+            '<tr><td colspan="3" class="vazio">Nenhum sensor encontrado.</td></tr>';
           document.getElementById("faixaSensores").textContent = "0 sensores";
         } else {
-          for (var i = inicio; i < fim; i++) corpo.appendChild(criarLinha(lista[i]));
+          for (var i = inicio; i < fim; i++)
+            corpo.appendChild(criarLinha(lista[i]));
           document.getElementById("faixaSensores").textContent =
             inicio + 1 + "–" + fim + " de " + lista.length + " sensores";
         }
@@ -669,8 +733,11 @@
         var av = s.avaliacao;
 
         document.getElementById("histTitulo").textContent = s.id;
-        document.getElementById("histSub").textContent = s.zona + " · Fase: " + s.fase;
-        document.getElementById("histUmid").textContent = formatarNumero(s.agua);
+        document.getElementById("histSub").textContent =
+          s.zona + " · Fase: " + s.fase;
+        document.getElementById("histUmid").textContent = formatarNumero(
+          s.agua,
+        );
         document.getElementById("histHora").textContent =
           "Leitura às " + s.hora + " · sensor: " + formatarPct(s.leitura);
 
@@ -687,7 +754,9 @@
       }
 
       function desenharGrafico(sensor) {
-        fetch("/usuarios/buscarHistorico/" + sensor.numero, { cache: "no-store" })
+        fetch("/usuarios/buscarHistorico/" + sensor.numero, {
+          cache: "no-store",
+        })
           .then(function (resposta) {
             if (!resposta.ok) throw new Error("Erro " + resposta.status);
             return resposta.json();
@@ -705,14 +774,20 @@
             }
 
             if (graficoUmidade == null) {
-              graficoUmidade = criarGraficoAgua(document.getElementById("canvasGrafico"));
+              graficoUmidade = criarGraficoAgua(
+                document.getElementById("canvasGrafico"),
+              );
             }
 
             var fase = sensor.avaliacao.fase;
             atualizarGraficoAgua(graficoUmidade, rotulos, leituras, fase);
 
             document.getElementById("histNota").textContent =
-              "Últimas " + dados.length + " leituras · irrigar abaixo de " + fase.irrigar + "% de água disponível";
+              "Últimas " +
+              dados.length +
+              " leituras · irrigar abaixo de " +
+              fase.irrigar +
+              "% de água disponível";
           })
           .catch(function (erro) {
             console.error("ERRO AO CARREGAR O GRÁFICO:", erro);
@@ -723,6 +798,42 @@
       setInterval(function () {
         carregarSensores(false);
       }, INTERVALO);
+
+      function carregarUsuario() {
+        var nomeUsuario = sessionStorage.getItem("NOME_USUARIO");
+        var menuUsuario = document.getElementById("menuUsuario");
+
+        if (nomeUsuario && menuUsuario) {
+          menuUsuario.innerHTML = "";
+
+          var saudacao = document.createElement("span");
+          saudacao.className = "login";
+          saudacao.textContent = "Olá, " + nomeUsuario;
+
+          var sair = document.createElement("button");
+          sair.textContent = "↪";
+          sair.className = "btn-sair";
+          sair.title = "Sair da conta";
+
+          var dashboard = document.createElement("a");
+          dashboard.href = "dashboard_geral.html";
+          dashboard.textContent = "Dashboard Geral";
+          dashboard.className = "link-dashboard";
+
+          menuUsuario.appendChild(dashboard);
+          menuUsuario.appendChild(saudacao);
+          menuUsuario.appendChild(sair);
+
+          sair.onclick = function () {
+            sessionStorage.removeItem("ID_USUARIO");
+            sessionStorage.removeItem("NOME_USUARIO");
+            sessionStorage.removeItem("EMAIL_USUARIO");
+
+            window.location.href = "index.html";
+          };
+        }
+      }
+      carregarUsuario();
     </script>
   </body>
 </html>

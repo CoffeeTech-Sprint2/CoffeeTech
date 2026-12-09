@@ -60,22 +60,34 @@
 .menu-login {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
 }
 
 .menu-login .login {
   color: rgb(190, 189, 189);
-  border: solid 1px;
-  border-radius: 5px;
-  padding: 7px 15px;
+  border: none;
+  padding: 7px 0;
   transition: 0.2s;
+  font-weight: 500;
+  margin-left: 0;
 }
 
 .menu-login .login:hover {
   color: #ffffff;
-  cursor: pointer;
+  cursor: default;
 }
 
+.menu-login .link-dashboard {
+    color: rgb(190, 189, 189);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.menu-login .link-dashboard:hover {
+    color: #ffffff;
+}
 .menu-login .cadastro {
   background-color: rgb(104, 34, 2);
   border-radius: 5px;
@@ -417,4 +429,21 @@
 .preenchido-terra {
   fill: #d4b8aa;
   stroke: none;
+}
+
+.menuUsuario{
+  border: none;
+}
+
+.menu-login .btn-sair {
+    background: none;
+    border: none;
+    color: rgb(190, 189, 189);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-login .btn-sair:hover {
+    color: #ffffff;
 }

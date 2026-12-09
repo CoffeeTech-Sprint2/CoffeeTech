@@ -32,10 +32,10 @@
           <li><a href="calculadora.html">Simulador</a></li>
         </ul>
 
-        <div class="menu-login">
+       <div class="menu-login" id="menuUsuario">
           <span class="login"><a href="login.html">Login</a></span>
           <span class="cadastro"><a href="cadastro.html">Cadastro</a></span>
-        </div>
+      </div>
       </nav>
     </header>
 
@@ -73,10 +73,6 @@
 
       <p>Área da plantação (hectares)</p>
       <input type="number" id="ipt_hectares" placeholder="Ex: 10">
-
-    <!-- <h3>Total sensores</h3>
-    <input type="number" id="ipt_sensores" placeholder="Total de sensores"> -->
-
     <br><br>
 
     <button class="btn-calcular" onclick="calcular()">Calcular</button>
@@ -84,15 +80,6 @@
     
    
       </div>
-
-      <!-- <div class="bloco-resultado" id="resultado">
-        <div class="card-resultado card-verde">
-          <div class="card-label">Sua estimativa</div>
-          <div class="card-nota">
-            Preencha os dados ao lado e clique em calcular para ver o retorno.
-            
-          </div> -->
-         
           <div class="resultados" id="resultadosContainer">
             <!-- <label for="resultadosContainer">Preencha os dados ao lado e clique em calcular para ver o retorno.</label> -->
 
@@ -131,7 +118,6 @@
             <li><a href="index.html#secaoSobre">Sobre</a></li>
             <li><a href="index.html#secaoComoFunciona">Como Funciona</a></li>
             <li><a href="calculadora.html">Calculadora</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
             <li><a href="https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2">Fale conosco</a></li>
           </ul>
         </div>
@@ -281,5 +267,41 @@
                 // <p>Área da plantação: ${hectares} hectares (100%)</p>
             }
         }
+
+        function carregarUsuario() {
+        var nomeUsuario = sessionStorage.getItem("NOME_USUARIO");
+        var menuUsuario = document.getElementById("menuUsuario");
+
+        if (nomeUsuario && menuUsuario) {
+          menuUsuario.innerHTML = "";
+
+          var saudacao = document.createElement("span");
+          saudacao.className = "login";
+          saudacao.textContent = "Olá, " + nomeUsuario;
+
+          var sair = document.createElement("button");
+          sair.textContent = "↪";
+          sair.className = "btn-sair";
+          sair.title = "Sair da conta";
+
+          var dashboard = document.createElement("a");
+          dashboard.href = "dashboard_geral.html";
+          dashboard.textContent = "Dashboard Geral";
+          dashboard.className = "link-dashboard";
+
+          menuUsuario.appendChild(dashboard);
+          menuUsuario.appendChild(saudacao);
+          menuUsuario.appendChild(sair);
+
+          sair.onclick = function () {
+            sessionStorage.removeItem("ID_USUARIO");
+            sessionStorage.removeItem("NOME_USUARIO");
+            sessionStorage.removeItem("EMAIL_USUARIO");
+
+            window.location.href = "index.html";
+          };
+        }
+      }
+      carregarUsuario();
 </script>
 </html>
