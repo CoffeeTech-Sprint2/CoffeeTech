@@ -225,6 +225,7 @@
       let faseAtual = buscarFase(slctFase.options[slctFase.selectedIndex].text);
       let leituraAtual = null;
       let horaAtual = "";
+      let dataAtual = "";
       let ultimosKpis = null;
       let ultimasLeituras = { rotulos: [], valores: [] };
 
@@ -283,13 +284,19 @@
 
         document.getElementById("spanLeituraSensor").textContent =
           "leitura do sensor: " + formatarPct(av.leitura);
-        document.getElementById("marcadorAgua").style.left = av.agua + "%";
+        const marcador = document.getElementById("marcadorAgua");
+        marcador.style.left = av.agua + "%";
+        marcador.dataset.valor = formatarPct(av.agua); 
 
         document.getElementById("alertaTitulo").textContent = av.titulo;
         document.getElementById("alertaDescricao").textContent = av.descricao;
         caixa.dataset.status = av.classe;
 
-        document.getElementById("alertaHora").textContent = "Leitura das " + formatarHora(horaAtual);
+        const hoje = new Date().toLocaleDateString("pt-BR");
+        const dia = dataAtual == hoje ? "hoje" : dataAtual;
+
+        document.getElementById("alertaHora").textContent =
+          "Última leitura: " + (dia ? dia + " às " : "") + formatarHora(horaAtual);
       }
 
       // ---------- KPIs DO DIA ----------
@@ -333,6 +340,7 @@
             leituraAtual = numero(d.umidadeAtual);
             // se a API não mandar a hora, usa a última hora do gráfico
             horaAtual = d.horaAtual || ultimasLeituras.rotulos[ultimasLeituras.rotulos.length - 1] || "";
+            dataAtual = d.dataAtual || "";
             alertas();
             marcarAoVivo(true);
           })

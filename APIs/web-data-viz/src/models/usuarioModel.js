@@ -33,10 +33,12 @@ function carregarUmidadeAtual(idSensor){
     var instrucaoSql = `
     SELECT
         umidade AS umidadeAtual,
-        DATE_FORMAT(dataHora, '%Hh%i') AS horaAtual
+        DATE_FORMAT(dataHora, '%Hh%i') AS horaAtual,
+        DATE_FORMAT(dataHora, '%d/%m/%Y') AS dataAtual
     FROM leitura
     WHERE fkSensor = ${id}
     ORDER BY dataHora DESC LIMIT 1`;
+    console.log("UMIDADE ATUAL (versão nova):\n" + instrucaoSql);
     return database.executar(instrucaoSql)
 }
 
