@@ -68,13 +68,16 @@
 
       <!-- ALERTA -->
       <div class="alerta" style="display: none">
-        <svg class="alertaIcone" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="alertaIcone" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3 L22.5 20.5 H1.5 Z" />
+          <rect class="alertaExclamacao" x="11" y="9" width="2" height="6" rx="1" />
+          <circle class="alertaExclamacao" cx="12" cy="17.5" r="1.1" />
         </svg>
 
         <div class="alertaTextos">
           <h4 id="alertaTitulo"></h4>
           <p id="alertaTexto"></p>
+          <div class="alertaLinks" id="alertaLinks"></div>
         </div>
 
       </div>
@@ -403,7 +406,7 @@
           criticas = 0,
           precisam = 0,
           zonas = [],
-          zonasAgua = [];
+          listaAgua = []; // sensores que precisam de água, já na ordem de prioridade
 
         for (var i = 0; i < sensores.length; i++) {
           var s = sensores[i];
@@ -419,7 +422,7 @@
 
           if (s.avaliacao.precisaAgua) {
             precisam++;
-            if (zonasAgua.indexOf(s.zona) == -1) zonasAgua.push(s.zona);
+            listaAgua.push(s);
           }
         }
 
@@ -460,6 +463,7 @@
               (outros == 1 ? " sensor precisa" : " sensores precisam") +
               " de irrigação.";
           }
+          mostrarLinksAlerta(listaAgua);
           caixa.style.display = "";
         } else if (precisam > 0) {
           titulo.textContent =
@@ -467,14 +471,46 @@
             (precisam == 1
               ? " sensor precisa de irrigação"
               : " sensores precisam de irrigação");
-          texto.textContent =
-            "Irrigar em: " + zonasAgua.sort().join(", ") + ".";
+          texto.textContent = "Clique em um sensor para abrir o painel:";
+          mostrarLinksAlerta(listaAgua);
           caixa.style.display = "";
         } else {
           caixa.style.display = "none";
         }
       }
 
+      // Botões dentro do alerta: cada um abre a página do sensor.
+      function mostrarLinksAlerta(lista) {
+        var caixaLinks = document.getElementById("alertaLinks");
+        var maximo = 6;
+        caixaLinks.innerHTML = "";
+
+        for (var i = 0; i < lista.length && i < maximo; i++) {
+          (function (s) {
+            var botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "alertaLink";
+            botao.textContent = s.id + " · " + s.zona + " →";
+            botao.onclick = function () {
+              abrirSensor(s);
+            };
+            caixaLinks.appendChild(botao);
+          })(lista[i]);
+        }
+
+        // Muitos sensores: um botão que filtra a tabela e rola até ela
+        if (lista.length > maximo) {
+          var mais = document.createElement("button");
+          mais.type = "button";
+          mais.className = "alertaLink alertaLinkMais";
+          mais.textContent = "+" + (lista.length - maximo) + " sensores";
+          mais.onclick = function () {
+            if (!soPrecisaAgua) alternarSoAgua();
+            document.querySelector(".painelSensores").scrollIntoView({ behavior: "smooth" });
+          };
+          caixaLinks.appendChild(mais);
+        }
+      }
       function alternarSoAgua() {
         soPrecisaAgua = !soPrecisaAgua;
         atualizarBotaoAgua();
