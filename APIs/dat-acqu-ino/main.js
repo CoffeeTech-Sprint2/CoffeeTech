@@ -14,6 +14,10 @@ function gerarUmidade(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+function gerarUmidadeReal(min,max){
+   return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 // função para comunicação serial
 const serial = async (
     valoresSensorPorcentagem,
@@ -63,11 +67,15 @@ const serial = async (
         const leituras = [
             gerarUmidade(30, 33),  // Sensor 1: Adequado
             gerarUmidade(29, 36),  // Sensor 2: Atenção
-            gerarUmidade(30, 33),  // Sensor 3: Crítico
+            gerarUmidade(29, 31),  // Sensor 3: Crítico
             gerarUmidade(50, 60), // Sensor 4: Encharcado
             gerarUmidade(30, 36),  // Sensor 5: Adequado
             gerarUmidade(37, 47)   // Sensor 6: Atenção
         ];
+
+        const leiturasReais = [
+            gerarUmidadeReal(34.7,31.8)
+        ]
                 // const sensorAnalogico = parseFloat(valores[1]);
 
         // armazena os valores dos sensores nos arrays correspondentes
@@ -80,7 +88,7 @@ const serial = async (
             // este insert irá inserir os dados na tabela "medida"
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [aguaDisponivelFinal + 33, 1]);
+                [aguaDisponivelFinal + leiturasReais[0], 1]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
