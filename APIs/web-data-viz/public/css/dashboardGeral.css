@@ -29,6 +29,7 @@
 }
 
 /* ---------- ALERTA ---------- */
+
 .dash-coffee .alerta {
   display: flex;
   align-items: center;
@@ -678,4 +679,40 @@
 
 .tabelaSensores tbody tr {
   cursor: pointer;
+}
+
+/* ---------- KPIs POR ESTADO (sem o card do total, que foi para a linhaTopo) ---------- */
+.dash-coffee .containerpaikpi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas: none;
+  gap: 16px;
+}
+
+/* título ocupa a linha inteira, em cima dos cards */
+.dash-coffee .containerpaikpi .tituloEstados {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  margin: 0;
+}
+
+/* os 4 cards se encaixam sozinhos, um em cada coluna */
+.dash-coffee .containerpaikpi .kpiStatus {
+  grid-column: auto;
+  grid-row: auto;
+  grid-area: auto;
+}
+
+/* tela média: 2 por linha */
+@media (max-width: 900px) {
+  .dash-coffee .containerpaikpi {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* celular: 1 por linha */
+@media (max-width: 560px) {
+  .dash-coffee .containerpaikpi {
+    grid-template-columns: 1fr;
+  }
 }
