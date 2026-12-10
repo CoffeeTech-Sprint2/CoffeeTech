@@ -924,7 +924,16 @@ function carregarComparativo() {
           dashboard.textContent = "Dashboard Geral";
           dashboard.className = "link-dashboard";
 
+          // Botão "Fale conosco": abre o portal de suporte numa aba nova
+          var faleConosco = document.createElement("a");
+          faleConosco.href = "https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2";
+          faleConosco.target = "_blank";
+          faleConosco.rel = "noopener noreferrer";
+          faleConosco.textContent = "Fale conosco";
+          faleConosco.className = "link-dashboard link-fale";
+
           menuUsuario.appendChild(dashboard);
+          menuUsuario.appendChild(faleConosco);
           menuUsuario.appendChild(saudacao);
           menuUsuario.appendChild(sair);
 
