@@ -10,6 +10,10 @@ const SERVIDOR_PORTA = 3300;
 // habilita ou desabilita a inserção de dados no banco de dados
 const HABILITAR_OPERACAO_INSERIR = true;
 
+function gerarUmidade(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 // função para comunicação serial
 const serial = async (
     valoresSensorPorcentagem,
@@ -22,7 +26,7 @@ const serial = async (
             host: 'localhost',
             user: 'user_insert',
             password: 'Admin@123',
-            database: 'coffeetech',
+            database: 'coffeeTech',
             port: 3307
         }
         
@@ -54,9 +58,17 @@ const serial = async (
         const valores = data.split(';');
         const sensorPorcentagem = parseFloat(valores[1]);
         const aguaDisponivel = ((sensorPorcentagem - 21) / (36 - 21)) * 100 
-        const aguaDisponivel2 = aguaDisponivel * 1.05;
-        const aguaDisponivel3 = aguaDisponivel * 1.10;
-        // const sensorAnalogico = parseFloat(valores[1]);
+        const aguaDisponivelFinal = Math.max(0, aguaDisponivel);
+
+        const leituras = [
+            gerarUmidade(30, 33),  // Sensor 1: Adequado
+            gerarUmidade(29, 36),  // Sensor 2: Atenção
+            gerarUmidade(30, 33),  // Sensor 3: Crítico
+            gerarUmidade(50, 60), // Sensor 4: Encharcado
+            gerarUmidade(30, 36),  // Sensor 5: Adequado
+            gerarUmidade(37, 47)   // Sensor 6: Atenção
+        ];
+                // const sensorAnalogico = parseFloat(valores[1]);
 
         // armazena os valores dos sensores nos arrays correspondentes
         // valoresSensorAnalogico.push(sensorAnalogico);
@@ -68,30 +80,38 @@ const serial = async (
             // este insert irá inserir os dados na tabela "medida"
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [aguaDisponivel, 1]);
+                [aguaDisponivelFinal + 33, 1]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [aguaDisponivel2 * aguaDisponivel2, 2]);
+                [leituras[0], 2]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [aguaDisponivel3 * aguaDisponivel3, 3]);
+                [leituras[1], 3]);
 
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [aguaDisponivel, 4]);
+                [leituras[2], 4]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [aguaDisponivel2 * aguaDisponivel2, 5]);
+                [leituras[3], 5]);
             
             await poolBancoDados.execute(
                 'INSERT INTO leitura (umidade, fkSensor) VALUES (?, ?)',
-                [aguaDisponivel3 * aguaDisponivel3, 6]);
+                [leituras[4], 6]);
 
 
-            console.log("valores inseridos no banco: ", + aguaDisponivel);
+            console.log("Valores inseridos no banco:");
+            
+            console.log("Sensor Real:", aguaDisponivelFinal);
+            console.log("Sensor 1:", leituras[0]);
+            console.log("Sensor 2:", leituras[1]);
+            console.log("Sensor 3:", leituras[2]);
+            console.log("Sensor 4:", leituras[3]);
+            console.log("Sensor 5:", leituras[4]);
+            console.log("Sensor 6:", leituras[5]);
             
         }
 
