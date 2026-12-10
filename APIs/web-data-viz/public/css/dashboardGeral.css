@@ -121,6 +121,28 @@
   cursor: pointer;
 }
 
+/* ---------- ALERTA + TOTAL DE SENSORES, lado a lado ---------- */
+.dash-coffee .linhaTopo {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+.dash-coffee .linhaTopo .alerta {
+  flex: 1;
+  margin: 0;
+}
+
+.dash-coffee .linhaTopo .kpiTotalCard {
+  flex: 0 0 260px;
+  margin: 0;
+}
+
+.dash-coffee .linhaTopo .alerta[style*="display: none"] + .kpiTotalCard {
+  flex: 1;
+}
+
 .dash-coffee .btnFiltroAgua:hover {
   background: #fff5f4;
 }
@@ -178,7 +200,7 @@
 }
 
 .dash-coffee .kpiTotalCard {
-  grid-column: 1 / -1;
+  /* grid-column: 1 / -1; */
   background: var(--card);
   border-color: var(--borda);
 }
@@ -682,15 +704,15 @@
 }
 
 /* ---------- KPIs POR ESTADO (sem o card do total, que foi para a linhaTopo) ---------- */
-.dash-coffee .containerpaikpi {
+/* .dash-coffee .containerpaikpi {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-areas: none;
   gap: 16px;
-}
+} */
 
 /* título ocupa a linha inteira, em cima dos cards */
-.dash-coffee .containerpaikpi .tituloEstados {
+/* .dash-coffee .containerpaikpi .tituloEstados {
   grid-column: 1 / -1;
   grid-row: auto;
   margin: 0;
@@ -715,4 +737,4 @@
   .dash-coffee .containerpaikpi {
     grid-template-columns: 1fr;
   }
-}
+} */
