@@ -89,7 +89,6 @@
               <span class="kpi-rotulo">Água disponível agora</span>
               <span class="kpi-valor" id="spanUmidadeAtual">--%</span>
               <span class="badge" id="spanAcaoAtual">Aguardando...</span>
-              <span class="kpi-ancora" id="spanLeituraSensor">leitura do sensor: --</span>
             </div>
 
             <div class="caixinhaKPIs">
@@ -304,9 +303,6 @@
 
           badge.textContent = av.acao;
           badge.className = "badge " + av.classe;
-
-          document.getElementById("spanLeituraSensor").textContent =
-            "leitura do sensor: " + formatarPct(av.leitura);
 
           // Encharcado fica no meio do azul (105%); o resto fica na posição da água
           const marcador = document.getElementById("marcadorAgua");
