@@ -480,12 +480,21 @@
       }
 
       // Botões dentro do alerta: cada um abre a página do sensor.
+      // Com mais de 5 sensores, mostra só os 5 primeiros (os mais urgentes)
+      // e uma setinha para abrir/fechar o resto.
+      var LIMITE_LINKS_ALERTA = 5;
+      var alertaAberto = false; // continua aberto/fechado mesmo com a atualização a cada 5s
+
       function mostrarLinksAlerta(lista) {
         var caixaLinks = document.getElementById("alertaLinks");
-        var maximo = 6;
         caixaLinks.innerHTML = "";
 
-        for (var i = 0; i < lista.length && i < maximo; i++) {
+        // Se agora tem 5 ou menos, "fecha" para a próxima vez que passar de 5
+        if (lista.length <= LIMITE_LINKS_ALERTA) alertaAberto = false;
+
+        var quantos = alertaAberto ? lista.length : Math.min(lista.length, LIMITE_LINKS_ALERTA);
+
+        for (var i = 0; i < quantos; i++) {
           (function (s) {
             var botao = document.createElement("button");
             botao.type = "button";
@@ -498,19 +507,23 @@
           })(lista[i]);
         }
 
-        // Muitos sensores: um botão que filtra a tabela e rola até ela
-        if (lista.length > maximo) {
-          var mais = document.createElement("button");
-          mais.type = "button";
-          mais.className = "alertaLink alertaLinkMais";
-          mais.textContent = "+" + (lista.length - maximo) + " sensores";
-          mais.onclick = function () {
-            if (!soPrecisaAgua) alternarSoAgua();
-            document.querySelector(".painelSensores").scrollIntoView({ behavior: "smooth" });
+        // Setinha para mostrar/esconder os outros sensores
+        if (lista.length > LIMITE_LINKS_ALERTA) {
+          var seta = document.createElement("button");
+          seta.type = "button";
+          seta.className = "alertaLink alertaLinkMais";
+          seta.setAttribute("aria-expanded", alertaAberto ? "true" : "false");
+          seta.textContent = alertaAberto
+            ? "▲ Mostrar menos"
+            : "▼ Mais " + (lista.length - LIMITE_LINKS_ALERTA) + (lista.length - LIMITE_LINKS_ALERTA == 1 ? " sensor" : " sensores");
+          seta.onclick = function () {
+            alertaAberto = !alertaAberto;
+            mostrarLinksAlerta(lista);
           };
-          caixaLinks.appendChild(mais);
+          caixaLinks.appendChild(seta);
         }
       }
+
       function alternarSoAgua() {
         soPrecisaAgua = !soPrecisaAgua;
         atualizarBotaoAgua();
