@@ -406,6 +406,15 @@ function montarModalLimites() {
     '<li><span class="badge encharcado">Encharcado</span><span>Água acima de 100%: o solo tem mais água do que consegue segurar. Não irrigar e verificar a drenagem.</span></li>' +
     "</ul>" +
 
+    "<h3>3. Fonte</h3>" +
+    '<p class="modalFonte">' +
+    "NETAFIM. <strong>Coffee</strong>: irrigation and fertigation guidelines 2026. " +
+    "[<em>S. l.</em>]: Netafim, 2026. Disponível em: " +
+    '<a href="https://www.netafim.com/contentassets/3e0d74b4fcf341078d40e76333fb68f3/coffee_protocol.pdf?v=4991da" target="_blank" rel="noopener noreferrer">' +
+    "https://www.netafim.com/contentassets/3e0d74b4fcf341078d40e76333fb68f3/coffee_protocol.pdf?v=4991da</a>. " +
+    "Acesso em: 10 dez. 2026." +
+    "</p>" +
+
     "</div>" +
     '<div class="modalRodape"><button type="button" class="modalOk" data-fechar>Entendi</button></div>' +
     "</div>";
