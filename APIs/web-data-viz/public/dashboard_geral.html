@@ -921,7 +921,29 @@ function carregarComparativo() {
         var menuUsuario = document.getElementById("menuUsuario");
 
         if (nomeUsuario && menuUsuario) {
+          // Logado: some com Início, Sobre, Como Funciona e Simulador
+          // (o link "Dashboard Geral", quando existe, continua aparecendo)
+          var itensMenu = document.querySelectorAll(".header .menu li");
+          for (var m = 0; m < itensMenu.length; m++) {
+            var link = itensMenu[m].querySelector("a");
+            var ehDashboardGeral = link && link.getAttribute("href") == "dashboard_geral.html";
+            if (!ehDashboardGeral) itensMenu[m].style.display = "none";
+          }
+
           menuUsuario.innerHTML = "";
+
+          // Botão "Fale conosco": abre o portal de suporte numa aba nova
+          var faleConosco = document.createElement("button");
+          faleConosco.type = "button";
+          faleConosco.className = "btn-fale-conosco";
+          faleConosco.textContent = "Fale conosco";
+          faleConosco.onclick = function () {
+            window.open(
+              "https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2",
+              "_blank",
+              "noopener",
+            );
+          };
 
           var saudacao = document.createElement("span");
           saudacao.className = "login";
@@ -932,20 +954,6 @@ function carregarComparativo() {
           sair.className = "btn-sair";
           sair.title = "Sair da conta";
 
-          var dashboard = document.createElement("a");
-          dashboard.href = "dashboard_geral.html";
-          dashboard.textContent = "Dashboard Geral";
-          dashboard.className = "link-dashboard";
-
-          // Botão "Fale conosco": abre o portal de suporte numa aba nova
-          var faleConosco = document.createElement("a");
-          faleConosco.href = "https://sptech-team-p0x9ixlk.atlassian.net/servicedesk/customer/portal/2";
-          faleConosco.target = "_blank";
-          faleConosco.rel = "noopener noreferrer";
-          faleConosco.textContent = "Fale conosco";
-          faleConosco.className = "link-dashboard link-fale";
-
-          menuUsuario.appendChild(dashboard);
           menuUsuario.appendChild(faleConosco);
           menuUsuario.appendChild(saudacao);
           menuUsuario.appendChild(sair);
