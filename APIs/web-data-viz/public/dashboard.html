@@ -429,14 +429,10 @@
           var menuUsuario = document.getElementById("menuUsuario");
 
           if (nomeUsuario && menuUsuario) {
-            // Logado: some com Início, Sobre, Como Funciona e Simulador
-            // (o link "Dashboard Geral", quando existe, continua aparecendo)
-            var itensMenu = document.querySelectorAll(".header .menu li");
-            for (var m = 0; m < itensMenu.length; m++) {
-              var link = itensMenu[m].querySelector("a");
-              var ehDashboardGeral = link && link.getAttribute("href") == "dashboard_geral.html";
-              if (!ehDashboardGeral) itensMenu[m].style.display = "none";
-            }
+            // Logado: esconde o menu (Início, Sobre, Como Funciona, Simulador e Dashboard Geral).
+            // O "Dashboard Geral" é recriado ao lado do nome, na ordem certa.
+            var menu = document.querySelector(".header .menu");
+            if (menu) menu.style.display = "none";
 
             menuUsuario.innerHTML = "";
 
@@ -462,7 +458,14 @@
             sair.className = "btn-sair";
             sair.title = "Sair da conta";
 
+            var dashboard = document.createElement("a");
+            dashboard.href = "dashboard_geral.html";
+            dashboard.textContent = "Dashboard Geral";
+            dashboard.className = "link-dashboard";
+
+            // Ordem: Fale conosco | Dashboard Geral | Olá, Nome | sair
             menuUsuario.appendChild(faleConosco);
+            menuUsuario.appendChild(dashboard);
             menuUsuario.appendChild(saudacao);
             menuUsuario.appendChild(sair);
 
